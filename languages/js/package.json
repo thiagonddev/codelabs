@@ -1,34 +1,71 @@
 {
-  "dependencies": {
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@swc/core": "^1.16.22",
-    "@swc/jest": "^0.2.39",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^26.6.11",
-    "jest": "^30.5.2",
-    "jest-resolve": "^30.5.1",
-    "knip": "^6.48.0",
-    "node-notifier": "^12.1.0",
-    "syncpack": "^15.3.4",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
-  },
-  "engines": {
-    "node": ">=26.13.1"
-  },
-  "scripts": {
-    "knip": "knip",
-    "knip:debug": "knip --debug",
-    "knip:dependencies": "knip --dependencies",
-    "knip:fix": "knip --fix --exports",
-    "sync:fix": "syncpack fix",
-    "sync:format": "syncpack format",
-    "sync:lint": "syncpack lint",
-    "test": "jest",
-    "test:coverage": "jest --coverage",
-    "test:watch": "jest --watch",
-    "typecheck": "tsc --noEmit"
-  }
+	"commitlint": {
+		"extends": [
+			"@commitlint/config-conventional"
+		]
+	},
+	"config": {
+		"commitizen": {
+			"path": "cz-git"
+		}
+	},
+	"dependencies": {
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
+		"@eslint/js": "^10.0.1",
+		"@swc/core": "^1.16.22",
+		"@swc/jest": "^0.2.39",
+		"@types/jest": "^30.0.0",
+		"@types/node": "^26.6.11",
+		"commitizen": "^4.3.2",
+		"cz-git": "^1.14.1",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.1.9",
+		"globals": "^17.14.0",
+		"husky": "^9.1.7",
+		"jest": "^30.5.2",
+		"jest-resolve": "^30.5.1",
+		"knip": "^6.48.0",
+		"lint-staged": "^17.6.3",
+		"node-notifier": "^10.0.0",
+		"prettier": "3.10.1",
+		"syncpack": "^15.3.4",
+		"tsx": "^4.23.15",
+		"typescript": "^7.0.2"
+	},
+	"engines": {
+		"node": ">=26.13.1"
+	},
+	"lint-staged": {
+		"*.{js,cjs,mjs}": [
+			"eslint --fix",
+			"prettier --write"
+		],
+		"*.{ts,cts,mts,tsx,json,jsonc,json5,md,mdx,yml,yaml,css,scss,html}": [
+			"prettier --write"
+		]
+	},
+	"scripts": {
+		"commit": "cz",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"knip": "knip",
+		"knip:debug": "knip --debug",
+		"knip:deps": "knip --dependencies",
+		"knip:fix": "knip --fix --exports",
+		"lint-staged": "lint-staged",
+		"lint:config": "eslint eslint.config.ts",
+		"lint:fix": "eslint eslint.config.ts --fix",
+		"prepare": "cd ../.. && husky languages/js/.husky",
+		"sync:fix": "syncpack fix",
+		"sync:format": "syncpack format",
+		"sync:lint": "syncpack lint",
+		"test": "jest",
+		"test:coverage": "jest --coverage",
+		"test:watch": "jest --watch",
+		"typecheck": "tsc --noEmit"
+	}
 }

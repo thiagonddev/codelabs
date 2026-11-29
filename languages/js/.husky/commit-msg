@@ -1,0 +1,14 @@
+root="$(git rev-parse --show-toplevel)" || exit 1
+
+case "$1" in
+  /*)
+    message_file="$1"
+    ;;
+  *)
+    message_file="$root/$1"
+    ;;
+esac
+
+cd "$root/languages/js" || exit 1
+
+npm exec -- commitlint --edit "$message_file"
