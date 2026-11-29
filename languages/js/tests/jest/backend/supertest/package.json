@@ -1,6 +1,8 @@
 {
+  "name": "jest-supertest",
+  "version": "1.0.0",
   "devDependencies": {
-    "supertest": "^7.3.2",
-    "@types/supertest": "^7.2.1"
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2"
   }
 }
