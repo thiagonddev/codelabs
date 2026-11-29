@@ -1,5 +1,6 @@
 import type FS from 'node:fs'
 import type Path from 'node:path'
+
 import type { SyncResolver } from "jest-resolve";
 
 const fs = require("node:fs") as typeof FS;
