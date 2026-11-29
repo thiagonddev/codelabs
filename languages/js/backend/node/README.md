@@ -2,15 +2,15 @@
 
 <br />
 
-> A workspace for exploring Node.js & TypeScript backend development through focused experiments.
+> Exploring Node.js, backend development and the technologies that bring them together.
 
 <br />
 
-This directory contains backend experiments that investigate Node.js fundamentals, framework-based implementations and reusable resources.
+This directory contains focused experiments exploring Node.js fundamentals, backend frameworks, integrations & reusable resources.
 
 <br />
 
-The goal is to understand runtime behavior & backend concepts through implementation, not to build one monolithic application.
+The objective is to understand how things work by implementing them, experimenting with different approaches and examining the trade-offs behind technical decisions.
 
 <br />
 
@@ -18,19 +18,15 @@ The goal is to understand runtime behavior & backend concepts through implementa
 
 <br />
 
-| Area                                                  | Focus                                                                                                                   |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| [`concepts/`](concepts/)                              | Node.js APIs & backend fundamentals, including CommonJS, HTTP servers, operating-system information, SQLite & Supabase. |
-| [`frameworks/express/`](frameworks/express/README.md) | Express server patterns, middleware, routing, database access and authentication experiments.                           |
-| [`shared/`](shared/README.md)                         | Reusable authentication, database and server types, schemas & helpers.                                                  |
+| Directory                                             | Description                                                                          |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [`concepts/`](concepts/)                              | Node.js fundamentals, native APIs, CommonJS & backend concepts.                      |
+| [`frameworks/express/`](frameworks/express/README.md) | Express applications, middleware, routing, database integrations and authentication. |
+| [`shared/`](shared/README.md)                         | Reusable backend types, schemas, middleware & utilities.                             |
 
 <br />
 
-Each experiment can evolve independently.
-
-<br />
-
-It may have its own package manifest, lockfile, dependencies & execution script.
+Each experiment is independent and may have its own dependencies, package manifest, configuration and execution commands.
 
 <br />
 
@@ -43,38 +39,66 @@ It may have its own package manifest, lockfile, dependencies & execution script.
 
 <br />
 
-The minimum version matches the `engines.node` field in this package manifest and the JavaScript workspace manifest.
+The minimum Node.js version follows the `engines.node` requirement in this directory's `package.json`.
 
 <br />
 
-## Dependencies
+## Dependency Management
 
 <br />
 
-The package manifest in this directory declares dependencies used by the Node.js backend workspace:
+Dependencies are intentionally distributed across package boundaries.
+
+<br />
+
+The Node.js backend package provides shared dependencies such as:
 
 <br />
 
 | Package       | Purpose                                   |
 | ------------- | ----------------------------------------- |
-| `cors`        | CORS middleware.                          |
-| `helmet`      | HTTP security-header middleware.          |
+| `cors`        | Cross-Origin Resource Sharing middleware. |
+| `helmet`      | HTTP security headers.                    |
 | `@types/cors` | TypeScript declarations for CORS.         |
 | `@types/node` | TypeScript declarations for Node.js APIs. |
 
 <br />
 
-Other integrations declare their own dependencies in nearby manifests.
-
-Examples include Express, bcrypt, jsonwebtoken and the Supabase client.
+Framework integrations and individual experiments may declare their own dependencies.
 
 <br />
 
-There is no single dependency manifest for every experiment in this directory.
+Ex.:
 
 <br />
 
-Use the repository's [JavaScript setup script](../../../../scripts/README.md) to discover & install dependencies across the JavaScript packages.
+> The Express integration declares Express, while authentication experiments may declare additional packages such as `bcrypt` and `jsonwebtoken`.
+
+<br />
+
+The shared backend resources also declare dependencies for traffic limiting & slowdown middleware.
+
+<br />
+
+Zod is declared by the root JavaScript package and is used by shared validation schemas.
+
+<br />
+
+The native SQLite examples use Node.js's built-in `node:sqlite` API rather than an external SQLite driver.
+
+<br />
+
+From the repository root, install dependencies throughout the JavaScript projects with:
+
+<br />
+
+```bash
+./scripts/js/setup.sh
+```
+
+<br />
+
+See the [JavaScript & TypeScript guide](../../README.md) for details about dependency ownership and TypeScript configuration.
 
 <br />
 
@@ -82,43 +106,47 @@ Use the repository's [JavaScript setup script](../../../../scripts/README.md) to
 
 <br />
 
-The current concept experiments include:
+The `concepts/` directory explores Node.js without requiring a framework for every implementation.
 
 <br />
 
-- **HTTP servers:** basic server creation & request handling using Node.js APIs.
-
-- **Routing:** a small implementation for handling HTTP paths.
-
-- **Operating-system APIs:** examples using the built-in `node:os` module.
-
-- **SQLite:** database access using Node.js's built-in `node:sqlite` API.
-
-- **Supabase:** an example integration with the Supabase JavaScript client.
+Current areas of exploration include:
 
 <br />
 
-The examples are grouped under `concepts/commonjs/` & use package-level configuration where needed.
+- **HTTP:** Creating servers and handling requests using native Node.js APIs.
+- **Routing:** Understanding request paths and HTTP routing.
+- **Operating System:** Exploring system information through `node:os`.
+- **SQLite:** Working with the native `node:sqlite` API.
+- **Supabase:** Exploring integration with the Supabase JavaScript client.
 
 <br />
 
-## Express
+These examples provide a foundation for understanding the runtime and the abstractions built on top of it.
 
 <br />
 
-The Express workspace currently explores:
+## Frameworks
 
 <br />
 
-- Basic application & server setup.
-- CORS middleware and HTTP response headers.
-- Route handling.
+The [`frameworks/express/`](frameworks/express/README.md) directory explores backend development using Express.
+
+<br />
+
+Its implementations cover:
+
+<br />
+
+- Application & server initialization.
+- Middleware configuration, including CORS and security headers.
+- HTTP routing.
 - Native SQLite integration.
-- JWT-based authentication with bcrypt password hashing & SQLite persistence.
+- Authentication using password hashing and JSON Web Tokens.
 
 <br />
 
-The [Express guide](frameworks/express/README.md) maps the individual implementations & explains how to run them.
+Each implementation focuses on a particular concern rather than combining everything into one application.
 
 <br />
 
@@ -126,58 +154,79 @@ The [Express guide](frameworks/express/README.md) maps the individual implementa
 
 <br />
 
-The `shared/` directory contains modules that can be reused where doing so helps keep related experiments consistent.
-
-It includes authentication types and middleware, database schemas and types, a Supabase client configuration and server helpers.
-
-Shared code is optional: an experiment can keep its own implementation when that is more useful for the concept being investigated.
-
-See the [shared resources guide](shared/README.md) before reusing these modules.
+The [`shared/`](shared/README.md) directory contains reusable building blocks for backend experiments.
 
 <br />
 
-## TypeScript configuration
+These include authentication middleware and types, Zod validation schemas, database initialization and schemas, SQLite and Supabase integrations, server configuration, and traffic-control utilities such as rate limiting and request slowdown.
 
 <br />
 
-The shared compiler configuration is located at [`languages/js/tsconfig.json`](../../tsconfig.json).
+Shared resources are intended to reduce duplication where reuse makes sense, not to force every experiment into the same architecture.
+
+An experiment can retain its own implementation when doing so makes the underlying concept easier to understand.
 
 <br />
 
-Its current options include:
+## TypeScript & Module Systems
 
 <br />
 
-| Option             | Value      | Purpose                                                          |
-| ------------------ | ---------- | ---------------------------------------------------------------- |
-| `target`           | `es2025`   | Sets the ECMAScript language target.                             |
-| `module`           | `NodeNext` | Uses Node.js-aware module semantics.                             |
-| `moduleResolution` | `NodeNext` | Resolves modules according to Node.js package & extension rules. |
-| `strict`           | `true`     | Enables strict type checking.                                    |
-| `noEmit`           | `true`     | Prevents TypeScript from generating output.                      |
-| `isolatedModules`  | `true`     | Enforces compatibility with single-file transpilation.           |
+The shared TypeScript configuration uses Node.js-aware module semantics:
 
 <br />
 
-The configuration also enables `esModuleInterop`, forces module detection and includes Node.js & Jest type definitions.
-
-Individual experiments may add their own configuration when necessary.
-
-<br />
-
-## Execution
+- `module: "NodeNext"`
+- `moduleResolution: "NodeNext"`
+- `strict: true`
+- `noEmit: true`
 
 <br />
 
-Many individual examples define a `dev` script in their local `package.json`.
+The experiments also explore CommonJS & ECMAScript module interoperability.
+
+<br />
+
+In particular, CommonJS TypeScript implementations use `.cts` source files and corresponding `.cjs` runtime import specifiers where appropriate.
+
+<br />
+
+This follows Node.js module-resolution conventions while allowing TypeScript source files to be tested through the JavaScript directory's custom Jest resolver.
+
+<br />
+
+For the complete configuration & testing details, see the [JavaScript & TypeScript guide](../../README.md) and [Testing Guide](../../tests/README.md).
+
+<br />
+
+## Running an Experiment
+
+<br />
+
+Most runnable examples provide a local `dev` script.
 
 To run one:
 
-1. Open the directory containing the experiment.
-2. Check its `package.json` and any local documentation.
+1. Navigate to the experiment's directory.
+2. Inspect its `package.json`.
 3. Confirm that its dependencies have been installed.
 4. Configure any required environment variables or external services.
-5. Run the script defined by that package, commonly `npm run dev`.
+5. Execute the command provided by its package scripts.
+
+<br />
+
+For example, from the repository root:
+
+<br />
+
+```bash
+cd languages/js/backend/node/frameworks/express/commonjs/server/basic
+npm run dev
+```
+
+<br />
+
+Commands should be executed from the directory containing the relevant package manifest.
 
 <br />
 
@@ -189,20 +238,20 @@ Do not assume that a command or environment file used by one experiment applies 
 
 <br />
 
-Authentication, password hashing, JWT & database examples are learning exercises.
-
-They have not been presented as production-ready services or independently security-audited implementations.
+Authentication, password hashing, JWT & database examples are educational experiments.
 
 <br />
 
-Never commit real credentials.
+They are intended to explore concepts, implementation techniques and architectural decisions — not to represent complete, production-ready systems.
 
 <br />
 
-Treat tracked `.env.example` files as templates, replace sample values for local experiments and keep actual secrets in local, ignored environment files.
-
-In particular, the current JWT example's development configuration loads a committed example environment file; do not put a real JWT secret in that file.
+Never commit real credentials, access tokens or private configuration.
 
 <br />
 
-For test commands and the custom Jest resolver, see [`languages/js/tests/README.md`](../../tests/README.md).
+Treat tracked `.env.example` files as templates containing disposable sample values.
+
+<br />
+
+Keep actual secrets in local, ignored environment files, and check each experiment's `dev` script to see which environment files it loads.

@@ -1,18 +1,36 @@
-# JavaScript Tests
+# Testing
 
 <br />
 
 This directory contains automated tests for the JavaScript & Node.js experiments.
 
-The current suite uses Jest as its test runner and Supertest to exercise HTTP applications.
+<br />
+
+The current testing setup combines Jest, SWC, TypeScript and Supertest to provide a consistent environment for testing TypeScript implementations and HTTP applications.
 
 <br />
 
-## Execution
+## Technology Stack
 
 <br />
 
-Install the repository's JavaScript dependencies from the repository root:
+| Technology                                      | Responsibility                                 |
+| ----------------------------------------------- | ---------------------------------------------- |
+| [Jest](https://jestjs.io/)                      | Test runner, assertions & coverage reporting.  |
+| [SWC](https://swc.rs/)                          | TypeScript transformation through `@swc/jest`. |
+| [TypeScript](https://www.typescriptlang.org/)   | Static type checking.                          |
+| [Supertest](https://github.com/ladjs/supertest) | HTTP-level testing of application instances.   |
+| [Node.js](https://nodejs.org/)                  | Test execution environment.                    |
+
+<br />
+
+## Getting Started
+
+<br />
+
+From the repository root, install dependencies:
+
+<br />
 
 ```bash
 ./scripts/js/setup.sh
@@ -20,7 +38,19 @@ Install the repository's JavaScript dependencies from the repository root:
 
 <br />
 
-Then run the tests from `languages/js`:
+Then navigate to `languages/js`:
+
+<br />
+
+```bash
+cd languages/js
+```
+
+<br />
+
+Run the test suite:
+
+<br />
 
 ```bash
 npm test
@@ -28,41 +58,69 @@ npm test
 
 <br />
 
-The available scripts are:
-
-| Command                 | Purpose                                  |
-| ----------------------- | ---------------------------------------- |
-| `npm test`              | Run the Jest suite.                      |
-| `npm run test:watch`    | Rerun tests as files change.             |
-| `npm run test:coverage` | Run tests and generate coverage reports. |
+## Available Commands
 
 <br />
 
-The scripts are declared in [`languages/js/package.json`](../package.json).
+Execute these commands from `languages/js`:
 
 <br />
 
-Run them from the `languages/js` directory.
+| Command                 | Description                                           |
+| ----------------------- | ----------------------------------------------------- |
+| `npm test`              | Runs the complete Jest test suite.                    |
+| `npm run test:watch`    | Runs Jest in watch mode.                              |
+| `npm run test:coverage` | Executes tests & generates coverage reports.          |
+| `npm run typecheck`     | Runs the TypeScript compiler without emitting output. |
 
 <br />
 
-## Current Coverage
+Coverage reports are generated under `tests/jest/coverage`.
 
 <br />
 
-Tests are organized by the implementation they exercise:
+The configured reporters include terminal summaries, HTML and JSON output.
 
 <br />
 
-| Test                                                                                             | Subject                                            |
-| ------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
-| [Basic server](jest/backend/supertest/frameworks/express/server/basic/server.test.ts)            | Basic Express application behavior.                |
-| [Routes](jest/backend/supertest/frameworks/express/server/routes/routes.test.ts)                 | HTTP route handling.                               |
-| [Native SQLite](jest/backend/supertest/frameworks/express/database/sqlite/native/sqlite.test.ts) | Express endpoints backed by Node.js native SQLite. |
+## Test Organization
 
 <br />
 
-The tests use Supertest to send HTTP requests to the applications without requiring each test to manage a separately running HTTP server.
+Tests are organized according to the implementation they exercise.
+
+<br />
+
+```text
+tests/
+└── jest/
+    └── backend/
+        └── supertest/
+            └── frameworks/
+                └── express/
+                    ├── server/
+                    │   ├── basic/
+                    │   └── routes/
+                    └── database/
+                        └── sqlite/
+                            └── native/
+```
+
+<br />
+
+The current suite includes tests for:
+
+<br />
+
+| Area                 | Focus                                        |
+| -------------------- | -------------------------------------------- |
+| Express basic server | Basic application behavior & HTTP responses. |
+| Express routes       | Route handling and request behavior.         |
+| Native SQLite        | Database-backed HTTP endpoints.              |
+
+<br />
+
+Supertest allows requests to be sent directly to application instances, avoiding the need to manage a separate running server for each test.
 
 <br />
 
@@ -70,19 +128,23 @@ The tests use Supertest to send HTTP requests to the applications without requir
 
 <br />
 
-Jest, ts-jest & TypeScript are declared in the JavaScript workspace package at [`../package.json`](../package.json).
+Testing dependencies are distributed according to their responsibilities.
 
 <br />
 
-Supertest and `@types/supertest` are declared separately in [`jest/backend/supertest/package.json`](jest/backend/supertest/package.json).
+The root `languages/js/package.json` declares Jest, SWC, TypeScript and their supporting development dependencies.
 
 <br />
 
-This keeps the HTTP-testing dependency close to the tests that use it.
+Supertest and its type declarations are declared separately in:
 
 <br />
 
-The repository setup script discovers both manifests.
+[`tests/jest/backend/supertest/package.json`](jest/backend/supertest/package.json).
+
+<br />
+
+This keeps HTTP-testing dependencies close to the test area that uses them.
 
 <br />
 
@@ -90,61 +152,228 @@ The repository setup script discovers both manifests.
 
 <br />
 
-The configuration is maintained in [`../jest.config.ts`](../jest.config.ts), with the custom resolver in [`../jest.resolver.ts`](../jest.resolver.ts).
-
-<br />
-The current setup:
+The Jest configuration is maintained in:
 
 <br />
 
-- Uses the Node.js test environment.
-- Uses ts-jest to transform TypeScript test files.
-- Collects coverage output under `tests/jest/coverage`.
-- Applies a project-specific resolver for selected CommonJS TypeScript imports.
+- [`jest.config.ts`](../jest.config.ts)
+- [`.swcrc`](../.swcrc)
+- [`jest.resolver.ts`](../jest.resolver.ts)
 
 <br />
 
-### Why the custom resolver exists
+### TypeScript Transformation
 
 <br />
 
-Some CommonJS TypeScript source files use the `.cts` extension, while their relative import specifiers use the corresponding `.cjs` runtime extension.
+The test suite uses `@swc/jest` to transform TypeScript files before Jest executes them.
 
 <br />
 
-When the importing file's directory is inside Jest's `rootDir` and is not inside `node_modules`, a relative request ending in `.cjs` is checked for a corresponding `.cts` file.
+The Jest configuration applies the transform to:
 
 <br />
 
-If that file exists, the resolver uses it; otherwise, the request is passed to Jest's default resolver.
+- `.ts`
+- `.cts`
 
 <br />
 
-This is intentionally narrow.
-
-<br />
-It does not rewrite arbitrary package imports or every file extension.
+SWC is configured through `.swcrc`.
 
 <br />
 
-The eligibility check is based on the importing file's directory; the resolver does not independently enforce that the resolved `.cts` path remains inside `rootDir`.
+Its current configuration:
 
 <br />
 
-## Adding Tests
+- Parses TypeScript syntax.
+- Disables TSX parsing.
+- Targets ES2024.
+- Generates source maps.
+- Transforms modules to CommonJS.
 
 <br />
 
-Keep tests grouped by the implementation and behavior they verify.
+Type checking is handled separately by the TypeScript compiler.
 
 <br />
 
-Prefer descriptive test names and assertions against observable HTTP behavior.
+This separation keeps the transformation pipeline lightweight without making SWC responsible for TypeScript's semantic type checking.
 
 <br />
 
-When a test area introduces a dependency that should remain local to that area, declare it in the nearest appropriate package manifest and keep its lockfile alongside it.
+### Custom Module Resolver
 
 <br />
 
-Update this guide when the suite's structure, commands or resolver behavior changes.
+The repository includes a custom Jest resolver to support its CommonJS TypeScript experiments.
+
+<br />
+
+The source/runtime extension convention is:
+
+<br />
+
+| Purpose                 | Extension |
+| ----------------------- | --------- |
+| TypeScript source       | `.cts`    |
+| CommonJS runtime import | `.cjs`    |
+
+<br />
+
+For example, a TypeScript source file may import another module using its runtime extension:
+
+<br />
+
+```ts
+import { something } from './module.cjs';
+```
+
+<br />
+
+However, the corresponding source file may be:
+
+<br />
+
+```text
+module.cts
+```
+
+<br />
+
+The custom resolver bridges this difference during Jest execution.
+
+<br />
+
+Its behavior is deliberately narrow:
+
+<br />
+
+1. Checks whether the request is relative (`./` or `../`).
+
+<br />
+
+2. Checks whether the importing file's directory is inside Jest's configured `rootDir`.
+
+<br />
+
+3. Excludes importing files located inside `node_modules`.
+
+<br />
+
+4. Checks whether the request ends in `.cjs`.
+
+<br />
+
+5. Looks for the corresponding `.cts` source file relative to the importing file's directory.
+
+<br />
+
+6. Uses that source file when it exists.
+
+<br />
+
+7. Delegates all other requests to Jest's default resolver.
+
+<br />
+
+This preserves the `.cjs` import convention while allowing Jest to execute the corresponding TypeScript source.
+
+<br />
+
+The resolver does not globally rewrite module specifiers or alter normal package resolution. Its `rootDir` check applies to the importing file's directory; it does not separately constrain the resolved `.cts` target to remain inside `rootDir`.
+
+<br />
+
+## Writing Tests
+
+<br />
+
+When adding tests, follow these principles:
+
+<br />
+
+- Organize tests according to the implementation they cover.
+
+<br />
+
+- Prefer descriptive test names that communicate the expected behavior.
+
+<br />
+
+- Test observable behavior rather than internal implementation details.
+
+<br />
+
+- Use Supertest for HTTP application testing.
+
+<br />
+
+- Keep test-specific dependencies within the appropriate package boundary.
+
+<br />
+
+- Avoid introducing unnecessary mocks when the real implementation can be exercised safely.
+
+<br />
+
+A test should explain what the implementation is expected to do and provide confidence that it continues to behave that way.
+
+<br />
+
+## Troubleshooting
+
+### Jest cannot resolve a `.cjs` import
+
+<br />
+
+Check the following:
+
+<br />
+
+1. Confirm that the corresponding `.cts` source file exists.
+
+<br />
+
+2. Confirm that the import is relative.
+
+<br />
+
+3. Confirm that the importing file's directory is inside Jest's configured `rootDir` and is not inside `node_modules`.
+
+<br />
+
+4. Confirm that the custom resolver is configured in `jest.config.ts`.
+
+<br />
+
+After changing resolver or transformation configuration, clear Jest's cache:
+
+<br />
+
+```bash
+npx jest --clearCache
+```
+
+<br />
+
+Then rerun the affected test.
+
+<br />
+
+### TypeScript errors
+
+<br />
+
+Run the type checker from `languages/js`:
+
+<br />
+
+```bash
+npm run typecheck
+```
+
+<br />
+
+Remember that SWC transforms TypeScript but does not replace semantic type checking.

@@ -119,7 +119,7 @@ Cada diretório de experimento contém seus próprios arquivos-fonte, manifestos
 
 <br />
 
-- **_Node.js_:** versão `26.13.1` ou superior, conforme declarado nos manifestos dos espaços de JavaScript e Node.js.
+- **_Node.js_:** versão `26.13.1` ou superior, conforme declarado nos manifestos dos projetos de JavaScript e Node.js.
 
 <br />
 
@@ -127,11 +127,7 @@ Cada diretório de experimento contém seus próprios arquivos-fonte, manifestos
 
 <br />
 
-- **_Bash_:** necessário para os _scripts_ utilitários e os exemplos de _Bash_.
-
-<br />
-
-- **_tree_:** necessário somente para o _script_ que gera a árvore de diretórios.
+- **_Bash_:** necessário para os _scripts_ utilitários e os exemplos de _Bash_ (versão `3.2` ou superior).
 
 <br />
 
@@ -143,7 +139,7 @@ Não existe um único projeto npm na raiz do repositório.
 
 <br />
 
-Os manifestos de pacotes estão distribuídos pelo espaço de _JavaScript_ e pelos experimentos individuais.
+Os manifestos de pacotes estão distribuídos pelo diretório de _JavaScript_ e pelos experimentos individuais.
 
 <br />
 
@@ -171,7 +167,7 @@ Confira o resumo final para identificar eventuais falhas.
 
 <br />
 
-Consulte o [guia do espaço de _JavaScript_](languages/js/README.md) para entender a organização das dependências, a verificação de tipos e os testes.
+Consulte o [guia do diretório de _JavaScript_](languages/js/README.md) para entender a organização das dependências, a verificação de tipos e os testes.
 
 <br />
 
@@ -188,7 +184,7 @@ bash languages/bash/intro/conditions.sh
 
 <br />
 
---- 
+---
 
 <br />
 
