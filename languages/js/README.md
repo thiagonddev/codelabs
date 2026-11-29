@@ -1,16 +1,12 @@
-# JavaScript & TypeScript Workspace
+# JavaScript & TypeScript
 
 <br />
 
-This directory contains the JavaScript and TypeScript tooling, backend experiments & automated tests used throughout the repository.
+This directory contains the JavaScript and TypeScript experiments, backend implementations, shared tooling & automated tests developed throughout the repository.
 
 <br />
 
-It is not configured as a single npm workspace.
-
-<br />
-
-Dependency manifests & lockfiles are scoped to the workspace or to individual experiments so that examples can keep their own requirements.
+Rather than being a single application, it brings together independent projects and focused experiments that explore different aspects of the JavaScript ecosystem.
 
 <br />
 
@@ -23,15 +19,17 @@ Dependency manifests & lockfiles are scoped to the workspace or to individual ex
 
 <br />
 
-The minimum Node.js version matches the `engines.node` requirement in this directory's `package.json` and the Node.js backend package manifest.
+The minimum Node.js version follows the `engines.node` requirement declared in the package manifests.
 
 <br />
 
-## Install dependencies
+## Getting Started
 
 <br />
 
-Run the setup helper from the repository root:
+From the repository root, preview and run the dependency setup script:
+
+<br />
 
 ```bash
 ./scripts/js/setup.sh --dry-run
@@ -40,70 +38,123 @@ Run the setup helper from the repository root:
 
 <br />
 
-The helper searches recursively for `package.json` files under `languages/js`.
+The first command previews the packages that would be processed, while the second installs dependencies in packages that declare them.
 
 <br />
 
-It runs `npm install` in packages that declare dependencies, skips packages without declared dependencies & reports individual failures in its final summary.
+The script recursively discovers `package.json` files under this directory, skips packages without declared dependencies & reports individual failures in its final summary.
 
 <br />
 
-The dry run previews which packages would be installed without invoking npm.
+See [Scripts](../../scripts/README.md) for more information about its behavior and options.
 
 <br />
 
-Node.js is still required because the helper uses it to parse package manifests.
+After installing dependencies, navigate to this directory:
 
 <br />
-
-See [Scripts](../../scripts/README.md) for the helper's behavior and options.
-
-<br />
-
-## Workspace map
-
-<br />
-
-| Path                                      | Responsibility                                                                           |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [`backend/node/`](backend/node/README.md) | Node.js runtime concepts, Express experiments and shared backend resources.              |
-| [`tests/`](tests/README.md)               | Jest configuration and Supertest-based HTTP tests.                                       |
-| [`package.json`](package.json)            | Jest, ts-jest, TypeScript, tsx and shared JavaScript tooling.                            |
-| [`tsconfig.json`](tsconfig.json)          | Shared TypeScript compiler options.                                                      |
-| [`jest.config.ts`](jest.config.ts)        | Jest runtime, transform, resolver and coverage configuration.                            |
-| [`jest.resolver.ts`](jest.resolver.ts)    | Project-scoped resolution of relative `.cjs` specifiers to existing `.cts` source files. |
-
-<br />
-
-Individual experiments may define additional package manifests, lockfiles & configuration.
-
-<br />
-
-Install and run commands in the context of the package that owns them; do not assume that every directory shares one dependency tree.
-
-<br />
-
-## Type checking
-
-<br />
-
-From this directory:
 
 ```bash
-npx tsc --project tsconfig.json
+cd languages/js
 ```
 
 <br />
 
-The configuration enables strict checking, uses `NodeNext` for module and module resolution behavior, targets ES2025 and sets `noEmit` to `true`.
+Unless stated otherwise, the npm commands documented below should be executed from `languages/js`.
 
 <br />
 
-The command checks types without generating JavaScript output.
+## Directory Structure
 
 <br />
 
-The configuration also enables `esModuleInterop`, `moduleDetection: "force"` & `isolatedModules` and includes Node.js + Jest type definitions.
+| Directory / File                          | Description                                                                   |
+| ----------------------------------------- | ----------------------------------------------------------------------------- |
+| [`backend/node/`](backend/node/README.md) | Node.js runtime concepts, Express implementations & shared backend resources. |
+| [`tests/`](tests/README.md)               | Automated tests, Jest configuration and Supertest integrations.               |
+| [`package.json`](package.json)            | Root package manifest, Zod runtime dependency and shared development tooling. |
+| [`tsconfig.json`](tsconfig.json)          | Shared TypeScript compiler configuration.                                     |
+| [`jest.config.ts`](jest.config.ts)        | Jest configuration, transformation, resolution and coverage.                  |
+| [`jest.resolver.ts`](jest.resolver.ts)    | Custom module resolver for CommonJS TypeScript experiments.                   |
+| [`.swcrc`](.swcrc)                        | SWC transformation configuration.                                             |
+| [`eslint.config.ts`](eslint.config.ts)    | ESLint flat configuration.                                                    |
+| [`.husky/`](.husky/)                      | Git hooks for staged-file processing and commit-message validation.           |
+
+<br />
+
+Individual experiments may contain their own package manifests, lockfiles and configuration files.
+
+<br />
+
+## Dependency Management
+
+<br />
+
+This directory is not configured as a single npm workspace.
+
+<br />
+
+Instead, the root `package.json` provides shared development tooling and the Zod runtime dependency, while individual projects declare additional dependencies in their own manifests.
+
+<br />
+
+This keeps each experiment responsible for its own dependencies and allows implementations to evolve independently without imposing unnecessary requirements on unrelated projects.
+
+<br />
+
+The root package manifest provides shared tooling, including:
+
+<br />
+
+- Jest & Jest's TypeScript transformation through SWC;
+- TypeScript and Node.js / Jest type definitions;
+- `tsx` for TypeScript execution;
+- `knip` for dependency & export analysis;
+- `syncpack` for dependency consistency;
+- ESLint and Prettier for code-quality checks and formatting;
+- Husky, lint-staged, Commitizen and Commitlint for Git workflow automation.
+
+<br />
+
+When adding a dependency, prefer declaring it in the package that actually owns and uses it.
+
+<br />
+
+## TypeScript
+
+<br />
+
+The shared TypeScript configuration uses Node.js-aware module semantics.
+
+<br />
+
+| Option             | Value      |
+| ------------------ | ---------- |
+| `target`           | `ES2025`   |
+| `module`           | `NodeNext` |
+| `moduleResolution` | `NodeNext` |
+| `strict`           | `true`     |
+| `noEmit`           | `true`     |
+| `isolatedModules`  | `true`     |
+| `esModuleInterop`  | `true`     |
+
+<br />
+
+The configuration is intentionally strict and does not generate JavaScript output.
+
+<br />
+
+Run the type checker from `languages/js`:
+
+<br />
+
+```bash
+npm run typecheck
+```
+
+<br />
+
+Individual experiments may provide additional compiler configurations when their requirements differ.
 
 <br />
 
@@ -111,7 +162,17 @@ The configuration also enables `esModuleInterop`, `moduleDetection: "force"` & `
 
 <br />
 
-Run the Jest scripts from this directory:
+The test suite uses Jest with `@swc/jest` to transform TypeScript test files.
+
+<br />
+
+The custom resolver handles the repository's CommonJS TypeScript source convention, allowing relative `.cjs` specifiers to resolve to their corresponding `.cts` files when appropriate.
+
+<br />
+
+Run the following commands from `languages/js`:
+
+<br />
 
 ```bash
 npm test
@@ -121,34 +182,74 @@ npm run test:coverage
 
 <br />
 
-The test files live under [`tests/jest/`](tests/jest/).
-
-Supertest and its type definitions are declared by the nested package at [`tests/jest/backend/supertest/package.json`](tests/jest/backend/supertest/package.json).
+See the [Testing Guide](tests/README.md) for the test organization, transformation pipeline & module-resolution behavior.
 
 <br />
 
-The custom Jest resolver supports the repository's current CommonJS TypeScript experiments: for relative project-source requests ending in `.cjs`, it checks for a corresponding `.cts` file and resolves to that source file when it exists.
+## Code Quality & Git Workflow
 
 <br />
 
-Other requests are delegated to Jest's default resolver.
+The root package also provides tools for formatting, lint configuration checks and standardizing the Git workflow.
 
 <br />
 
-See the [testing guide](tests/README.md) for the test layout & resolution details.
+| Tool                  | Purpose                                                       |
+| --------------------- | ------------------------------------------------------------- |
+| ESLint                | Staged JavaScript linting and ESLint configuration checks.    |
+| Prettier              | Formatting source files, configuration and documentation.     |
+| Husky                 | Managing Git hooks.                                           |
+| lint-staged           | Running configured checks against staged files.               |
+| Commitizen (`cz-git`) | Assisting with Conventional Commit messages.                  |
+| Commitlint            | Validating commit messages against the configured convention. |
 
 <br />
 
-## Dependency boundaries
+Useful commands:
 
 <br />
 
-The main `languages/js/package.json` declares the test runner & shared development tooling.
+```bash
+npm run format
+npm run format:check
+npm run lint:config
+npm run lint:fix
+npm run commit
+```
 
 <br />
 
-The Node.js backend has its own manifest and framework integrations or individual experiments may declare additional dependencies closer to the code that uses them.
+The current `lint:config` and `lint:fix` scripts target `eslint.config.ts`; they are not repository-wide lint commands.
 
 <br />
 
-This organization is deliberate: experiments can be installed & explored independently without requiring every example to adopt the same stack.
+The pre-commit hook runs lint-staged. It applies ESLint and Prettier to staged JavaScript files, and Prettier to the configured TypeScript, JSON, Markdown and other supported files.
+
+<br />
+
+The commit-msg hook runs Commitlint to validate the commit message.
+
+<br />
+
+## Development Utilities
+
+<br />
+
+The root package also includes tools for identifying unnecessary dependencies or exports and keeping dependency declarations consistent.
+
+<br />
+
+```bash
+npm run knip
+npm run knip:debug
+npm run knip:deps
+npm run knip:fix
+
+npm run sync:lint
+npm run sync:format
+npm run sync:fix
+```
+
+<br />
+
+These tools help keep the independent projects organized as the repository grows.

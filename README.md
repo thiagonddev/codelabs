@@ -127,11 +127,7 @@ Individual experiment directories contain their own source files, manifests, loc
 
 <br />
 
-- **Bash:** required by the repository utility scripts & Bash examples.
-
-<br />
-
-- **tree:** required only by the directory-tree script.
+- **Bash:** required by the repository utility scripts & Bash examples (version `3.2` or later).
 
 <br />
 
@@ -141,7 +137,7 @@ Individual experiment directories contain their own source files, manifests, loc
 
 There is no single root-level npm project.
 
-Package manifests are scoped to the JavaScript workspace & individual experiments.
+Package manifests are scoped to the JavaScript directory & individual experiments.
 
 <br />
 
@@ -189,7 +185,6 @@ bash languages/bash/intro/conditions.sh
 ---
 
 <br />
-
 
 ### Run Tests
 

@@ -2,15 +2,15 @@
 
 <br />
 
-This directory contains Express-based backend experiments written in TypeScript using the CommonJS module system.
+This directory contains backend experiments built with Express, TypeScript & Node.js.
 
 <br />
 
-The examples are separated by the behavior or integration being explored.
+Each implementation explores a specific aspect of building HTTP applications, from basic server configuration to database integration and authentication.
 
 <br />
 
-They are small learning implementations, not one application that should be started as a whole.
+The projects are intentionally separated so that individual concepts can be explored without requiring a single, tightly coupled application.
 
 <br />
 
@@ -18,21 +18,54 @@ They are small learning implementations, not one application that should be star
 
 <br />
 
-| Path                                                                                 | Focus                                                                         |
-| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| [`commonjs/server/basic/`](commonjs/server/basic/)                                   | Minimal Express application & server entry point.                             |
-| [`commonjs/server/cors/`](commonjs/server/cors/)                                     | CORS middleware configuration.                                                |
-| [`commonjs/server/routes/`](commonjs/server/routes/)                                 | Separate HTTP routes and request handling.                                    |
-| [`commonjs/database/sqlite/native/`](commonjs/database/sqlite/native/)               | Express endpoints using Node.js's native SQLite API.                          |
-| [`commonjs/auth/jwt/bcrypt/sqlite/native/`](commonjs/auth/jwt/bcrypt/sqlite/native/) | Registration, login & authenticated user access using JWT, bcrypt and SQLite. |
+### CommonJS
 
 <br />
 
-Each runnable example has its own `package.json` and may define a `dev` script.
+| Implementation                                                              | Description                                                |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [`server/basic/`](commonjs/server/basic/)                                   | Basic Express application & HTTP server initialization.    |
+| [`server/cors/`](commonjs/server/cors/)                                     | Cross-Origin Resource Sharing configuration.               |
+| [`server/routes/`](commonjs/server/routes/)                                 | Route organization and HTTP request handling.              |
+| [`database/sqlite/native/`](commonjs/database/sqlite/native/)               | Express application integrated with Node.js native SQLite. |
+| [`auth/jwt/bcrypt/sqlite/native/`](commonjs/auth/jwt/bcrypt/sqlite/native/) | Authentication using JWT, bcrypt & native SQLite.          |
 
 <br />
 
-Run it from the directory containing that manifest:
+Each implementation is an independent experiment and may have its own package manifest and configuration.
+
+<br />
+
+## Requirements
+
+<br />
+
+- Node.js `26.13.1` or later.
+- npm.
+
+<br />
+
+Individual experiments may introduce additional requirements.
+
+<br />
+
+## Getting Started
+
+<br />
+
+From the repository root, install the dependencies declared by the JavaScript projects:
+
+<br />
+
+```bash
+./scripts/js/setup.sh
+```
+
+<br />
+
+Then, from the repository root, navigate to the implementation you want to explore. For example:
+
+<br />
 
 ```bash
 cd languages/js/backend/node/frameworks/express/commonjs/server/basic
@@ -41,33 +74,87 @@ npm run dev
 
 <br />
 
-Change the path to the experiment you want to run.
+Other implementations can be started using their own package scripts.
 
 <br />
 
-Install its dependencies first using the repository's [JavaScript setup script](../../../../../../scripts/README.md).
+Always inspect the nearest `package.json` before executing an experiment.
 
 <br />
 
-## Dependency boundaries
+## Architecture & Organization
 
 <br />
 
-The Express dependency is declared in this directory's `package.json`.
+The implementations are organized by the concern being explored:
 
 <br />
 
-Middleware and other integrations are declared in their respective package manifests or in the Node.js backend workspace.
+- **Server:** Application initialization & HTTP server behavior.
 
 <br />
 
-For example, the JWT & bcrypt experiment has package-level dependencies for jsonwebtoken and bcrypt.
-
-The SQLite examples use the built-in `node:sqlite` API and do not require a separate SQLite npm driver.
+- **Middleware:** Cross-cutting request and response processing.
 
 <br />
 
-Check the nearest `package.json` before adding, removing or upgrading a dependency.
+- **Routes:** Endpoint organization & request handling.
+
+<br />
+
+- **Database:** Persistence and database integration.
+
+<br />
+
+- **Authentication:** Credential handling, password hashing & token-based authentication.
+
+<br />
+
+This organization makes it easier to compare implementations and understand how different backend concerns interact.
+
+<br />
+
+## Dependencies
+
+<br />
+
+The Express integration declares Express and its TypeScript declarations in its package manifest.
+
+<br />
+
+Individual experiments may declare additional dependencies closer to the implementation that requires them.
+
+<br />
+
+For example:
+
+<br />
+
+- `express` provides the HTTP application framework.
+
+<br />
+
+- `bcrypt` handles password hashing in authentication experiments.
+
+<br />
+
+- `jsonwebtoken` provides JWT creation and verification.
+
+<br />
+
+- Node.js `node:sqlite` provides native SQLite database access.
+
+<br />
+
+The Node.js backend package also provides shared middleware dependencies such as `cors` and `helmet`.
+
+<br />
+
+The native SQLite experiments do not require a separate SQLite npm driver.
+
+<br />
+
+Before changing a dependency, inspect the package manifest that owns it.
 
 <br />
 
@@ -75,21 +162,56 @@ Check the nearest `package.json` before adding, removing or upgrading a dependen
 
 <br />
 
-Some experiments import helpers, schemas or types from [`../../shared/`](../../shared/README.md).
-
-These are shared building blocks, not mandatory abstractions for every example.
+Some implementations reuse modules from [`../../shared/`](../../shared/README.md).
 
 <br />
 
-## HTTP Requests & Tests
+These resources may include:
 
 <br />
 
-Where present, `api.rest` files provide request examples for manual exploration.
+- Authentication middleware & related types.
+- Database schemas, validation and types.
+- Server configuration and initialization helpers.
+- Rate-limiting and request-slowdown utilities.
 
-The automated HTTP tests live in [`languages/js/tests/`](../../../../tests/README.md) & use Jest with Supertest.
+<br />
 
-The existing suite covers basic server behavior, routes and native SQLite integration.
+Shared modules are optional building blocks.
+
+<br />
+
+Their use depends on whether they provide a meaningful benefit to the implementation being explored.
+
+<br />
+
+## HTTP Requests & Testing
+
+<br />
+
+Where available, `.rest` files provide examples of HTTP requests that can be executed manually using a compatible REST client.
+
+<br />
+
+Automated HTTP tests are maintained separately under [`languages/js/tests/`](../../../../tests/README.md).
+
+<br />
+
+The test suite uses:
+
+<br />
+
+- **Jest** for test execution and assertions.
+- **SWC** through `@swc/jest` for TypeScript transformation.
+- **Supertest** for HTTP-level application testing.
+
+<br />
+
+The tests focus on observable application behavior rather than implementation details.
+
+<br />
+
+See the [Testing Guide](../../../../tests/README.md) for setup and execution instructions.
 
 <br />
 
@@ -97,24 +219,22 @@ The existing suite covers basic server behavior, routes and native SQLite integr
 
 <br />
 
-Some examples read environment variables for server configuration or authentication.
+Some implementations rely on environment variables for server configuration, database connections or authentication.
 
-Review the relevant package script and the referenced `.env.example` file before running an experiment.
+<br />
+
+Review each experiment's package scripts and environment templates before running it.
 
 <br />
 
 > [!CAUTION]
 >
-> Do not commit actual credentials.
+> These implementations are educational examples, not production-ready authentication or security solutions.
 >
-> The JWT development script currently loads a tracked example environment file; its sample secret is for disposable local experimentation only.
+> Never commit real credentials or private keys.
 >
-> Replace that configuration with a local ignored environment file before using a real secret.
-
-<br />
-
-These implementations are educational examples.
-
-<br />
-
-Authentication, CORS & security-header middleware should not be interpreted as a complete security design or production deployment configuration.
+> Use local environment files for actual secrets & keep them out of version control.
+>
+> The JWT development example currently loads a tracked `.env.example` file containing a disposable sample secret.
+>
+> Do not put a real secret in that file; change the local execution configuration to load a separate ignored environment file before using real credentials.
