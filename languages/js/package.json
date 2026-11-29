@@ -6,11 +6,11 @@
     "@swc/core": "^1.16.22",
     "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
-    "@types/node": "^26.6.7",
+    "@types/node": "^26.6.11",
     "jest": "^30.5.2",
     "jest-resolve": "^30.5.1",
     "knip": "^6.48.0",
-    "node-notifier": "^10.0.0",
+    "node-notifier": "^12.1.0",
     "syncpack": "^15.3.4",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
