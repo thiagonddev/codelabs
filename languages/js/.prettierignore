@@ -1,0 +1,18 @@
+# Dependencies
+**/node_modules/**
+
+# Generated files
+**/coverage/**
+**/dist/**
+**/build/**
+**/.next/**
+**/out/**
+**/vendor/**
+
+# Lockfiles
+**/package-lock.json
+**/npm-shrinkwrap.json
+**/yarn.lock
+**/pnpm-lock.yaml
+**/bun.lock
+**/bun.lockb

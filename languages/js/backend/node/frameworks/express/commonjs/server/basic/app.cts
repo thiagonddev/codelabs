@@ -1,16 +1,16 @@
-import type { Application } from "express";
+import type { Application } from 'express';
 
-const express = require("express");
-const cors = require("cors");
-const helmet = require("helmet");
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
 
 const app: Application = express();
 
 app.use(cors({ preflightContinue: true }));
 app.use(helmet());
 
-app.all("/{*splat}", (_req, res) => {
-  res.send("Hello, World!\n");
+app.all('/{*splat}', (_req, res) => {
+	res.send('Hello, World!\n');
 });
 
-export = app
+export = app;

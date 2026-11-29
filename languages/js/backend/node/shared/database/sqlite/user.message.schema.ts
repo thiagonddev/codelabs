@@ -1,6 +1,6 @@
-import type { UserMessageSchema as UserMessage } from "./user.message.types";
+import type { UserMessageSchema as UserMessage } from './user.message.types';
 
-import { baseDBUserSchema } from "./schema";
+import { baseDBUserSchema } from './schema';
 
 const selectAllUserMessagesQuery = `
     SELECT * FROM messages;
@@ -18,10 +18,10 @@ const deleteUserMessageQuery = `
 `;
 
 export const DBUserMessageSchema: UserMessage = {
-  ...baseDBUserSchema,
-  queries: {
-    selectAllUserMessages: selectAllUserMessagesQuery,
-    insertUserMessage: insertUserMessageQuery,
-    deleteUserMessage: deleteUserMessageQuery,
-  },
+	...baseDBUserSchema,
+	queries: {
+		selectAllUserMessages: selectAllUserMessagesQuery,
+		insertUserMessage: insertUserMessageQuery,
+		deleteUserMessage: deleteUserMessageQuery
+	}
 };

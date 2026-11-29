@@ -18,11 +18,11 @@ The goal is to understand runtime behavior & backend concepts through implementa
 
 <br />
 
-| Area | Focus |
-| --- | --- |
-| [`concepts/`](concepts/) | Node.js APIs & backend fundamentals, including CommonJS, HTTP servers, operating-system information, SQLite & Supabase. |
-| [`frameworks/express/`](frameworks/express/README.md) | Express server patterns, middleware, routing, database access and authentication experiments. |
-| [`shared/`](shared/README.md) | Reusable authentication, database and server types, schemas & helpers. |
+| Area                                                  | Focus                                                                                                                   |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [`concepts/`](concepts/)                              | Node.js APIs & backend fundamentals, including CommonJS, HTTP servers, operating-system information, SQLite & Supabase. |
+| [`frameworks/express/`](frameworks/express/README.md) | Express server patterns, middleware, routing, database access and authentication experiments.                           |
+| [`shared/`](shared/README.md)                         | Reusable authentication, database and server types, schemas & helpers.                                                  |
 
 <br />
 
@@ -55,11 +55,11 @@ The package manifest in this directory declares dependencies used by the Node.js
 
 <br />
 
-| Package | Purpose |
-| --- | --- |
-| `cors` | CORS middleware. |
-| `helmet` | HTTP security-header middleware. |
-| `@types/cors` | TypeScript declarations for CORS. |
+| Package       | Purpose                                   |
+| ------------- | ----------------------------------------- |
+| `cors`        | CORS middleware.                          |
+| `helmet`      | HTTP security-header middleware.          |
+| `@types/cors` | TypeScript declarations for CORS.         |
 | `@types/node` | TypeScript declarations for Node.js APIs. |
 
 <br />
@@ -148,14 +148,14 @@ Its current options include:
 
 <br />
 
-| Option | Value | Purpose |
-| --- | --- | --- |
-| `target` | `es2025` | Sets the ECMAScript language target. |
-| `module` | `NodeNext` | Uses Node.js-aware module semantics. |
+| Option             | Value      | Purpose                                                          |
+| ------------------ | ---------- | ---------------------------------------------------------------- |
+| `target`           | `es2025`   | Sets the ECMAScript language target.                             |
+| `module`           | `NodeNext` | Uses Node.js-aware module semantics.                             |
 | `moduleResolution` | `NodeNext` | Resolves modules according to Node.js package & extension rules. |
-| `strict` | `true` | Enables strict type checking. |
-| `noEmit` | `true` | Prevents TypeScript from generating output. |
-| `isolatedModules` | `true` | Enforces compatibility with single-file transpilation. |
+| `strict`           | `true`     | Enables strict type checking.                                    |
+| `noEmit`           | `true`     | Prevents TypeScript from generating output.                      |
+| `isolatedModules`  | `true`     | Enforces compatibility with single-file transpilation.           |
 
 <br />
 

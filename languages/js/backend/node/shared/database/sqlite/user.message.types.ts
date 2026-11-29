@@ -1,9 +1,9 @@
-import type { BaseDBSchema } from "../types";
+import type { BaseDBSchema } from '../types';
 
 export type UserMessageSchema = BaseDBSchema & {
-  queries: {
-    selectAllUserMessages: string;
-    insertUserMessage: string;
-    deleteUserMessage: string;
-  };
+	queries: {
+		selectAllUserMessages: string;
+		insertUserMessage: string;
+		deleteUserMessage: string;
+	};
 };

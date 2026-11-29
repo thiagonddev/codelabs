@@ -1,0 +1,5 @@
+root="$(git rev-parse --show-toplevel)" || exit 1
+
+cd "$root/languages/js" || exit 1
+
+npm exec -- lint-staged

@@ -64,14 +64,14 @@ See [Scripts](../../scripts/README.md) for the helper's behavior and options.
 
 <br />
 
-| Path | Responsibility |
-| --- | --- |
-| [`backend/node/`](backend/node/README.md) | Node.js runtime concepts, Express experiments and shared backend resources. |
-| [`tests/`](tests/README.md) | Jest configuration and Supertest-based HTTP tests. |
-| [`package.json`](package.json) | Jest, ts-jest, TypeScript, tsx and shared JavaScript tooling. |
-| [`tsconfig.json`](tsconfig.json) | Shared TypeScript compiler options. |
-| [`jest.config.ts`](jest.config.ts) | Jest runtime, transform, resolver and coverage configuration. |
-| [`jest.resolver.ts`](jest.resolver.ts) | Project-scoped resolution of relative `.cjs` specifiers to existing `.cts` source files. |
+| Path                                      | Responsibility                                                                           |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`backend/node/`](backend/node/README.md) | Node.js runtime concepts, Express experiments and shared backend resources.              |
+| [`tests/`](tests/README.md)               | Jest configuration and Supertest-based HTTP tests.                                       |
+| [`package.json`](package.json)            | Jest, ts-jest, TypeScript, tsx and shared JavaScript tooling.                            |
+| [`tsconfig.json`](tsconfig.json)          | Shared TypeScript compiler options.                                                      |
+| [`jest.config.ts`](jest.config.ts)        | Jest runtime, transform, resolver and coverage configuration.                            |
+| [`jest.resolver.ts`](jest.resolver.ts)    | Project-scoped resolution of relative `.cjs` specifiers to existing `.cts` source files. |
 
 <br />
 

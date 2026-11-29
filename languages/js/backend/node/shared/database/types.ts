@@ -1,9 +1,9 @@
-import z from "zod";
+import z from 'zod';
 
-import { baseUserValidationSchema } from "./validation";
+import { baseUserValidationSchema } from './validation';
 
 export type BaseDBSchema = {
-  createTable: string;
+	createTable: string;
 };
 
 export type BaseUserValidation = z.infer<typeof baseUserValidationSchema>;

@@ -1,24 +1,24 @@
-import type { DatabaseSync } from "node:sqlite";
-import type { Router } from "express";
+import type { DatabaseSync } from 'node:sqlite';
+import type { Router } from 'express';
 
-import type { UserMessageSchema } from "../../../../../../shared/database/sqlite/user.message.types";
+import type { UserMessageSchema } from '../../../../../../shared/database/sqlite/user.message.types';
 
-const express = require("express");
+const express = require('express');
 
-const createUserMessageController = require("./controller.cjs");
+const createUserMessageController = require('./controller.cjs');
 
 function createUserMessageRoutes(db: DatabaseSync, schema: UserMessageSchema) {
-  const router: Router = express.Router();
+	const router: Router = express.Router();
 
-  const controller = createUserMessageController(db, schema);
+	const controller = createUserMessageController(db, schema);
 
-  router.get("/", controller.indexUserMessages);
+	router.get('/', controller.indexUserMessages);
 
-  router.post("/", controller.storeUserMessage);
+	router.post('/', controller.storeUserMessage);
 
-  router.delete("/:id", controller.deleteUserMessage);
+	router.delete('/:id', controller.deleteUserMessage);
 
-  return router;
+	return router;
 }
 
 module.exports = createUserMessageRoutes;

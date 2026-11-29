@@ -1,45 +1,45 @@
-import type { Request, Response, NextFunction } from "express";
+import type { Request, Response, NextFunction } from 'express';
 
-import { getJWTSecret } from "./secret";
+import { getJWTSecret } from './secret';
 
-import jwt from 'jsonwebtoken'
+import jwt from 'jsonwebtoken';
 
 export function authenticateToken(req: Request, res: Response, next: NextFunction) {
-  const JWT_SECRET = getJWTSecret()
-  
-  const authHeader = req.headers.authorization;
+	const JWT_SECRET = getJWTSecret();
 
-  if (!authHeader) {
-    return res.status(401).json({
-      error: "Missing Authorization header",
-    });
-  }
+	const authHeader = req.headers.authorization;
 
-  const match = authHeader.match(/^Bearer\s+(\S+)$/);
+	if (!authHeader) {
+		return res.status(401).json({
+			error: 'Missing Authorization header'
+		});
+	}
 
-  if (!match) {
-    return res.status(401).json({
-      error: "Invalid Authorization header",
-    });
-  }
+	const match = authHeader.match(/^Bearer\s+(\S+)$/);
 
-  const token = match[1];
+	if (!match) {
+		return res.status(401).json({
+			error: 'Invalid Authorization header'
+		});
+	}
 
-  try {
-    const payload = jwt.verify(token, JWT_SECRET);
+	const token = match[1];
 
-    if (typeof payload === "string" || typeof payload.userId !== "number") {
-      return res.status(401).json({
-        error: "Invalid token payload",
-      });
-    }
+	try {
+		const payload = jwt.verify(token, JWT_SECRET);
 
-    req.userId = payload.userId;
+		if (typeof payload === 'string' || typeof payload.userId !== 'number') {
+			return res.status(401).json({
+				error: 'Invalid token payload'
+			});
+		}
 
-    next();
-  } catch {
-    return res.status(401).json({
-      error: "Invalid or expired token",
-    });
-  }
+		req.userId = payload.userId;
+
+		next();
+	} catch {
+		return res.status(401).json({
+			error: 'Invalid or expired token'
+		});
+	}
 }
