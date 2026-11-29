@@ -1,4 +1,4 @@
 {
-    "$schema": "./node_modules/syncpack/schema.json",
-    "source": ["**/package.json"]
+	"$schema": "./node_modules/syncpack/schema.json",
+	"source": ["**/package.json"]
 }

@@ -1,12 +1,12 @@
 {
-  "name": "routes",
-  "description": "",
-  "version": "1.0.0",
-  "author": "Thiago Nogueira",
-  "main": "index.cts",
-  "scripts": {
-    "dev": "node --import=tsx --watch --env-file=../../../../shared/server/configs/.env.example index.cts",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "type": "commonjs"
+	"name": "routes",
+	"description": "",
+	"version": "1.0.0",
+	"author": "Thiago Nogueira",
+	"main": "index.cts",
+	"scripts": {
+		"dev": "node --import=tsx --watch --env-file=../../../../shared/server/configs/.env.example index.cts",
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"type": "commonjs"
 }

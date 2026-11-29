@@ -1,6 +1,6 @@
 export type BaseDBUserSchema = {
-    createTable: string
-}
+	createTable: string;
+};
 
 const createTableQuery = `
     CREATE TABLE IF NOT EXISTS messages (
@@ -12,5 +12,5 @@ const createTableQuery = `
 `;
 
 export const baseDBUserSchema: BaseDBUserSchema = {
-  createTable: createTableQuery,
+	createTable: createTableQuery
 };

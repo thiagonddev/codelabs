@@ -100,12 +100,12 @@ The current examples use these environment-variable names:
 
 <br />
 
-| Variable | Used for | Example location |
-| --- | --- | --- |
-| `PORT` | Express server port | [`server/.env.example`](server/.env.example) |
-| `JWT_SECRET` | JWT signing & verification | [`auth/.env.example`](auth/.env.example) |
-| `SUPABASE_URL` | Supabase project URL | [`database/supabase/config/.env.example`](database/supabase/config/.env.example) |
-| `SUPABASE_KEY` | Supabase API key | [`database/supabase/config/.env.example`](database/supabase/config/.env.example) |
+| Variable       | Used for                   | Example location                                                                 |
+| -------------- | -------------------------- | -------------------------------------------------------------------------------- |
+| `PORT`         | Express server port        | [`server/.env.example`](server/.env.example)                                     |
+| `JWT_SECRET`   | JWT signing & verification | [`auth/.env.example`](auth/.env.example)                                         |
+| `SUPABASE_URL` | Supabase project URL       | [`database/supabase/config/.env.example`](database/supabase/config/.env.example) |
+| `SUPABASE_KEY` | Supabase API key           | [`database/supabase/config/.env.example`](database/supabase/config/.env.example) |
 
 <br />
 

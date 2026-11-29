@@ -1,196 +1,194 @@
-import type { IncomingMessage, ServerResponse } from "node:http";
+import type { IncomingMessage, ServerResponse } from 'node:http';
 
-import type { UserMessageValidation } from "../../../../shared/database/user.message.types";
+import type { UserMessageValidation } from '../../../../shared/database/user.message.types';
 
-const http = require("node:http");
+const http = require('node:http');
 
-const { supabase } = require("../../../../shared/database/supabase/db.ts");
+const { supabase } = require('../../../../shared/database/supabase/db.ts');
 
-const { StatusCodes } = require("../../../../shared/types.ts");
-const { VALID_PORT } = require("../../../../shared/server/port.ts");
+const { StatusCodes } = require('../../../../shared/types.ts');
+const { VALID_PORT } = require('../../../../shared/server/port.ts');
 
-const server = http.createServer(
-  async (req: IncomingMessage, res: ServerResponse) => {
-    const { OK, CREATED, NOT_FOUND_ERROR, SERVER_ERROR } = StatusCodes
-    
-    try {  
-      if (req.method === "GET" && req.url === "/") {
-        const { data, error } = await supabase
-          .from("supabase")
-          .select("id, username, email, message");
+const server = http.createServer(async (req: IncomingMessage, res: ServerResponse) => {
+	const { OK, CREATED, NOT_FOUND_ERROR, SERVER_ERROR } = StatusCodes;
 
-        if (error) {
-          console.error("Error fetching data:", error);
+	try {
+		if (req.method === 'GET' && req.url === '/') {
+			const { data, error } = await supabase
+				.from('supabase')
+				.select('id, username, email, message');
 
-          res.writeHead(SERVER_ERROR, {
-            "Content-Type": "application/json"
-          });
+			if (error) {
+				console.error('Error fetching data:', error);
 
-          return res.end(
-            JSON.stringify({
-              success: false,
-              error: "Error fetching data"
-            })
-          );
-        }
+				res.writeHead(SERVER_ERROR, {
+					'Content-Type': 'application/json'
+				});
 
-        console.log(data);
+				return res.end(
+					JSON.stringify({
+						success: false,
+						error: 'Error fetching data'
+					})
+				);
+			}
 
-        res.writeHead(OK, {
-          "Content-Type": "application/json"
-        });
+			console.log(data);
 
-        return res.end(
-          JSON.stringify({
-            success: true,
-            data
-          })
-        );
-      }
+			res.writeHead(OK, {
+				'Content-Type': 'application/json'
+			});
 
-      if (req.method === "POST" && req.url === "/") {
-        const newUser: UserMessageValidation = {
-          username: "thiagond",
-          email: "thiagond@example.com",
-          message: "User created with POST"
-        };
+			return res.end(
+				JSON.stringify({
+					success: true,
+					data
+				})
+			);
+		}
 
-        const { data, error } = await supabase
-          .from("supabase")
-          .insert([newUser])
-          .select("id, username, email, message")
-          .single();
+		if (req.method === 'POST' && req.url === '/') {
+			const newUser: UserMessageValidation = {
+				username: 'thiagond',
+				email: 'thiagond@example.com',
+				message: 'User created with POST'
+			};
 
-        if (error) {
-          console.error("Error inserting data:", error);
+			const { data, error } = await supabase
+				.from('supabase')
+				.insert([newUser])
+				.select('id, username, email, message')
+				.single();
 
-          res.writeHead(SERVER_ERROR, {
-            "Content-Type": "application/json"
-          });
+			if (error) {
+				console.error('Error inserting data:', error);
 
-          return res.end(
-            JSON.stringify({
-              success: false,
-              error: "Error adding user"
-            })
-          );
-        }
+				res.writeHead(SERVER_ERROR, {
+					'Content-Type': 'application/json'
+				});
 
-        console.log("User added:", data);
+				return res.end(
+					JSON.stringify({
+						success: false,
+						error: 'Error adding user'
+					})
+				);
+			}
 
-        res.writeHead(CREATED, {
-          "Content-Type": "application/json"
-        });
+			console.log('User added:', data);
 
-        return res.end(
-          JSON.stringify({
-            success: true,
-            message: "User added successfully",
-            data
-          })
-        );
-      }
+			res.writeHead(CREATED, {
+				'Content-Type': 'application/json'
+			});
 
-      if (req.method === "DELETE" && req.url === "/") {
-        const { data: lastUser, error: findError } = await supabase
-          .from("supabase")
-          .select("id, username, email, message")
-          .order("id", { ascending: false })
-          .limit(1)
-          .single();
+			return res.end(
+				JSON.stringify({
+					success: true,
+					message: 'User added successfully',
+					data
+				})
+			);
+		}
 
-        if (findError) {
-          console.error("Error finding last user:", findError);
+		if (req.method === 'DELETE' && req.url === '/') {
+			const { data: lastUser, error: findError } = await supabase
+				.from('supabase')
+				.select('id, username, email, message')
+				.order('id', { ascending: false })
+				.limit(1)
+				.single();
 
-          res.writeHead(NOT_FOUND_ERROR, {
-            "Content-Type": "application/json",
-          });
+			if (findError) {
+				console.error('Error finding last user:', findError);
 
-          return res.end(
-            JSON.stringify({
-              success: false,
-              error: "No user found"
-            })
-          );
-        }
+				res.writeHead(NOT_FOUND_ERROR, {
+					'Content-Type': 'application/json'
+				});
 
-        const { data: deletedUser, error: deleteError } = await supabase
-          .from("supabase")
-          .delete()
-          .eq("id", lastUser.id)
-          .select("id, username, email, message")
-          .maybeSingle();
+				return res.end(
+					JSON.stringify({
+						success: false,
+						error: 'No user found'
+					})
+				);
+			}
 
-        if (deleteError) {
-          console.error("Error deleting user:", deleteError);
+			const { data: deletedUser, error: deleteError } = await supabase
+				.from('supabase')
+				.delete()
+				.eq('id', lastUser.id)
+				.select('id, username, email, message')
+				.maybeSingle();
 
-          res.writeHead(SERVER_ERROR, {
-            "Content-Type": "application/json"
-          });
+			if (deleteError) {
+				console.error('Error deleting user:', deleteError);
 
-          return res.end(
-            JSON.stringify({
-              success: false,
-              error: "Error deleting user"
-            })
-          );
-        }
+				res.writeHead(SERVER_ERROR, {
+					'Content-Type': 'application/json'
+				});
 
-        if (!deletedUser) {
-          res.writeHead(NOT_FOUND_ERROR, {
-            "Content-Type": "application/json"
-          });
+				return res.end(
+					JSON.stringify({
+						success: false,
+						error: 'Error deleting user'
+					})
+				);
+			}
 
-          return res.end(
-            JSON.stringify({
-              success: false,
-              error: "User was already deleted"
-            })
-          );
-        }
+			if (!deletedUser) {
+				res.writeHead(NOT_FOUND_ERROR, {
+					'Content-Type': 'application/json'
+				});
 
-        console.log("User deleted:", lastUser);
+				return res.end(
+					JSON.stringify({
+						success: false,
+						error: 'User was already deleted'
+					})
+				);
+			}
 
-        res.writeHead(OK, {
-          "Content-Type": "application/json"
-        });
+			console.log('User deleted:', lastUser);
 
-        return res.end(
-          JSON.stringify({
-            success: true,
-            message: "Last user removed successfully",
-            data: lastUser
-          })
-        );
-      }
+			res.writeHead(OK, {
+				'Content-Type': 'application/json'
+			});
 
-      res.writeHead(NOT_FOUND_ERROR, {
-        "Content-Type": "application/json"
-      });
+			return res.end(
+				JSON.stringify({
+					success: true,
+					message: 'Last user removed successfully',
+					data: lastUser
+				})
+			);
+		}
 
-      return res.end(
-        JSON.stringify({
-          success: false,
-          error: "Route not found"
-        })
-      );
-    } catch (error) {
-      console.error("Server error:", error);
+		res.writeHead(NOT_FOUND_ERROR, {
+			'Content-Type': 'application/json'
+		});
 
-      res.writeHead(SERVER_ERROR, {
-        "Content-Type": "application/json"
-      });
+		return res.end(
+			JSON.stringify({
+				success: false,
+				error: 'Route not found'
+			})
+		);
+	} catch (error) {
+		console.error('Server error:', error);
 
-      return res.end(
-        JSON.stringify({
-          success: false,
-          error: "Server internal error"
-        })
-      );
-    }
-  },
-);
+		res.writeHead(SERVER_ERROR, {
+			'Content-Type': 'application/json'
+		});
+
+		return res.end(
+			JSON.stringify({
+				success: false,
+				error: 'Server internal error'
+			})
+		);
+	}
+});
 
 server.listen(VALID_PORT, () => {
-  console.log(`Server is running on port ${VALID_PORT}`);
+	console.log(`Server is running on port ${VALID_PORT}`);
 });

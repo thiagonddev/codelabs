@@ -1,42 +1,42 @@
-import request from "supertest";
+import request from 'supertest';
 
-import app from "../../../../../../../../backend/node/frameworks/express/commonjs/server/routes/app.cjs";
+import app from '../../../../../../../../backend/node/frameworks/express/commonjs/server/routes/app.cjs';
 
-describe("Express app", () => {
-  describe("GET /", () => {
-    it("should return a welcome message", async () => {
-      const response = await request(app).get("/");
+describe('Express app', () => {
+	describe('GET /', () => {
+		it('should return a welcome message', async () => {
+			const response = await request(app).get('/');
 
-      expect(response.status).toBe(200);
-      expect(response.text).toBe("Welcome! My name is Thiago.");
-    });
-  });
+			expect(response.status).toBe(200);
+			expect(response.text).toBe('Welcome! My name is Thiago.');
+		});
+	});
 
-  describe("GET /about", () => {
-    it("should return information about the developer", async () => {
-      const response = await request(app).get("/about");
+	describe('GET /about', () => {
+		it('should return information about the developer', async () => {
+			const response = await request(app).get('/about');
 
-      expect(response.status).toBe(200);
-      expect(response.text).toContain(
-        "I'm a software engineer with a passion for building scalable and efficient applications. I enjoy working with modern technologies and continuously learning new skills.",
-      );
-    });
+			expect(response.status).toBe(200);
+			expect(response.text).toContain(
+				"I'm a software engineer with a passion for building scalable and efficient applications. I enjoy working with modern technologies and continuously learning new skills."
+			);
+		});
 
-    describe("GET /contact", () => {
-      it("should return the contact email", async () => {
-        const response = await request(app).get("/contact");
+		describe('GET /contact', () => {
+			it('should return the contact email', async () => {
+				const response = await request(app).get('/contact');
 
-        expect(response.status).toBe(200);
-        expect(response.text).toBe("You can reach me at thiagond360@gmail.com");
-      });
-    });
+				expect(response.status).toBe(200);
+				expect(response.text).toBe('You can reach me at thiagond360@gmail.com');
+			});
+		});
 
-    describe("GET unknown routes", () => {
-      it("should return 404 for an unknown route", async () => {
-        const response = await request(app).get("/unknown");
+		describe('GET unknown routes', () => {
+			it('should return 404 for an unknown route', async () => {
+				const response = await request(app).get('/unknown');
 
-        expect(response.status).toBe(404);
-      });
-    });
-  });
+				expect(response.status).toBe(404);
+			});
+		});
+	});
 });

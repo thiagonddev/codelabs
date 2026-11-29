@@ -18,12 +18,12 @@ They are small learning implementations, not one application that should be star
 
 <br />
 
-| Path | Focus |
-| --- | --- |
-| [`commonjs/server/basic/`](commonjs/server/basic/) | Minimal Express application & server entry point. |
-| [`commonjs/server/cors/`](commonjs/server/cors/) | CORS middleware configuration. |
-| [`commonjs/server/routes/`](commonjs/server/routes/) | Separate HTTP routes and request handling. |
-| [`commonjs/database/sqlite/native/`](commonjs/database/sqlite/native/) | Express endpoints using Node.js's native SQLite API. |
+| Path                                                                                 | Focus                                                                         |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| [`commonjs/server/basic/`](commonjs/server/basic/)                                   | Minimal Express application & server entry point.                             |
+| [`commonjs/server/cors/`](commonjs/server/cors/)                                     | CORS middleware configuration.                                                |
+| [`commonjs/server/routes/`](commonjs/server/routes/)                                 | Separate HTTP routes and request handling.                                    |
+| [`commonjs/database/sqlite/native/`](commonjs/database/sqlite/native/)               | Express endpoints using Node.js's native SQLite API.                          |
 | [`commonjs/auth/jwt/bcrypt/sqlite/native/`](commonjs/auth/jwt/bcrypt/sqlite/native/) | Registration, login & authenticated user access using JWT, bcrypt and SQLite. |
 
 <br />
@@ -41,7 +41,7 @@ npm run dev
 
 <br />
 
-Change the path to the experiment you want to run. 
+Change the path to the experiment you want to run.
 
 <br />
 
@@ -89,7 +89,6 @@ Where present, `api.rest` files provide request examples for manual exploration.
 
 The automated HTTP tests live in [`languages/js/tests/`](../../../../tests/README.md) & use Jest with Supertest.
 
-
 The existing suite covers basic server behavior, routes and native SQLite integration.
 
 <br />
@@ -98,7 +97,7 @@ The existing suite covers basic server behavior, routes and native SQLite integr
 
 <br />
 
-Some examples read environment variables for server configuration or authentication. 
+Some examples read environment variables for server configuration or authentication.
 
 Review the relevant package script and the referenced `.env.example` file before running an experiment.
 

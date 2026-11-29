@@ -30,10 +30,10 @@ npm test
 
 The available scripts are:
 
-| Command | Purpose |
-| --- | --- |
-| `npm test` | Run the Jest suite. |
-| `npm run test:watch` | Rerun tests as files change. |
+| Command                 | Purpose                                  |
+| ----------------------- | ---------------------------------------- |
+| `npm test`              | Run the Jest suite.                      |
+| `npm run test:watch`    | Rerun tests as files change.             |
 | `npm run test:coverage` | Run tests and generate coverage reports. |
 
 <br />
@@ -54,10 +54,10 @@ Tests are organized by the implementation they exercise:
 
 <br />
 
-| Test | Subject |
-| --- | --- |
-| [Basic server](jest/backend/supertest/frameworks/express/server/basic/server.test.ts) | Basic Express application behavior. |
-| [Routes](jest/backend/supertest/frameworks/express/server/routes/routes.test.ts) | HTTP route handling. |
+| Test                                                                                             | Subject                                            |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+| [Basic server](jest/backend/supertest/frameworks/express/server/basic/server.test.ts)            | Basic Express application behavior.                |
+| [Routes](jest/backend/supertest/frameworks/express/server/routes/routes.test.ts)                 | HTTP route handling.                               |
 | [Native SQLite](jest/backend/supertest/frameworks/express/database/sqlite/native/sqlite.test.ts) | Express endpoints backed by Node.js native SQLite. |
 
 <br />
@@ -128,7 +128,6 @@ It does not rewrite arbitrary package imports or every file extension.
 <br />
 
 The eligibility check is based on the importing file's directory; the resolver does not independently enforce that the resolved `.cts` path remains inside `rootDir`.
-
 
 <br />
 

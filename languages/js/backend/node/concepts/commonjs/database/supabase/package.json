@@ -1,14 +1,14 @@
 {
-  "name": "node-supabase",
-  "description": "A brief description of my Node.js application",
-  "version": "1.0.0",
-  "author": "Thiago Nogueira",
-  "keywords": [],
-  "license": "ISC",
-  "main": "index.cts",
-  "scripts": {
-    "dev": "node --import=tsx --watch --env-file=../../../../shared/server/configs/.env.example --env-file=../../../../shared/database/supabase/configs/.env index.cts",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "type": "commonjs"
+	"name": "node-supabase",
+	"description": "A brief description of my Node.js application",
+	"version": "1.0.0",
+	"author": "Thiago Nogueira",
+	"keywords": [],
+	"license": "ISC",
+	"main": "index.cts",
+	"scripts": {
+		"dev": "node --import=tsx --watch --env-file=../../../../shared/server/configs/.env.example --env-file=../../../../shared/database/supabase/configs/.env index.cts",
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"type": "commonjs"
 }
