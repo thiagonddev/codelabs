@@ -3,17 +3,17 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@swc/core": "^1.16.22",
+    "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.7",
-    "@typescript/native": "npm:typescript@^7.0.2",
     "jest": "^30.5.2",
     "jest-resolve": "^30.5.1",
     "knip": "^6.48.0",
     "node-notifier": "^10.0.0",
     "syncpack": "^15.3.4",
-    "ts-jest": "^29.4.15",
     "tsx": "^4.23.15",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=26.13.1"
@@ -29,6 +29,6 @@
     "test": "jest",
     "test:coverage": "jest --coverage",
     "test:watch": "jest --watch",
-    "typecheck": "node node_modules/@typescript/native/bin/tsc --noEmit"
+    "typecheck": "tsc --noEmit"
   }
 }

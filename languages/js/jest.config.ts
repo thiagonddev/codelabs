@@ -1,8 +1,11 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import type { Config } from "jest";
 
-import { createDefaultPreset } from "ts-jest";
-
-const tsJestTransformCfg = createDefaultPreset().transform;
+const swcConfig = JSON.parse(
+  readFileSync(resolve(process.cwd(), ".swcrc"), "utf8"),
+);
 
 const config: Config = {
   coverageReporters: ["text", "text-summary", "html", "json", "json-summary"],
@@ -12,8 +15,7 @@ const config: Config = {
   resolver: "<rootDir>/jest.resolver.ts",
 
   transform: {
-    ...tsJestTransformCfg,
-    "^.+\\.cts$": "ts-jest",
+    "^.+\\.(?:ts|cts)$": ["@swc/jest", swcConfig],
   },
 
   notify: true,
