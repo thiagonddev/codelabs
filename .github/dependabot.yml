@@ -1,7 +1,6 @@
 version: 2
 
 updates:
-  # Update dependencies in every Node.js project.
   - package-ecosystem: "npm"
     directories:
       - "/languages/js"
@@ -14,7 +13,7 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
-      time: "09:00"
+      time: "00:00"
       timezone: "America/Sao_Paulo"
     open-pull-requests-limit: 10
     groups:
@@ -29,13 +28,12 @@ updates:
       prefix: "chore"
       include: "scope"
 
-  # Keep GitHub Actions up to date.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
-      time: "09:00"
+      time: "00:00"
       timezone: "America/Sao_Paulo"
     labels:
       - "dependencies"
