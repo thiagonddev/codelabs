@@ -1,0 +1,76 @@
+name: Tests (Jest)
+
+on:
+  push:
+    paths:
+      - "languages/js/**"
+      - ".github/workflows/jest.yml"
+
+  pull_request:
+    paths:
+      - "languages/js/**"
+      - ".github/workflows/jest.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jest-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Jest / Node.js 26
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      CI: "true"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+            persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "26.13.1"
+          cache: npm
+          cache-dependency-path: |
+            languages/js/package-lock.json
+            languages/js/backend/node/package-lock.json
+            languages/js/backend/node/frameworks/express/package-lock.json
+            languages/js/tests/jest/backend/supertest/package-lock.json
+
+      - name: Install shared dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js
+
+      - name: Install Node.js backend dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/backend/node
+
+      - name: Install Express dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/backend/node/frameworks/express
+
+      - name: Install Supertest dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/tests/jest/backend/supertest
+
+      - name: Run Jest
+        run: npm run test:coverage -- --ci
+        working-directory: languages/js
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: jest-coverage
+          path: languages/js/tests/jest/coverage/
+          if-no-files-found: ignore
+          retention-days: 14
