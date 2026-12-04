@@ -7,7 +7,7 @@ import type { UserMessageController } from '../../../../../../shared/database/us
 import type { UserMessageSchema } from '../../../../../../shared/database/sqlite/user.message.types';
 
 const {
-	userMessageValidationSchema
+	userMessageInputValidationSchema
 } = require('../../../../../../shared/database/user.message.validation.ts');
 
 const createUserMessageRepository = require('./repository.cjs');
@@ -42,7 +42,7 @@ function createUserMessageController(
 	};
 
 	const storeUserMessage: RequestHandler = (req, res) => {
-		const valid = userMessageValidationSchema.safeParse(req.body);
+		const valid = userMessageInputValidationSchema.safeParse(req.body);
 
 		if (!valid.success) {
 			console.log(valid.error.issues);

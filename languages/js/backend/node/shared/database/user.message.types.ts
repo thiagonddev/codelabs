@@ -3,7 +3,10 @@ import type { RequestHandler } from 'express';
 
 import type z from 'zod';
 
-import { userMessageValidationSchema } from './user.message.validation';
+import {
+	userMessageValidationSchema,
+	userMessageInputValidationSchema
+} from './user.message.validation';
 
 type StatementMethod<T extends 'all' | 'get' | 'run'> = ReturnType<
 	ReturnType<DatabaseSync['prepare']>[T]
@@ -11,7 +14,7 @@ type StatementMethod<T extends 'all' | 'get' | 'run'> = ReturnType<
 
 export type UserMessageRepository = {
 	findAll(): StatementMethod<'all'>;
-	create(valid: { data: UserMessageValidation }): StatementMethod<'run'>;
+	create(valid: { data: UserMessageInput }): StatementMethod<'run'>;
 	deleteById(userId: number): StatementMethod<'get'>;
 };
 
@@ -21,4 +24,5 @@ export type UserMessageController = {
 	deleteUserMessage: RequestHandler;
 };
 
-export type UserMessageValidation = z.infer<typeof userMessageValidationSchema>;
+export type UserMessageInput = z.infer<typeof userMessageInputValidationSchema>;
+export type UserMessage = z.infer<typeof userMessageValidationSchema>;

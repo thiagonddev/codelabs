@@ -3,8 +3,8 @@ import type { DatabaseSync } from 'node:sqlite';
 import type { UserMessageSchema } from '../../../../../../shared/database/sqlite/user.message.types';
 
 import type {
-	UserMessageValidation,
-	UserMessageRepository
+	UserMessageRepository,
+	UserMessageInput
 } from '../../../../../../shared/database/user.message.types';
 
 function createUserMessageRepository(
@@ -15,7 +15,7 @@ function createUserMessageRepository(
 		return db.prepare(schema.queries.selectAllUserMessages).all();
 	}
 
-	function create(valid: { data: UserMessageValidation }) {
+	function create(valid: { data: UserMessageInput }) {
 		return db.prepare(schema.queries.insertUserMessage).run(valid.data);
 	}
 
