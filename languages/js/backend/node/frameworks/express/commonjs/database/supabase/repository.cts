@@ -1,6 +1,9 @@
 import type { Supabase } from '../../../../../shared/database/supabase/types';
 
-import type { UserMessageValidation } from '../../../../../shared/database/user.message.types';
+import type {
+	UserMessage,
+	UserMessageInput
+} from '../../../../../shared/database/user.message.types';
 
 const { supabase } = require('../../../../../shared/database/supabase/db.ts');
 
@@ -11,7 +14,7 @@ function createUserMessageRepository() {
 		return await dbClient.from('supabase').select('id, username, email, message');
 	}
 
-	async function createUser(user: UserMessageValidation) {
+	async function createUser(user: UserMessageInput) {
 		return await dbClient
 			.from('supabase')
 			.insert([user])
@@ -28,7 +31,7 @@ function createUserMessageRepository() {
 			.maybeSingle();
 	}
 
-	async function deleteLastUser(lastUser: any) {
+	async function deleteLastUser(lastUser: UserMessage) {
 		return await dbClient
 			.from('supabase')
 			.delete()

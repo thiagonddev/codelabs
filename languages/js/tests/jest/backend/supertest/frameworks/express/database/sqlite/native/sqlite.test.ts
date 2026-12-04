@@ -1,6 +1,6 @@
 import type { DatabaseSync as DBConfigType } from 'node:sqlite';
 
-import type { UserMessageValidation } from '../../../../../../../../../backend/node/shared/database/user.message.types';
+import type { UserMessageInput } from '../../../../../../../../../backend/node/shared/database/user.message.types';
 
 import { DatabaseSync } from 'node:sqlite';
 
@@ -10,7 +10,7 @@ import { DBUserMessageSchema } from '../../../../../../../../../backend/node/sha
 
 import createApp from '../../../../../../../../../backend/node/frameworks/express/commonjs/database/sqlite/native/app.cjs';
 
-const userMocks: UserMessageValidation[] = [
+const userMocks: UserMessageInput[] = [
 	{
 		username: 'Thiago Nogueira',
 		email: 'thiagond360@gmail.com',
@@ -27,10 +27,10 @@ describe('Express SQLite app', () => {
 	let db: DBConfigType;
 	let app: ReturnType<typeof createApp>;
 
-	const insertUser = (user: UserMessageValidation) =>
+	const insertUser = (user: UserMessageInput) =>
 		db.prepare(DBUserMessageSchema.queries.insertUserMessage).run(user);
 
-	const insertUsers = (users: UserMessageValidation[] = userMocks) => users.map(insertUser);
+	const insertUsers = (users: UserMessageInput[] = userMocks) => users.map(insertUser);
 
 	const getMessages = () => db.prepare(DBUserMessageSchema.queries.selectAllUserMessages).all();
 

@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
-import type { UserMessageValidation } from '../../../../shared/database/user.message.types';
+import type { UserMessageInput } from '../../../../shared/database/user.message.types';
 
 const http = require('node:http');
 
@@ -48,7 +48,7 @@ const server = http.createServer(async (req: IncomingMessage, res: ServerRespons
 		}
 
 		if (req.method === 'POST' && req.url === '/') {
-			const newUser: UserMessageValidation = {
+			const newUser: UserMessageInput = {
 				username: 'thiagond',
 				email: 'thiagond@example.com',
 				message: 'User created with POST'

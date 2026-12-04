@@ -2,13 +2,17 @@ import type { RequestHandler } from 'express';
 
 import type z from 'zod';
 
-import { userMessageValidationSchema } from '../../../../../shared/database/user.message.validation';
+import type { UserMessageController } from '../../../../../shared/database/user.message.types';
+
+const {
+	userMessageInputValidationSchema
+} = require('../../../../../shared/database/user.message.validation.ts');
 
 const createUserMessageRepository = require('./repository.cjs');
 
 const { StatusCodes } = require('../../../../../shared/types.ts');
 
-function createSupabaseUserMessageController() {
+function createSupabaseUserMessageController(): UserMessageController {
 	const { CREATED, BUSINESS_ERROR, NOT_FOUND_ERROR, SERVER_ERROR } = StatusCodes;
 
 	const { findAllUsers, createUser, findLastUser, deleteLastUser } =
@@ -36,7 +40,7 @@ function createSupabaseUserMessageController() {
 	};
 
 	const storeUserMessage: RequestHandler = async (req, res) => {
-		const valid = userMessageValidationSchema.safeParse(req.body);
+		const valid = userMessageInputValidationSchema.safeParse(req.body);
 
 		if (!valid.success) {
 			console.log(valid.error.issues);

@@ -6,7 +6,6 @@
 	"type": "commonjs",
 	"main": "server.cts",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1",
 		"dev": "node --import=tsx --watch --env-file=../../../../../shared/database/supabase/configs/.env server.cts"
 	}
 }
