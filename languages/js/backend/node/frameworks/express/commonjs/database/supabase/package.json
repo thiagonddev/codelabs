@@ -1,0 +1,12 @@
+{
+	"name": "express-supabase",
+	"version": "1.0.0",
+	"description": "",
+	"author": "Thiago Nogueira",
+	"type": "commonjs",
+	"main": "server.cts",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"dev": "node --import=tsx --watch --env-file=../../../../../shared/database/supabase/configs/.env server.cts"
+	}
+}

@@ -1,0 +1,17 @@
+@baseUrl = http://localhost:3000
+
+### GET - Get all users
+GET {{baseUrl}}/
+
+### POST - Create a user
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+    "username": "Thiago Nogueira",
+    "email": "thiagond360@gmail.com",
+    "message": "This is a INSERT SQL statement!"
+}
+
+### DELETE - Delete the last user
+DELETE {{baseUrl}}/
