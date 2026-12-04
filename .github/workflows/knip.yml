@@ -1,0 +1,70 @@
+name: Unused Code (Knip)
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "languages/js/**"
+      - ".github/workflows/knip.yml"
+
+  pull_request:
+    branches:
+      - master
+    paths:
+      - "languages/js/**"
+      - ".github/workflows/knip.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: knip-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  knip:
+    name: Knip / Node.js 26
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: languages/js
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "26.13.1"
+          cache: npm
+          cache-dependency-path: |
+            languages/js/package-lock.json
+            languages/js/backend/node/package-lock.json
+            languages/js/backend/node/frameworks/express/package-lock.json
+            languages/js/tests/jest/backend/supertest/package-lock.json
+
+      - name: Install shared dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Install Node.js backend dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/backend/node
+
+      - name: Install Express dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/backend/node/frameworks/express
+
+      - name: Install Supertest dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/tests/jest/backend/supertest
+
+      - name: Run Knip
+        run: npm run knip -- --reporter symbols --reporter github-actions
