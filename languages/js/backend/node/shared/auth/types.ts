@@ -2,15 +2,14 @@ import type z from 'zod';
 
 import type { RequestHandler } from 'express';
 
-import type { BaseDBSchema } from '../database/types';
+import type { BaseDBUserSchema } from '../database/types';
 
 import {
 	authRegisterUserValidationSchema,
-	authLoginUserValidationSchema,
-	authUserPayloadValidationSchema
+	authLoginUserValidationSchema
 } from './validation.schema';
 
-export type AuthUserSchema = BaseDBSchema & {
+export type AuthUserSchema = BaseDBUserSchema & {
 	queries: {
 		userRegisterMatch: string;
 		userInsert: string;
@@ -28,5 +27,3 @@ export type AuthUserController = {
 export type AuthRegisterUserValidation = z.infer<typeof authRegisterUserValidationSchema>;
 
 export type AuthLoginUserValidation = z.infer<typeof authLoginUserValidationSchema>;
-
-export type AuthUserPayloadValidation = z.infer<typeof authUserPayloadValidationSchema>;

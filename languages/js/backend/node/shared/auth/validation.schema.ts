@@ -10,11 +10,3 @@ export const authRegisterUserValidationSchema = baseUserValidationSchema.extend(
 });
 
 export const authLoginUserValidationSchema = authRegisterUserValidationSchema.omit({ email: true });
-
-export const authUserPayloadValidationSchema = authRegisterUserValidationSchema
-	.extend({
-		id: z.int().positive()
-	})
-	.omit({
-		email: true
-	});
