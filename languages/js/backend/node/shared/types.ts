@@ -1,4 +1,4 @@
-export enum StatusCodes {
+enum StatusCodes {
 	OK = 200,
 	CREATED = 201,
 	BAD_REQUEST_ERROR = 400,
@@ -9,3 +9,7 @@ export enum StatusCodes {
 	TOO_MANY_REQUESTS_ERROR = 429,
 	SERVER_ERROR = 500
 }
+
+export = { StatusCodes };
+
+module.exports.StatusCodes = StatusCodes;
