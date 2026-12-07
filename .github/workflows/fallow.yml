@@ -1,0 +1,101 @@
+name: Dead Code (Fallow)
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "languages/js/**"
+      - ".github/workflows/fallow.yml"
+
+  pull_request:
+    branches:
+      - master
+    paths:
+      - "languages/js/**"
+      - ".github/workflows/fallow.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fallow-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fallow:
+    name: Fallow / Node.js 26
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: languages/js
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "26.13.1"
+          cache: npm
+          cache-dependency-path: |
+            languages/js/package-lock.json
+            languages/js/backend/node/package-lock.json
+            languages/js/backend/node/shared/package-lock.json
+            languages/js/backend/node/shared/auth/jwt/package-lock.json
+            languages/js/backend/node/shared/database/supabase/package-lock.json
+            languages/js/backend/node/frameworks/express/package-lock.json
+            languages/js/backend/node/frameworks/express/commonjs/auth/jwt/package-lock.json
+            languages/js/backend/node/frameworks/express/commonjs/auth/jwt/bcrypt/package-lock.json
+            languages/js/tests/jest/backend/supertest/package-lock.json
+
+      - name: Install shared dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Install Node.js backend dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/backend/node
+
+      - name: Install shared Node.js dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/backend/node/shared
+
+      - name: Install shared JWT dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/backend/node/shared/auth/jwt
+
+      - name: Install shared Supabase dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/backend/node/shared/database/supabase
+
+      - name: Install Express dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/backend/node/frameworks/express
+
+      - name: Install Express JWT dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/backend/node/frameworks/express/commonjs/auth/jwt
+
+      - name: Install bcrypt dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/backend/node/frameworks/express/commonjs/auth/jwt/bcrypt
+
+      - name: Install Supertest dependencies
+        run: npm ci --ignore-scripts
+        working-directory: languages/js/tests/jest/backend/supertest
+
+      - name: Run Fallow
+        uses: fallow-rs/fallow@f682a1c0fcd9f1d30638998cbadbc3ab33d439e0
+        with:
+          root: languages/js
+          command: dead-code
+          auto-changed-since: false
+          fail-on-issues: true
+          fail-on-empty-analysis: true
