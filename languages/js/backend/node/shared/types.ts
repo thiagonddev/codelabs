@@ -11,5 +11,3 @@ enum StatusCodes {
 }
 
 export = { StatusCodes };
-
-module.exports.StatusCodes = StatusCodes;

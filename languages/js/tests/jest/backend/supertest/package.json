@@ -1,4 +1,5 @@
 {
+	"private": true,
 	"name": "jest-supertest",
 	"version": "1.0.0",
 	"devDependencies": {

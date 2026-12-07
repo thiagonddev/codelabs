@@ -1,6 +1,7 @@
 {
 	"name": "jwt-bcrypt-native-sqlite",
 	"description": "",
+	"private": true,
 	"version": "1.0.0",
 	"author": "Thiago Nogueira",
 	"main": "server.cts",

@@ -1,6 +1,7 @@
 {
 	"name": "opsys",
 	"description": "",
+	"private": true,
 	"version": "1.0.0",
 	"author": "Thiago Nogueira",
 	"main": "index.cts",

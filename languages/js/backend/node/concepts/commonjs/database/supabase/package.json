@@ -1,6 +1,7 @@
 {
 	"name": "node-supabase",
 	"description": "A brief description of my Node.js application",
+	"private": true,
 	"version": "1.0.0",
 	"author": "Thiago Nogueira",
 	"keywords": [],

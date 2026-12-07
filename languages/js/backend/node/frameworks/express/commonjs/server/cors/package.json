@@ -1,6 +1,7 @@
 {
 	"name": "express-cors",
 	"description": "",
+	"private": true,
 	"version": "1.0.0",
 	"author": "Thiago Nogueira",
 	"main": "server.cts",
