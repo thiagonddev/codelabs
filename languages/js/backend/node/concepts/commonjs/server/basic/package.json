@@ -1,6 +1,7 @@
 {
 	"name": "server-basic",
 	"description": "",
+	"private": true,
 	"version": "1.0.0",
 	"author": "Thiago Nogueira",
 	"license": "ISC",

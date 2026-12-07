@@ -1,0 +1,16 @@
+{
+	"$schema": "./node_modules/fallow/schema.json",
+	// Migrated from knip.json
+	"rules": {
+		"unused-dev-dependencies": "error",
+		"unused-namespace-members": "error",
+		"unlisted-binaries": "error",
+		"duplicate-export-aliases": "error"
+	},
+	"includeEntryExports": true,
+	"workspaces": {
+		"patterns": ["backend/node", "backend/node/**", "tests/**"]
+	},
+	"supportEntry": ["jest.resolver.ts"],
+	"ignoreDependencies": ["cz-git"]
+}
