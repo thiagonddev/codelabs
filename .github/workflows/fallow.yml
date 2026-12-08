@@ -54,6 +54,16 @@ jobs:
         run: |
           set -euo pipefail
 
+          lockfile_list="$(mktemp)"
+          trap 'rm -f "$lockfile_list"' EXIT
+
+          if ! find . \
+            -type d -name node_modules -prune -o \
+            -type f -name package-lock.json -print0 > "$lockfile_list"; then
+            echo "::error::Failed to discover npm package-lock.json files."
+            exit 1
+          fi
+
           while IFS= read -r -d '' lockfile; do
             package_dir="${lockfile%/package-lock.json}"
 
@@ -65,11 +75,7 @@ jobs:
             )
 
             echo "::endgroup::"
-          done < <(
-            find . \
-              -type d -name node_modules -prune -o \
-              -type f -name package-lock.json -print0
-          )
+          done < "$lockfile_list"
 
       - name: Run Fallow
         uses: fallow-rs/fallow@f682a1c0fcd9f1d30638998cbadbc3ab33d439e0
