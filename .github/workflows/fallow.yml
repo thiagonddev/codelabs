@@ -47,49 +47,35 @@ jobs:
           cache: npm
           cache-dependency-path: |
             languages/js/package-lock.json
-            languages/js/backend/node/package-lock.json
-            languages/js/backend/node/shared/package-lock.json
-            languages/js/backend/node/shared/auth/jwt/package-lock.json
-            languages/js/backend/node/shared/database/supabase/package-lock.json
-            languages/js/backend/node/frameworks/express/package-lock.json
-            languages/js/backend/node/frameworks/express/commonjs/auth/jwt/package-lock.json
-            languages/js/backend/node/frameworks/express/commonjs/auth/jwt/bcrypt/package-lock.json
-            languages/js/tests/jest/backend/supertest/package-lock.json
+            languages/js/**/package-lock.json
 
-      - name: Install shared dependencies
-        run: npm ci --ignore-scripts
+      - name: Install npm dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
 
-      - name: Install Node.js backend dependencies
-        run: npm ci --ignore-scripts
-        working-directory: languages/js/backend/node
+          lockfile_list="$(mktemp)"
+          trap 'rm -f "$lockfile_list"' EXIT
 
-      - name: Install shared Node.js dependencies
-        run: npm ci --ignore-scripts
-        working-directory: languages/js/backend/node/shared
+          if ! find . \
+            -type d -name node_modules -prune -o \
+            -type f -name package-lock.json -print0 > "$lockfile_list"; then
+            echo "::error::Failed to discover npm package-lock.json files."
+            exit 1
+          fi
 
-      - name: Install shared JWT dependencies
-        run: npm ci --ignore-scripts
-        working-directory: languages/js/backend/node/shared/auth/jwt
+          while IFS= read -r -d '' lockfile; do
+            package_dir="${lockfile%/package-lock.json}"
 
-      - name: Install shared Supabase dependencies
-        run: npm ci --ignore-scripts
-        working-directory: languages/js/backend/node/shared/database/supabase
+            echo "::group::Installing dependencies in ${package_dir}"
 
-      - name: Install Express dependencies
-        run: npm ci --ignore-scripts
-        working-directory: languages/js/backend/node/frameworks/express
+            (
+              cd "$package_dir"
+              npm ci --ignore-scripts
+            )
 
-      - name: Install Express JWT dependencies
-        run: npm ci --ignore-scripts
-        working-directory: languages/js/backend/node/frameworks/express/commonjs/auth/jwt
-
-      - name: Install bcrypt dependencies
-        run: npm ci --ignore-scripts
-        working-directory: languages/js/backend/node/frameworks/express/commonjs/auth/jwt/bcrypt
-
-      - name: Install Supertest dependencies
-        run: npm ci --ignore-scripts
-        working-directory: languages/js/tests/jest/backend/supertest
+            echo "::endgroup::"
+          done < "$lockfile_list"
 
       - name: Run Fallow
         uses: fallow-rs/fallow@f682a1c0fcd9f1d30638998cbadbc3ab33d439e0
