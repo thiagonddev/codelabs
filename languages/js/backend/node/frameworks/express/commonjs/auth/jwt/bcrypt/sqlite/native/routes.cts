@@ -8,15 +8,12 @@ const express = require('express') as typeof Express;
 
 const createAuthUserController = require('./controller.cts');
 
-const { getJWTSecret } = require('../../../../../../../../shared/auth/jwt/secret.ts');
 const { authenticateToken } = require('../../../../../../../../shared/auth/jwt/middleware.ts');
 
 function createAuthUserRoutes(db: DatabaseSync, schema: AuthUserSchema) {
 	const router = express.Router();
 
-	const JWT_SECRET = getJWTSecret();
-
-	const controller = createAuthUserController(db, schema, JWT_SECRET);
+	const controller = createAuthUserController(db, schema);
 
 	router.post('/register', controller.registerAuthUser);
 	router.post('/login', controller.loginAuthUser);

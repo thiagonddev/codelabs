@@ -1,17 +1,11 @@
 import type { DatabaseSync } from 'node:sqlite';
 import type { RequestHandler } from 'express';
 
-import type Bcrypt from 'bcrypt';
-import type JWT from 'jsonwebtoken';
-
 import type {
 	AuthUserSchema,
 	AuthUserController,
 	AuthRegisterUserValidation
 } from '../../../../../../../../shared/auth/types';
-
-const bcrypt = require('bcrypt') as typeof Bcrypt;
-const jwt = require('jsonwebtoken') as typeof JWT;
 
 const { validateUserData } = require('../../../../../../../../shared/auth/validation.ts');
 
@@ -20,15 +14,11 @@ const {
 	authLoginUserValidationSchema
 } = require('../../../../../../../../shared/auth/validation.schema.ts');
 
-const createAuthUserRepository = require('./repository.cjs');
+const createAuthUserServices = require('./services.cjs');
 
 const { StatusCodes } = require('../../../../../../../../shared/types.ts');
 
-function createAuthUserController(
-	db: DatabaseSync,
-	schema: AuthUserSchema,
-	jwtSecret: string
-): AuthUserController {
+function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): AuthUserController {
 	const {
 		CREATED,
 		BUSINESS_ERROR,
@@ -38,37 +28,27 @@ function createAuthUserController(
 		SERVER_ERROR
 	} = StatusCodes;
 
-	const { createUser, findUser } = createAuthUserRepository(db, schema);
+	const { register, login, dashboard } = createAuthUserServices(db, schema);
 
 	const registerAuthUser: RequestHandler = async (req, res) => {
 		try {
-			const valid = validateUserData(authRegisterUserValidationSchema, req.body);
+			const validUser = validateUserData(authRegisterUserValidationSchema, req.body);
 
-			if (!valid.data) {
-				return res.status(BUSINESS_ERROR).json(valid.errors);
+			if (!validUser.data) {
+				return res.status(BUSINESS_ERROR).json(validUser.errors);
 			}
 
-			const { username, email, password }: AuthRegisterUserValidation = valid.data;
+			const { username, email, password }: AuthRegisterUserValidation = validUser.data;
 
-			const existingUser = findUser('registration', { username, email });
+			const userRegister = await register({ username, email, password });
 
-			if (existingUser) {
-				return res.status(DUPLICATE_ERROR).json({
-					error: 'User already exists'
-				});
+			if (userRegister.error?.type === 'DUPLICATE_USER') {
+				return res.status(DUPLICATE_ERROR).json({ error: userRegister.error.message });
 			}
-
-			const hashedPassword = await bcrypt.hash(password, 12);
-
-			createUser({
-				username,
-				email,
-				password: hashedPassword
-			});
 
 			return res.status(CREATED).json({
-				username,
-				email
+				username: userRegister.username,
+				email: userRegister.email
 			});
 		} catch (error) {
 			console.error(error);
@@ -89,25 +69,15 @@ function createAuthUserController(
 
 			const { username, password } = valid.data;
 
-			const user = findUser('authentication', { username });
+			const loginUser = await login({ username, password });
 
-			if (!user) {
+			if (loginUser.error?.type === 'INVALID_CREDENTIALS') {
 				return res.status(UNAUTHORIZED_ERROR).json({
-					error: 'Invalid username and/or password'
+					error: loginUser.error.message
 				});
 			}
 
-			const passwordMatches = await bcrypt.compare(password, user.password);
-
-			if (!passwordMatches) {
-				return res.status(UNAUTHORIZED_ERROR).json({
-					error: 'Invalid username and/or password'
-				});
-			}
-
-			const token = jwt.sign({ userId: user.id }, jwtSecret, { expiresIn: '1h' });
-
-			return res.json({ token });
+			return res.json({ token: loginUser.token });
 		} catch (error) {
 			console.error(error);
 
@@ -119,21 +89,21 @@ function createAuthUserController(
 
 	const getAuthUser: RequestHandler = (req, res) => {
 		try {
-			if (req.userId === undefined) {
+			const userDashboard = dashboard(req.userId);
+
+			if (userDashboard.error?.type === 'UNAUTHORIZED') {
 				return res.status(UNAUTHORIZED_ERROR).json({
-					error: 'Unauthorized'
+					error: userDashboard.error.message
 				});
 			}
 
-			const user = findUser('profile', { id: req.userId });
-
-			if (!user) {
+			if (userDashboard.error?.type === 'NOT_FOUND') {
 				return res.status(NOT_FOUND_ERROR).json({
-					error: 'User not found'
+					error: userDashboard.error.message
 				});
 			}
 
-			return res.json(user);
+			return res.json(userDashboard.userData);
 		} catch (error) {
 			console.error(error);
 

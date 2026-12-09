@@ -1,8 +1,8 @@
 import type { Request, Response, NextFunction } from 'express';
 
-import { getJWTSecret } from './secret';
-
 import jwt from 'jsonwebtoken';
+
+import { getJWTSecret } from './secret';
 
 export function authenticateToken(req: Request, res: Response, next: NextFunction) {
 	const JWT_SECRET = getJWTSecret();
