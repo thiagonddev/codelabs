@@ -1,3 +1,4 @@
+
 <div>
 
 [🇺🇸 English](README.md) · [🇧🇷 Português](README.pt-BR.md)
@@ -64,7 +65,7 @@ Rather than prioritizing finished applications, this repository focuses on under
 | **Express** | Server setup, CORS, routing, SQLite integration and authentication experiments. | [Express guide](languages/js/backend/node/frameworks/express/README.md) |
 | **Shared backend resources** | Reusable authentication, database & server modules. | [Shared resources guide](languages/js/backend/node/shared/README.md) |
 | **Testing** | Jest configuration and Supertest-based HTTP tests. | [Testing guide](languages/js/tests/README.md) |
-| **Scripts** | Dependency setup & directory-tree utilities. | [Scripts guide](scripts/README.md) |
+| **Scripts** | Dependency setup, directory-tree generation & Git branch-rebase utilities. | [Scripts guide](scripts/README.md) |
 
 <br />
 
@@ -127,7 +128,7 @@ Individual experiment directories contain their own source files, manifests, loc
 
 <br />
 
-- **Bash:** required by the repository utility scripts & Bash examples (version `3.2` or later).
+- **Bash:** version `3.2` or later for the introductory exercises, dependency setup and directory-tree utility; version `4.3` or later for the Git branch-rebase utility.
 
 <br />
 
@@ -136,6 +137,8 @@ Individual experiment directories contain their own source files, manifests, loc
 <br />
 
 There is no single root-level npm project.
+
+<br />
 
 Package manifests are scoped to the JavaScript directory & individual experiments.
 
@@ -157,7 +160,7 @@ Then install dependencies:
 
 <br />
 
-The script discovers `package.json` files under `languages/js`, installs dependencies for packages that declare them, skips packages without dependencies and continues after individual installation failures.
+The script discovers `package.json` files under `languages/js`, installs dependencies for packages that declare them, skips packages without dependencies & continues after individual installation failures.
 
 <br />
 
@@ -264,7 +267,7 @@ Unless an experiment explicitly states otherwise, treat its code as a learning e
 
 <br />
 
-- **Preserve useful findings.** Document non-obvious setup, decisions & observations close to the relevant code.
+- **Preserve useful findings.** Document non-obvious setup, decisions and observations close to the relevant code.
 
 <br />
 
@@ -279,5 +282,3 @@ Unless an experiment explicitly states otherwise, treat its code as a learning e
 </div>
 
 <br />
-
----

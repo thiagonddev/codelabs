@@ -27,7 +27,7 @@ The minimum Node.js version follows the `engines.node` requirement declared in t
 
 <br />
 
-From the repository root, preview and run the dependency setup script:
+From the repository root, preview & run the dependency setup script:
 
 <br />
 
@@ -74,15 +74,17 @@ Unless stated otherwise, the npm commands documented below should be executed fr
 | [`tests/`](tests/README.md)               | Automated tests, Jest configuration and Supertest integrations.               |
 | [`package.json`](package.json)            | Root package manifest, Zod runtime dependency and shared development tooling. |
 | [`tsconfig.json`](tsconfig.json)          | Shared TypeScript compiler configuration.                                     |
-| [`jest.config.ts`](jest.config.ts)        | Jest configuration, transformation, resolution and coverage.                  |
+| [`jest.config.ts`](jest.config.ts)        | Jest configuration, transformation, resolution & coverage.                    |
 | [`jest.resolver.ts`](jest.resolver.ts)    | Custom module resolver for CommonJS TypeScript experiments.                   |
 | [`.swcrc`](.swcrc)                        | SWC transformation configuration.                                             |
 | [`eslint.config.ts`](eslint.config.ts)    | ESLint flat configuration.                                                    |
+| [`.fallowrc.json`](.fallowrc.json)        | Fallow configuration for dead-code analysis.                                  |
+| [`.syncpackrc.json`](.syncpackrc.json)    | Syncpack configuration for dependency consistency.                            |
 | [`.husky/`](.husky/)                      | Git hooks for staged-file processing and commit-message validation.           |
 
 <br />
 
-Individual experiments may contain their own package manifests, lockfiles and configuration files.
+Individual experiments may contain their own package manifests, lockfiles & configuration files.
 
 <br />
 
@@ -107,16 +109,16 @@ The root package manifest provides shared tooling, including:
 <br />
 
 - Jest & Jest's TypeScript transformation through SWC;
-- TypeScript and Node.js / Jest type definitions;
+- TypeScript and Node.js/Jest type definitions;
 - `tsx` for TypeScript execution;
-- `knip` for dependency & export analysis;
-- `syncpack` for dependency consistency;
-- ESLint and Prettier for code-quality checks and formatting;
+- Fallow for dead-code analysis;
+- Syncpack for dependency consistency;
+- ESLint & Prettier for code-quality checks and formatting;
 - Husky, lint-staged, Commitizen and Commitlint for Git workflow automation.
 
 <br />
 
-When adding a dependency, prefer declaring it in the package that actually owns and uses it.
+When adding a dependency, prefer declaring it in the package that actually owns & uses it.
 
 <br />
 
@@ -182,7 +184,7 @@ npm run test:coverage
 
 <br />
 
-See the [Testing Guide](tests/README.md) for the test organization, transformation pipeline & module-resolution behavior.
+See the [Testing Guide](tests/README.md) for the test organization, transformation pipeline and module-resolution behavior.
 
 <br />
 
@@ -196,7 +198,7 @@ The root package also provides tools for formatting, lint configuration checks a
 
 | Tool                  | Purpose                                                       |
 | --------------------- | ------------------------------------------------------------- |
-| ESLint                | Staged JavaScript linting and ESLint configuration checks.    |
+| ESLint                | Staged JavaScript linting & ESLint configuration checks.      |
 | Prettier              | Formatting source files, configuration and documentation.     |
 | Husky                 | Managing Git hooks.                                           |
 | lint-staged           | Running configured checks against staged files.               |
@@ -223,7 +225,7 @@ The current `lint:config` and `lint:fix` scripts target `eslint.config.ts`; they
 
 <br />
 
-The pre-commit hook runs lint-staged. It applies ESLint and Prettier to staged JavaScript files, and Prettier to the configured TypeScript, JSON, Markdown and other supported files.
+The pre-commit hook runs lint-staged, which applies ESLint + Prettier to staged JavaScript files and Prettier to the configured TypeScript, JSON, Markdown & other supported files.
 
 <br />
 
@@ -235,16 +237,41 @@ The commit-msg hook runs Commitlint to validate the commit message.
 
 <br />
 
-The root package also includes tools for identifying unnecessary dependencies or exports and keeping dependency declarations consistent.
+The root package also includes Fallow for identifying dead code and Syncpack for keeping dependency declarations consistent.
+
+<br />
+
+### Fallow
+
+<br />
+
+Run dead-code analysis from `languages/js`:
 
 <br />
 
 ```bash
-npm run knip
-npm run knip:debug
-npm run knip:deps
-npm run knip:fix
+npm run fallow:dead
+```
 
+<br />
+
+Fallow analyzes the configured workspaces to identify unused dependencies, exports, files & other dead-code findings.
+
+<br />
+
+Its behavior and enabled rules are maintained in [`.fallowrc.json`](.fallowrc.json).
+
+<br />
+
+### Syncpack
+
+<br />
+
+Run dependency consistency checks & formatting:
+
+<br />
+
+```bash
 npm run sync:lint
 npm run sync:format
 npm run sync:fix
@@ -252,4 +279,8 @@ npm run sync:fix
 
 <br />
 
-These tools help keep the independent projects organized as the repository grows.
+Syncpack helps keep dependency declarations consistent across the independent JavaScript projects.
+
+<br />
+
+These tools complement each other & help maintain the repository as its experiments grow.
