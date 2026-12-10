@@ -1,3 +1,4 @@
+
 <div>
 
 [🇺🇸 English](README.md) · [🇧🇷 Português](README.pt-BR.md)
@@ -27,7 +28,7 @@
 
 <br />
 
-> Um laboratório pessoal de engenharia para experimentação, prototipagem e aprendizado contínuo.
+> _Um laboratório pessoal de engenharia para experimentação, prototipagem e aprendizado contínuo_.
 
 <br />
 
@@ -64,7 +65,7 @@ Em vez de priorizar aplicações finalizadas, o objetivo é compreender como o _
 | **Express** | Configuração de servidores, CORS, roteamento, integração com _SQLite_ e experimentos de autenticação. | [Guia de _Express_](languages/js/backend/node/frameworks/express/README.md) |
 | **Recursos compartilhados** | Módulos reutilizáveis de autenticação, banco de dados e servidor. | [Guia de recursos compartilhados](languages/js/backend/node/shared/README.md) |
 | **Testes** | Configuração do _Jest_ e testes HTTP com _Supertest_. | [Guia de testes](languages/js/tests/README.md) |
-| **Scripts** | Instalação de dependências e ferramentas para gerar árvores de diretórios. | [Guia de _scripts_](scripts/README.md) |
+| **Scripts** | Instalação de dependências, geração de árvores de diretórios e automação de rebase de branches Git. | [Guia de _scripts_](scripts/README.md) |
 
 <br />
 
@@ -127,7 +128,7 @@ Cada diretório de experimento contém seus próprios arquivos-fonte, manifestos
 
 <br />
 
-- **_Bash_:** necessário para os _scripts_ utilitários e os exemplos de _Bash_ (versão `3.2` ou superior).
+- **_Bash_:** versão `3.2` ou superior para os exercícios introdutórios, a instalação de dependências e o utilitário de geração de árvores de diretórios; versão `4.3` ou superior para o utilitário de rebase de branches Git.
 
 <br />
 
@@ -226,7 +227,11 @@ Dependendo de seu escopo, pode conter código-fonte, manifesto de pacote, config
 
 <br />
 
-Os experimentos não precisam compartilhar uma única arquitetura ou camada de abstração. Mantê-los focados facilita a comparação entre abordagens e a compreensão de seu comportamento sem introduzir acoplamento desnecessário.
+Os experimentos não precisam compartilhar uma única arquitetura ou camada de abstração.
+
+<br />
+
+Mantê-los focados facilita a comparação entre abordagens e a compreensão de seu comportamento sem introduzir acoplamento desnecessário.
 
 <br />
 
@@ -234,7 +239,7 @@ Alguns experimentos podem permanecer incompletos ou nunca ultrapassar a etapa de
 
 <br />
 
-**O objetivo principal é compreender, não alcançar prontidão para produção.**
+**_O objetivo principal é compreender, não alcançar prontidão para produção_.**
 
 <br />
 
@@ -264,6 +269,8 @@ A menos que um experimento indique explicitamente o contrário, considere seu c�
 
 - **Preservar descobertas úteis.** Documentar configurações não óbvias, decisões e observações junto ao código relevante.
 
+<br />
+
 ---
 
 <br />
@@ -275,5 +282,3 @@ A menos que um experimento indique explicitamente o contrário, considere seu c�
 </div>
 
 <br />
-
----

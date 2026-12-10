@@ -16,79 +16,167 @@ They are available for experiments that benefit from a common implementation, bu
 
 ## Modules
 
+<br />
+
 ### Authentication
 
-Path: [`auth/`](auth/)
+**Path:** [`auth/`](auth/)
 
 <br />
 
-- `types.ts` defines the authentication schema & user-related types.
+The authentication resources provide validation, JWT handling, database schemas & traffic-control middleware.
 
 <br />
 
-- `jwt/middleware.ts` contains Express middleware for checking Bearer tokens and attaching the authenticated user ID to the request.
+- `types.ts` defines authentication database-schema, controller and validation types.
 
 <br />
 
-- `jwt/validation.ts` contains JWT secret validation and retrieval.
+- `validation.schema.ts` contains Zod schemas for validating registration & login data.
 
 <br />
 
-- `auth/jwt/configs/.env.example` shows the expected JWT environment-variable name.
+- `validation.ts` provides a helper for validating user data against the corresponding schema.
 
 <br />
 
-The JWT examples use `jsonwebtoken`; the password-hashing experiment also uses `bcrypt`.
+- `database/sqlite/native/schema.ts` defines the SQLite users table & prepared-statement queries used by the authentication experiment.
 
 <br />
 
-Their dependencies are declared in the corresponding package directories.
+- `jwt/middleware.ts` contains Express middleware for validating Bearer tokens and attaching the authenticated user ID to the request.
+
+<br />
+
+- `jwt/secret.ts` validates & retrieves the `JWT_SECRET` environment variable.
+
+<br />
+
+- `rate.limit.middleware.ts` configures rate-limiting and request-slowdown middleware for authentication endpoints.
+
+<br />
+
+The JWT integration uses `jsonwebtoken`, declared in its corresponding package directory.
+
+<br />
+
+The authentication resources are shared building blocks rather than a complete authentication framework.
 
 <br />
 
 ### Database
 
-Path: [`database/`](database/)
+**Path:** [`database/`](database/)
 
 <br />
 
-- `types.ts` defines database-related types and a Zod schema used to validate message input.
+The database resources cover SQLite, Supabase and reusable validation & type definitions.
 
 <br />
 
-- `sqlite/schema.ts` contains the SQLite table definition & prepared-statement queries for message records.
+- `types.ts` defines the base database schema type.
 
 <br />
 
-- `boot.ts` initializes a database using Node.js's built-in `node:sqlite` API.
+- `validation.ts` provides a Zod schema for validating usernames & email addresses.
 
 <br />
 
-- `supabase/db.ts` creates a Supabase client after reading `SUPABASE_URL` & `SUPABASE_KEY` from the environment.
+- `user.message.validation.ts` defines validation schemas for message input and complete message records.
 
 <br />
 
-- `supabase/configs/.env.example` documents the Supabase environment-variable names.
+- `user.message.types.ts` contains the message input, repository & controller types.
 
 <br />
 
-The SQLite and Supabase integrations are separate examples.
+- `sqlite/schema.ts` contains the SQLite table definition for message records.
 
-A project should use the schema & data-access approach appropriate to its experiment.
+<br />
+
+- `sqlite/user.message.schema.ts` defines prepared-statement queries for listing, inserting & deleting messages.
+
+<br />
+
+- `sqlite/user.message.types.ts` defines the message database schema and its query types.
+
+<br />
+
+- `boot.ts` initializes a database using Node.js's built-in `node:sqlite` API & executes the supplied table definition.
+
+<br />
+
+The Supabase integration is maintained separately:
+
+<br />
+
+- `supabase/db.ts` creates a Supabase client after validating `SUPABASE_URL` & `SUPABASE_KEY`.
+
+<br />
+
+- `supabase/types.ts` provides the Supabase client type.
+
+<br />
+
+- `supabase/configs/.env.example` documents the required environment-variable names.
+
+<br />
+
+The SQLite & Supabase integrations are separate examples.
+
+<br />
+
+A project should use the schema and data-access approach appropriate to its experiment.
 
 <br />
 
 ### Server
 
-Path: [`server/`](server/)
+**Path:** [`server/`](server/)
+
+<br />
+
+The server resources provide basic configuration and Express initialization.
 
 <br />
 
 - `port.ts` reads & validates `PORT`, falling back to port `3000` when the value is invalid.
 
+<br />
+
 - `express/boot.ts` starts an Express application on the validated port.
 
-- `server/configs/.env.example` provides the default port variable.
+<br />
+
+- `configs/.env.example` provides the default port variable.
+
+<br />
+
+- `configs/api.rest` contains example HTTP requests for the basic server.
+
+<br />
+
+### Traffic Control
+
+<br />
+
+The traffic-control resources provide reusable rate-limiting & request-slowdown configuration.
+
+<br />
+
+- `rate.limit.ts` creates rate-limit and request-slowdown middleware using `express-rate-limit` + `express-slow-down`.
+
+<br />
+
+- `rate.limit.types.ts` defines the configuration & middleware types.
+
+<br />
+
+- `auth/rate.limit.middleware.ts` configures separate traffic limits for registration, login and authenticated dashboard requests.
+
+<br />
+
+The corresponding dependencies are declared in the shared backend package.
 
 <br />
 
@@ -100,12 +188,12 @@ The current examples use these environment-variable names:
 
 <br />
 
-| Variable       | Used for                   | Example location                                                                 |
-| -------------- | -------------------------- | -------------------------------------------------------------------------------- |
-| `PORT`         | Express server port        | [`server/.env.example`](server/.env.example)                                     |
-| `JWT_SECRET`   | JWT signing & verification | [`auth/.env.example`](auth/.env.example)                                         |
-| `SUPABASE_URL` | Supabase project URL       | [`database/supabase/config/.env.example`](database/supabase/config/.env.example) |
-| `SUPABASE_KEY` | Supabase API key           | [`database/supabase/config/.env.example`](database/supabase/config/.env.example) |
+| Variable       | Used for                   | Example location                                                                   |
+| -------------- | -------------------------- | ---------------------------------------------------------------------------------- |
+| `PORT`         | Express server port        | [`server/configs/.env.example`](server/configs/.env.example)                       |
+| `JWT_SECRET`   | JWT signing & verification | [`auth/jwt/configs/.env.example`](auth/jwt/configs/.env.example)                   |
+| `SUPABASE_URL` | Supabase project URL       | [`database/supabase/configs/.env.example`](database/supabase/configs/.env.example) |
+| `SUPABASE_KEY` | Supabase API key           | [`database/supabase/configs/.env.example`](database/supabase/configs/.env.example) |
 
 <br />
 
@@ -113,11 +201,12 @@ These files document configuration shape; they are not places to store real cred
 
 <br />
 
-The committed JWT example currently contains a weak sample value. Replace it for disposable local testing & do not use it as a production secret.
+The committed JWT example currently contains a weak sample value.
+It is suitable only for disposable local testing & must never be used as a production secret.
 
 <br />
 
-The JWT development package currently points directly to the tracked example file through its `dev` script.
+The JWT development package currently loads the tracked `.env.example` files directly through its `dev` script.
 
 <br />
 
@@ -141,7 +230,7 @@ Never commit service-role keys or other privileged credentials.
 
 <br />
 
-- Keep experiment-specific schemas and behavior close to the experiment unless multiple consumers genuinely share them.
+- Keep experiment-specific schemas & behavior close to the experiment unless multiple consumers genuinely share them.
 
 <br />
 
@@ -149,7 +238,7 @@ Never commit service-role keys or other privileged credentials.
 
 <br />
 
-- Keep environment-variable requirements documented and validate required values at startup.
+- Keep environment-variable requirements documented & validate required values at startup.
 
 <br />
 
@@ -157,4 +246,4 @@ Never commit service-role keys or other privileged credentials.
 
 <br />
 
-These resources support learning experiments and have not been independently reviewed as a production-ready backend foundation.
+These resources support learning experiments & have not been independently reviewed as a production-ready backend foundation.

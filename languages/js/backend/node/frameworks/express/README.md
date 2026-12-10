@@ -26,7 +26,7 @@ The projects are intentionally separated so that individual concepts can be expl
 | --------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | [`server/basic/`](commonjs/server/basic/)                                   | Basic Express application & HTTP server initialization.    |
 | [`server/cors/`](commonjs/server/cors/)                                     | Cross-Origin Resource Sharing configuration.               |
-| [`server/routes/`](commonjs/server/routes/)                                 | Route organization and HTTP request handling.              |
+| [`server/routes/`](commonjs/server/routes/)                                 | Route organization & HTTP request handling.                |
 | [`database/sqlite/native/`](commonjs/database/sqlite/native/)               | Express application integrated with Node.js native SQLite. |
 | [`auth/jwt/bcrypt/sqlite/native/`](commonjs/auth/jwt/bcrypt/sqlite/native/) | Authentication using JWT, bcrypt & native SQLite.          |
 
@@ -63,7 +63,11 @@ From the repository root, install the dependencies declared by the JavaScript pr
 
 <br />
 
-Then, from the repository root, navigate to the implementation you want to explore. For example:
+Then, from the repository root, navigate to the implementation you want to explore.
+
+<br />
+
+**Ex.:**
 
 <br />
 
@@ -114,6 +118,58 @@ This organization makes it easier to compare implementations and understand how 
 
 <br />
 
+### Authentication Layers
+
+<br />
+
+The JWT, bcrypt & native SQLite authentication experiment introduces separate layers for HTTP handling, authentication logic and database access.
+
+<br />
+
+Each layer has a specific responsibility:
+
+<br />
+
+| Layer      | File             | Responsibility                                                                           |
+| ---------- | ---------------- | ---------------------------------------------------------------------------------------- |
+| Routes     | `routes.cts`     | Registers authentication endpoints & applies authentication middleware.                  |
+| Controller | `controller.cts` | Validates incoming requests, invokes services and maps results to HTTP responses.        |
+| Service    | `services.cts`   | Implements registration, login, password hashing, JWT generation & dashboard operations. |
+| Repository | `repository.cts` | Encapsulates SQLite queries and user persistence.                                        |
+
+<br />
+
+The request flow follows this structure:
+
+<br />
+
+```mermaid
+flowchart TD
+    httpRequest[HTTP Request] --> routes[Routes]
+    routes --> controller[Controller]
+    controller --> service[Service]
+    service --> repository[Repository]
+    repository --> database[(SQLite Database)]
+```
+
+<br />
+
+The controller handles HTTP-specific concerns, while the service layer contains the authentication workflows and the repository is responsible for data access.
+
+<br />
+
+This separation keeps database queries out of the controller and allows the authentication logic to evolve independently of the HTTP interface.
+
+<br />
+
+The experiment uses shared authentication resources for validation, JWT handling & traffic control, while keeping its own application-specific repository and service implementations.
+
+<br />
+
+This architecture is specific to the authentication experiment; simpler examples intentionally retain simpler structures where additional layers would introduce unnecessary complexity.
+
+<br />
+
 ## Dependencies
 
 <br />
@@ -126,7 +182,7 @@ Individual experiments may declare additional dependencies closer to the impleme
 
 <br />
 
-For example:
+**Ex.:**
 
 <br />
 
@@ -138,7 +194,7 @@ For example:
 
 <br />
 
-- `jsonwebtoken` provides JWT creation and verification.
+- `jsonwebtoken` provides JWT creation & verification.
 
 <br />
 
@@ -146,7 +202,7 @@ For example:
 
 <br />
 
-The Node.js backend package also provides shared middleware dependencies such as `cors` and `helmet`.
+The Node.js backend package also provides shared middleware dependencies such as `cors` & `helmet`.
 
 <br />
 
@@ -172,7 +228,7 @@ These resources may include:
 
 - Authentication middleware & related types.
 - Database schemas, validation and types.
-- Server configuration and initialization helpers.
+- Server configuration & initialization helpers.
 - Rate-limiting and request-slowdown utilities.
 
 <br />
@@ -201,7 +257,7 @@ The test suite uses:
 
 <br />
 
-- **Jest** for test execution and assertions.
+- **Jest** for test execution & assertions.
 - **SWC** through `@swc/jest` for TypeScript transformation.
 - **Supertest** for HTTP-level application testing.
 
@@ -223,7 +279,7 @@ Some implementations rely on environment variables for server configuration, dat
 
 <br />
 
-Review each experiment's package scripts and environment templates before running it.
+Review each experiment's package scripts & environment templates before running it.
 
 <br />
 
