@@ -14,6 +14,8 @@ function createUserMessageRoutes(db: DatabaseSync, schema: UserMessageSchema) {
 
 	router.get('/', controller.indexUserMessages);
 
+	router.get('/paginated', controller.indexPaginatedUserMessages);
+
 	router.post('/', controller.storeUserMessage);
 
 	router.delete('/:id', controller.deleteUserMessage);

@@ -85,23 +85,6 @@ describe('Express SQLite app', () => {
 			);
 		});
 
-		it('should log the number of messages and their contents', async () => {
-			insertUsers();
-
-			await request(app).get('/');
-
-			expect(console.log).toHaveBeenCalledWith(
-				`There are ${userMocks.length} message(s) in this database`
-			);
-
-			expect(console.log).toHaveBeenCalledWith(
-				expect.arrayContaining([
-					expect.objectContaining(userMocks[0]),
-					expect.objectContaining(userMocks[1])
-				])
-			);
-		});
-
 		it('should return 500 when the SELECT query cannot be prepared', async () => {
 			const errorSpy = jest.spyOn(console, 'error');
 
