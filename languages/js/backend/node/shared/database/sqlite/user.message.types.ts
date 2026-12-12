@@ -1,8 +1,10 @@
-import type { BaseDBSchema } from '../types';
+import type { BaseDBUserSchema } from '../types';
 
-export type UserMessageSchema = BaseDBSchema & {
+export type UserMessageSchema = BaseDBUserSchema & {
 	queries: {
+		countUserMessages: string;
 		selectAllUserMessages: string;
+		selectPaginatedUserMessages: string;
 		insertUserMessage: string;
 		deleteUserMessage: string;
 	};

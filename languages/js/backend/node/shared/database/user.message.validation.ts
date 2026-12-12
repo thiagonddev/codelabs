@@ -2,6 +2,17 @@ import z from 'zod';
 
 import { baseUserValidationSchema } from './validation';
 
+export const userMessageParamsValidationSchema = z.object({
+	page: z.coerce.number().int().positive().catch(1),
+	limit: z.coerce
+		.number()
+		.int()
+		.positive()
+		.max(100)
+		.transform((limit) => Math.min(limit, 100))
+		.catch(10)
+});
+
 export const userMessageInputValidationSchema = baseUserValidationSchema.extend({
 	message: z
 		.string()

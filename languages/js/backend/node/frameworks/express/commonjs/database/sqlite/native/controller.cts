@@ -3,11 +3,15 @@ import type { RequestHandler } from 'express';
 
 import type z from 'zod';
 
-import type { UserMessageController } from '../../../../../../shared/database/user.message.types';
+import type {
+	UserMessageController,
+	UserMessageParams
+} from '../../../../../../shared/database/user.message.types';
 import type { UserMessageSchema } from '../../../../../../shared/database/sqlite/user.message.types';
 
 const {
-	userMessageInputValidationSchema
+	userMessageInputValidationSchema,
+	userMessageParamsValidationSchema
 } = require('../../../../../../shared/database/user.message.validation.ts');
 
 const createUserMessageRepository = require('./repository.cjs');
@@ -32,11 +36,57 @@ function createUserMessageController(
 			}
 
 			console.log(`There are ${messages.length} message(s) in this database`);
-			console.log(messages);
 
 			return res.json(messages);
 		} catch (error) {
 			console.error('Error executing SQLite SELECT * query:', error);
+			return res.status(SERVER_ERROR).send('Something went wrong');
+		}
+	};
+
+	const indexPaginatedUserMessages: RequestHandler = (req, res) => {
+		try {
+			const queryParams = userMessageParamsValidationSchema.parse(req.query);
+
+			const { page, limit } = queryParams as UserMessageParams;
+
+			const offset = (page - 1) * limit;
+
+			const { data, totalItems } = findAll(limit, offset);
+
+			const totalPages = Math.max(Math.ceil(totalItems / limit), 1);
+
+			if (page > totalPages) {
+				return res.status(NOT_FOUND_ERROR).json({
+					error: 'Requested page does not exist',
+					pagination: {
+						page,
+						limit,
+						totalItems,
+						totalPages,
+						hasNextPage: false,
+						hasPreviousPage: true
+					}
+				});
+			}
+
+			const pagination = {
+				page,
+				limit,
+				totalItems,
+				totalPages,
+				hasNextPage: page < totalPages,
+				hasPreviousPage: page > 1
+			};
+
+			console.log(`There are ${totalItems} message(s) in this database`);
+
+			return res.json({
+				data,
+				pagination
+			});
+		} catch (error) {
+			console.error('Error executing SQLite pagination queries:', error);
 			return res.status(SERVER_ERROR).send('Something went wrong');
 		}
 	};
@@ -96,7 +146,7 @@ function createUserMessageController(
 		}
 	};
 
-	return { indexUserMessages, storeUserMessage, deleteUserMessage };
+	return { indexUserMessages, indexPaginatedUserMessages, storeUserMessage, deleteUserMessage };
 }
 
 module.exports = createUserMessageController;

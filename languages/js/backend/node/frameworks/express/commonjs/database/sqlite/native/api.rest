@@ -6,6 +6,10 @@ GET {{baseUrl}}/
 
 ###
 
+GET {{baseUrl}}/paginated?page=1&limit=20
+
+###
+
 POST {{baseUrl}}/
 Content-Type: application/json
 

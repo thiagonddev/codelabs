@@ -11,8 +11,23 @@ function createUserMessageRepository(
 	db: DatabaseSync,
 	schema: UserMessageSchema
 ): UserMessageRepository {
-	function findAll() {
-		return db.prepare(schema.queries.selectAllUserMessages).all();
+	function findAll(limit: number | undefined, offset: number = 0) {
+		if (limit === undefined) {
+			return db.prepare(schema.queries.selectAllUserMessages).all();
+		}
+
+		const data = db.prepare(schema.queries.selectPaginatedUserMessages).all({ limit, offset });
+
+		const count = db.prepare(schema.queries.countUserMessages).get();
+
+		if (!count) {
+			throw new Error('SQLite COUNT query returned no result');
+		}
+
+		return {
+			data,
+			totalItems: Number(count.totalItems)
+		};
 	}
 
 	function create(valid: { data: UserMessageInput }) {
