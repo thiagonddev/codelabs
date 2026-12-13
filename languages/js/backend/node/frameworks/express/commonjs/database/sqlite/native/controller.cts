@@ -22,7 +22,10 @@ function createUserMessageController(
 	db: DatabaseSync,
 	schema: UserMessageSchema
 ): UserMessageController {
-	const { findAll, create, deleteById } = createUserMessageRepository(db, schema);
+	const { findAll, findPaginatedUsers, create, deleteById } = createUserMessageRepository(
+		db,
+		schema
+	);
 
 	const { CREATED, BAD_REQUEST_ERROR, BUSINESS_ERROR, NOT_FOUND_ERROR, SERVER_ERROR } =
 		StatusCodes;
@@ -52,7 +55,7 @@ function createUserMessageController(
 
 			const offset = (page - 1) * limit;
 
-			const { data, totalItems } = findAll(limit, offset);
+			const { data, totalItems } = findPaginatedUsers(limit, offset);
 
 			const totalPages = Math.max(Math.ceil(totalItems / limit), 1);
 
