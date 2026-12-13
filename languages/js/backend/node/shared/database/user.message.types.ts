@@ -14,10 +14,11 @@ type StatementMethod<T extends 'all' | 'get' | 'run'> = ReturnType<
 >;
 
 export type UserMessageRepository = {
-	findAll(
-		limit: number | undefined,
+	findAll(): StatementMethod<'all'>;
+	findPaginatedUsers(
+		limit: number,
 		offset: number
-	): StatementMethod<'all'> | { data: StatementMethod<'all'>; totalItems: number };
+	): { data: StatementMethod<'all'>; totalItems: number };
 	create(valid: { data: UserMessageInput }): StatementMethod<'run'>;
 	deleteById(userId: number): StatementMethod<'get'>;
 };
