@@ -2,7 +2,7 @@
 	"private": true,
 	"dependencies": {
 		"cors": "^2.8.6",
-		"helmet": "^8.3.0"
+		"helmet": "^9.0.0"
 	},
 	"devDependencies": {
 		"@types/cors": "^2.8.19",
