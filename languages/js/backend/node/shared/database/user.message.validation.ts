@@ -3,14 +3,17 @@ import z from 'zod';
 import { baseUserValidationSchema } from './validation';
 
 export const userMessageParamsValidationSchema = z.object({
-	page: z.coerce.number().int().positive().catch(1),
-	limit: z.coerce
-		.number()
+	page: z.coerce
+		.number('Page must be an integer number')
 		.int()
-		.positive()
-		.max(100)
-		.transform((limit) => Math.min(limit, 100))
-		.catch(10)
+		.positive('Page must be at least of size 1')
+		.default(1),
+	limit: z.coerce
+		.number('Limit must be an integer number')
+		.int()
+		.positive('Limit must be at least of size 1')
+		.max(100, 'Limit must not exceed 100 items')
+		.default(10)
 });
 
 export const userMessageInputValidationSchema = baseUserValidationSchema.extend({
