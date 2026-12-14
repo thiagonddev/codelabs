@@ -26,7 +26,9 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 
 		if (existingUser) {
 			return {
-				error: {
+				error: true,
+				metadata: {
+					operation: 'registration',
 					type: 'DUPLICATE_USER',
 					message: 'User already exists'
 				}
@@ -41,7 +43,13 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 			password: hashedPassword
 		});
 
-		return { username, email };
+		return {
+			error: false,
+			data: {
+				username,
+				email
+			}
+		};
 	}
 
 	async function login({ username, password }: AuthLoginUserValidation) {
@@ -49,7 +57,9 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 
 		if (!user) {
 			return {
-				error: {
+				error: true,
+				metadata: {
+					operation: 'login',
 					type: 'INVALID_CREDENTIALS',
 					message: 'Invalid username and/or password'
 				}
@@ -60,7 +70,9 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 
 		if (!passwordMatches) {
 			return {
-				error: {
+				error: true,
+				metadata: {
+					operation: 'login',
 					type: 'INVALID_CREDENTIALS',
 					message: 'Invalid username and/or password'
 				}
@@ -69,13 +81,15 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 
 		const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '1h' });
 
-		return { token };
+		return { error: false, token };
 	}
 
 	function dashboard(userId: number | undefined) {
 		if (userId === undefined) {
 			return {
-				error: {
+				error: true,
+				metadata: {
+					operation: 'dashboard',
 					type: 'UNAUTHORIZED',
 					message: 'Unauthorized'
 				}
@@ -86,14 +100,16 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 
 		if (!userData) {
 			return {
-				error: {
+				error: true,
+				metadata: {
+					operation: 'dashboard',
 					type: 'NOT_FOUND',
 					message: 'User not found'
 				}
 			};
 		}
 
-		return { userData };
+		return { error: false, data: userData };
 	}
 
 	return { register, login, dashboard };

@@ -7,7 +7,7 @@ import type {
 	AuthRegisterUserValidation
 } from '../../../../../../../../shared/auth/types';
 
-const { validateUserData } = require('../../../../../../../../shared/auth/validation.ts');
+const { validateUserData } = require('../../../../../../../../shared/validation.ts');
 
 const {
 	authRegisterUserValidationSchema,
@@ -32,57 +32,62 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 
 	const registerAuthUser: RequestHandler = async (req, res) => {
 		try {
-			const validUser = validateUserData(authRegisterUserValidationSchema, req.body);
+			const bodyInput = validateUserData(authRegisterUserValidationSchema, req.body);
 
-			if (!validUser.data) {
-				return res.status(BUSINESS_ERROR).json(validUser.errors);
+			if (!bodyInput.data) {
+				return res.status(BUSINESS_ERROR).json(bodyInput);
 			}
 
-			const { username, email, password }: AuthRegisterUserValidation = validUser.data;
+			const { username, email, password }: AuthRegisterUserValidation = bodyInput.data;
 
 			const userRegister = await register({ username, email, password });
 
-			if (userRegister.error?.type === 'DUPLICATE_USER') {
-				return res.status(DUPLICATE_ERROR).json({ error: userRegister.error.message });
+			if (userRegister.error && userRegister.metadata.type === 'DUPLICATE_USER') {
+				return res.status(DUPLICATE_ERROR).json(userRegister);
 			}
 
-			return res.status(CREATED).json({
-				username: userRegister.username,
-				email: userRegister.email
-			});
+			return res.status(CREATED).json(userRegister);
 		} catch (error) {
 			console.error(error);
 
 			return res.status(SERVER_ERROR).json({
-				error: 'Server error'
+				error: true,
+				metadata: {
+					operation: 'registration',
+					type: 'SERVER_ERROR',
+					message: 'Server error'
+				}
 			});
 		}
 	};
 
 	const loginAuthUser: RequestHandler = async (req, res) => {
 		try {
-			const valid = validateUserData(authLoginUserValidationSchema, req.body);
+			const bodyInput = validateUserData(authLoginUserValidationSchema, req.body);
 
-			if (!valid.data) {
-				return res.status(BUSINESS_ERROR).json(valid.errors);
+			if (!bodyInput.data) {
+				return res.status(BUSINESS_ERROR).json(bodyInput);
 			}
 
-			const { username, password } = valid.data;
+			const { username, password } = bodyInput.data;
 
 			const loginUser = await login({ username, password });
 
-			if (loginUser.error?.type === 'INVALID_CREDENTIALS') {
-				return res.status(UNAUTHORIZED_ERROR).json({
-					error: loginUser.error.message
-				});
+			if (loginUser.error && loginUser.metadata.type === 'INVALID_CREDENTIALS') {
+				return res.status(UNAUTHORIZED_ERROR).json(loginUser);
 			}
 
-			return res.json({ token: loginUser.token });
+			return res.json(loginUser);
 		} catch (error) {
 			console.error(error);
 
 			return res.status(SERVER_ERROR).json({
-				error: 'Server error'
+				error: true,
+				metadata: {
+					operation: 'login',
+					type: 'SERVER_ERROR',
+					message: 'Server error'
+				}
 			});
 		}
 	};
@@ -91,24 +96,25 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 		try {
 			const userDashboard = dashboard(req.userId);
 
-			if (userDashboard.error?.type === 'UNAUTHORIZED') {
-				return res.status(UNAUTHORIZED_ERROR).json({
-					error: userDashboard.error.message
-				});
+			if (userDashboard.error && userDashboard.metadata.type === 'UNAUTHORIZED') {
+				return res.status(UNAUTHORIZED_ERROR).json(userDashboard);
 			}
 
-			if (userDashboard.error?.type === 'NOT_FOUND') {
-				return res.status(NOT_FOUND_ERROR).json({
-					error: userDashboard.error.message
-				});
+			if (userDashboard.error && userDashboard.metadata.type === 'NOT_FOUND') {
+				return res.status(NOT_FOUND_ERROR).json(userDashboard);
 			}
 
-			return res.json(userDashboard.userData);
+			return res.json(userDashboard);
 		} catch (error) {
 			console.error(error);
 
 			return res.status(SERVER_ERROR).json({
-				error: 'Server error'
+				error: true,
+				metadata: {
+					operation: 'dashboard',
+					type: 'SERVER_ERROR',
+					message: 'Server error'
+				}
 			});
 		}
 	};
