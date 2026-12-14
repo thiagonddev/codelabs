@@ -7,16 +7,19 @@ import type {
 	UserMessageController,
 	UserMessageParams
 } from '../../../../../../shared/database/user.message.types';
+
 import type { UserMessageSchema } from '../../../../../../shared/database/sqlite/user.message.types';
+
+const { StatusCodes } = require('../../../../../../shared/types.ts');
 
 const {
 	userMessageInputValidationSchema,
 	userMessageParamsValidationSchema
 } = require('../../../../../../shared/database/user.message.validation.ts');
 
-const createUserMessageRepository = require('./repository.cjs');
+const { validateUserData } = require('../../../../../../shared/validation.ts');
 
-const { StatusCodes } = require('../../../../../../shared/types.ts');
+const createUserMessageRepository = require('./repository.cjs');
 
 function createUserMessageController(
 	db: DatabaseSync,
@@ -49,9 +52,15 @@ function createUserMessageController(
 
 	const indexPaginatedUserMessages: RequestHandler = (req, res) => {
 		try {
-			const queryParams = userMessageParamsValidationSchema.parse(req.query);
+			const queryParams = validateUserData(userMessageParamsValidationSchema, req.query);
 
-			const { page, limit } = queryParams as UserMessageParams;
+			if (!queryParams.data) {
+				return res
+					.status(BAD_REQUEST_ERROR)
+					.json({ error: true, metadata: queryParams.errors });
+			}
+
+			const { page, limit } = queryParams.data as UserMessageParams;
 
 			const offset = (page - 1) * limit;
 
@@ -95,18 +104,18 @@ function createUserMessageController(
 	};
 
 	const storeUserMessage: RequestHandler = (req, res) => {
-		const valid = userMessageInputValidationSchema.safeParse(req.body);
+		const bodyData = userMessageInputValidationSchema.safeParse(req.body);
 
-		if (!valid.success) {
-			console.log(valid.error.issues);
+		if (!bodyData.success) {
+			console.log(bodyData.error.issues);
 
-			const errors = valid.error.issues.map((error: z.core.$ZodIssue) => error.message);
+			const errors = bodyData.error.issues.map((error: z.core.$ZodIssue) => error.message);
 
 			return res.status(BUSINESS_ERROR).json(errors);
 		}
 
 		try {
-			const result = create(valid);
+			const result = create(bodyData);
 
 			if (result.changes === 0) {
 				throw new Error('No changes were made');
