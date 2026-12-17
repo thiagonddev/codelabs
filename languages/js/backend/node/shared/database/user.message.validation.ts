@@ -2,7 +2,7 @@ import z from 'zod';
 
 import { baseUserValidationSchema } from './validation';
 
-export const userMessageParamsValidationSchema = z.object({
+export const userMessageOffsetParamsValidationSchema = z.object({
 	page: z.coerce
 		.number('Page must be an integer number')
 		.int()
@@ -14,6 +14,11 @@ export const userMessageParamsValidationSchema = z.object({
 		.positive('Limit must be at least of size 1')
 		.max(100, 'Limit must not exceed 100 items')
 		.default(10)
+});
+
+export const userMessageCursorParamsValidationSchema = z.strictObject({
+	cursor: z.coerce.number('Cursor must be a positive integer number').int().positive().optional(),
+	limit: userMessageOffsetParamsValidationSchema.shape.limit
 });
 
 export const userMessageInputValidationSchema = baseUserValidationSchema.extend({

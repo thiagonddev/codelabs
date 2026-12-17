@@ -5,30 +5,26 @@ import type z from 'zod';
 
 import type {
 	UserMessageController,
-	UserMessageParams
+	UserMessageRepositoryFactory
 } from '../../../../../../shared/database/user.message.types';
 
 import type { UserMessageSchema } from '../../../../../../shared/database/sqlite/user.message.types';
 
-const { StatusCodes } = require('../../../../../../shared/types.ts');
+import type Statuses from '../../../../../../shared/types';
+
+const { StatusCodes } = require('../../../../../../shared/types.ts') as typeof Statuses;
 
 const {
-	userMessageInputValidationSchema,
-	userMessageParamsValidationSchema
+	userMessageInputValidationSchema
 } = require('../../../../../../shared/database/user.message.validation.ts');
 
-const { validateUserData } = require('../../../../../../shared/validation.ts');
-
-const createUserMessageRepository = require('./repository.cjs');
+const createUserMessageRepository = require('./repository.cjs') as UserMessageRepositoryFactory;
 
 function createUserMessageController(
 	db: DatabaseSync,
 	schema: UserMessageSchema
 ): UserMessageController {
-	const { findAll, findPaginatedUsers, create, deleteById } = createUserMessageRepository(
-		db,
-		schema
-	);
+	const { findAll, create, deleteById } = createUserMessageRepository(db, schema);
 
 	const { CREATED, BAD_REQUEST_ERROR, BUSINESS_ERROR, NOT_FOUND_ERROR, SERVER_ERROR } =
 		StatusCodes;
@@ -46,59 +42,7 @@ function createUserMessageController(
 			return res.json(messages);
 		} catch (error) {
 			console.error('Error executing SQLite SELECT * query:', error);
-			return res.status(SERVER_ERROR).send('Something went wrong');
-		}
-	};
 
-	const indexPaginatedUserMessages: RequestHandler = (req, res) => {
-		try {
-			const queryParams = validateUserData(userMessageParamsValidationSchema, req.query);
-
-			if (!queryParams.data) {
-				return res
-					.status(BAD_REQUEST_ERROR)
-					.json({ error: true, metadata: queryParams.errors });
-			}
-
-			const { page, limit } = queryParams.data as UserMessageParams;
-
-			const offset = (page - 1) * limit;
-
-			const { data, totalItems } = findPaginatedUsers(limit, offset);
-
-			const totalPages = Math.max(Math.ceil(totalItems / limit), 1);
-
-			if (page > totalPages) {
-				return res.status(NOT_FOUND_ERROR).json({
-					error: 'Requested page does not exist',
-					pagination: {
-						page,
-						limit,
-						totalItems,
-						totalPages,
-						hasNextPage: false,
-						hasPreviousPage: true
-					}
-				});
-			}
-
-			const pagination = {
-				page,
-				limit,
-				totalItems,
-				totalPages,
-				hasNextPage: page < totalPages,
-				hasPreviousPage: page > 1
-			};
-
-			console.log(`There are ${totalItems} message(s) in this database`);
-
-			return res.json({
-				data,
-				pagination
-			});
-		} catch (error) {
-			console.error('Error executing SQLite pagination queries:', error);
 			return res.status(SERVER_ERROR).send('Something went wrong');
 		}
 	};
@@ -158,7 +102,11 @@ function createUserMessageController(
 		}
 	};
 
-	return { indexUserMessages, indexPaginatedUserMessages, storeUserMessage, deleteUserMessage };
+	return {
+		indexUserMessages,
+		storeUserMessage,
+		deleteUserMessage
+	};
 }
 
 module.exports = createUserMessageController;
