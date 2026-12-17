@@ -17,7 +17,7 @@ const {
 	userMessageCursorParamsValidationSchema
 } = require('../../../../../../../shared/database/user.message.validation.ts');
 
-const { validateUserData } = require('../../../../../../../shared/validation.ts');
+const { validateUserInput } = require('../../../../../../../shared/validation.ts');
 
 const { StatusCodes } = require('../../../../../../../shared/types.ts') as typeof Statuses;
 
@@ -36,22 +36,19 @@ function createPaginatedUserMessageController(
 	);
 
 	const offsetIndexUserMessages: RequestHandler = (req, res) => {
+		const queryParams = validateUserInput(userMessageOffsetParamsValidationSchema, req.query);
+
+		if (!queryParams.success) {
+			return res
+				.status(BAD_REQUEST_ERROR)
+				.json({ success: false, metadata: queryParams.errors });
+		}
+
+		const { page, limit } = queryParams.data as UserMessageOffsetPaginationParams;
+
+		const offset = (page - 1) * limit;
+
 		try {
-			const queryParams = validateUserData(
-				userMessageOffsetParamsValidationSchema,
-				req.query
-			);
-
-			if (!queryParams.data) {
-				return res
-					.status(BAD_REQUEST_ERROR)
-					.json({ error: true, metadata: queryParams.errors });
-			}
-
-			const { page, limit } = queryParams.data as UserMessageOffsetPaginationParams;
-
-			const offset = (page - 1) * limit;
-
 			const { data, totalItems } = offsetFindUserMessages(limit, offset);
 
 			const totalPages = Math.max(Math.ceil(totalItems / limit), 1);
@@ -86,14 +83,14 @@ function createPaginatedUserMessageController(
 
 	const cursorIndexUserMessages: RequestHandler = (req, res) => {
 		try {
-			const queryParams = validateUserData(
+			const queryParams = validateUserInput(
 				userMessageCursorParamsValidationSchema,
 				req.query
 			);
 
-			if (!queryParams.data) {
+			if (!queryParams.success) {
 				return res.status(BAD_REQUEST_ERROR).json({
-					error: true,
+					success: false,
 					metadata: queryParams.errors
 				});
 			}

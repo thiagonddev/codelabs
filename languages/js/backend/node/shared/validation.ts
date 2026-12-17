@@ -1,22 +1,27 @@
-import type { ZodObject } from 'zod';
+import type { ZodType } from 'zod';
 
-export function validateUserData(validationSchema: ZodObject, userData: unknown) {
-	const result = validationSchema.safeParse(userData);
+export function validateUserInput<TSchema extends ZodType>(
+	validationSchema: TSchema,
+	userInput: unknown
+) {
+	const validInput = validationSchema.safeParse(userInput);
 
-	if (!result.success) {
-		const errors = result.error.issues.map((issue) => ({
+	if (!validInput.success) {
+		const errors = validInput.error.issues.map((issue) => ({
 			field: issue.path,
 			message: issue.message
 		}));
 
 		return {
+			success: false,
 			data: null,
 			errors
 		};
 	}
 
 	return {
-		data: result.data,
-		errors: null
+		success: true,
+		errors: null,
+		data: validInput.data
 	};
 }

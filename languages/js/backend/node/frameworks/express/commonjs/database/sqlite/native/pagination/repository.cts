@@ -1,9 +1,10 @@
 import type { DatabaseSync } from 'node:sqlite';
 
 import type { UserMessageSchema } from '../../../../../../../shared/database/sqlite/user.message.types';
+
 import type {
-	PaginatedUserMessageRepository,
-	UserMessage
+	UserMessage,
+	PaginatedUserMessageRepository
 } from '../../../../../../../shared/database/user.message.types';
 
 function createPaginatedUserMessageRepository(
