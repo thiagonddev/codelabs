@@ -26,7 +26,7 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 
 		if (existingUser) {
 			return {
-				error: true,
+				success: false,
 				metadata: {
 					operation: 'registration',
 					type: 'DUPLICATE_USER',
@@ -44,7 +44,7 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 		});
 
 		return {
-			error: false,
+			success: true,
 			data: {
 				username,
 				email
@@ -57,7 +57,7 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 
 		if (!user) {
 			return {
-				error: true,
+				success: false,
 				metadata: {
 					operation: 'login',
 					type: 'INVALID_CREDENTIALS',
@@ -70,7 +70,7 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 
 		if (!passwordMatches) {
 			return {
-				error: true,
+				success: false,
 				metadata: {
 					operation: 'login',
 					type: 'INVALID_CREDENTIALS',
@@ -81,13 +81,18 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 
 		const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '1h' });
 
-		return { error: false, token };
+		return {
+			success: true,
+			data: {
+				token
+			}
+		};
 	}
 
 	function dashboard(userId: number | undefined) {
 		if (userId === undefined) {
 			return {
-				error: true,
+				success: false,
 				metadata: {
 					operation: 'dashboard',
 					type: 'UNAUTHORIZED',
@@ -100,7 +105,7 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 
 		if (!userData) {
 			return {
-				error: true,
+				success: false,
 				metadata: {
 					operation: 'dashboard',
 					type: 'NOT_FOUND',
@@ -109,7 +114,7 @@ function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 			};
 		}
 
-		return { error: false, data: userData };
+		return { success: true, data: userData };
 	}
 
 	return { register, login, dashboard };
