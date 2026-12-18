@@ -23,6 +23,7 @@ function createPaginatedUserMessageRepository(
 		}
 
 		return {
+			success: true,
 			data,
 			totalItems: Number(count.totalItems)
 		};
@@ -41,6 +42,7 @@ function createPaginatedUserMessageRepository(
 		const lastMessage = data.at(-1);
 
 		return {
+			success: true,
 			data,
 			hasNextPage,
 			nextCursor: hasNextPage && lastMessage ? lastMessage.id : null

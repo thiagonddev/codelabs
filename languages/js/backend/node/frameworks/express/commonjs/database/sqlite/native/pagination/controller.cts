@@ -64,7 +64,12 @@ function createPaginatedUserMessageController(
 
 			if (page > totalPages) {
 				return res.status(NOT_FOUND_ERROR).json({
-					error: 'Requested page does not exist',
+					success: false,
+					metadata: {
+						operation: 'offset',
+						type: 'NON_EXISTENT_PAGE',
+						message: 'Requested page does not exist'
+					},
 					pagination
 				});
 			}
@@ -72,6 +77,7 @@ function createPaginatedUserMessageController(
 			console.log(`There are ${totalItems} message(s) in this database`);
 
 			return res.json({
+				success: true,
 				data,
 				pagination
 			});
@@ -100,6 +106,7 @@ function createPaginatedUserMessageController(
 			const { data, hasNextPage, nextCursor } = cursorFindUserMessages(limit, cursor);
 
 			return res.json({
+				success: true,
 				data,
 				pagination: {
 					limit,
