@@ -63,7 +63,7 @@ function createUserMessageController(
 			}
 
 			console.info(`${createUser.changes} message was successfully added!`);
-			return res.status(CREATED).json({ success: true, result: createUser });
+			return res.status(CREATED).json({ success: true, metadata: createUser });
 		} catch (error) {
 			console.error('Error executing SQLite INSERT query:', error);
 			return res.status(SERVER_ERROR).send('Something went wrong');
@@ -92,7 +92,7 @@ function createUserMessageController(
 
 			return res.json({
 				success: true,
-				deletedUser
+				data: deletedUser
 			});
 		} catch (error) {
 			console.error('Error executing SQLite DELETE query:', error);

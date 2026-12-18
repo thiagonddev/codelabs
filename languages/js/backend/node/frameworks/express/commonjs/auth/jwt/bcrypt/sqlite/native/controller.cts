@@ -42,7 +42,7 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 
 			const userRegister = await register({ username, email, password });
 
-			if (!userRegister.success && userRegister.metadata.type === 'DUPLICATE_USER') {
+			if (!userRegister.success) {
 				return res.status(DUPLICATE_ERROR).json(userRegister);
 			}
 
@@ -103,6 +103,17 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 
 					case 'NOT_FOUND':
 						return res.status(NOT_FOUND_ERROR).json(userDashboard);
+					default:
+						console.error('Unexpected dashboard failure:', userDashboard);
+
+						return res.status(SERVER_ERROR).json({
+							success: false,
+							metadata: {
+								operation: 'dashboard',
+								type: 'SERVER_ERROR',
+								message: 'Server error'
+							}
+						});
 				}
 			}
 
