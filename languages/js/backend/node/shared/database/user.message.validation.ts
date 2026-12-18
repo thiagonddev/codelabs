@@ -32,3 +32,7 @@ export const userMessageInputValidationSchema = baseUserValidationSchema.extend(
 export const userMessageValidationSchema = userMessageInputValidationSchema.extend({
 	id: z.int().positive()
 });
+
+export const userMessageIdValidationSchema = z.strictObject({
+	id: z.coerce.number('Invalid ID').int().positive()
+});

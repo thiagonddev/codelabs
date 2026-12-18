@@ -1,8 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite';
 import type { RequestHandler } from 'express';
 
-import type z from 'zod';
-
 import type {
 	UserMessageController,
 	UserMessageRepositoryFactory
@@ -12,13 +10,16 @@ import type { UserMessageSchema } from '../../../../../../shared/database/sqlite
 
 import type Statuses from '../../../../../../shared/types';
 
-const { StatusCodes } = require('../../../../../../shared/types.ts') as typeof Statuses;
+const createUserMessageRepository = require('./repository.cjs') as UserMessageRepositoryFactory;
 
 const {
-	userMessageInputValidationSchema
+	userMessageInputValidationSchema,
+	userMessageIdValidationSchema
 } = require('../../../../../../shared/database/user.message.validation.ts');
 
-const createUserMessageRepository = require('./repository.cjs') as UserMessageRepositoryFactory;
+const { validateUserInput } = require('../../../../../../shared/validation.ts');
+
+const { StatusCodes } = require('../../../../../../shared/types.ts') as typeof Statuses;
 
 function createUserMessageController(
 	db: DatabaseSync,
@@ -48,56 +49,53 @@ function createUserMessageController(
 	};
 
 	const storeUserMessage: RequestHandler = (req, res) => {
-		const bodyData = userMessageInputValidationSchema.safeParse(req.body);
+		const bodyData = validateUserInput(userMessageInputValidationSchema, req.body);
 
 		if (!bodyData.success) {
-			console.log(bodyData.error.issues);
-
-			const errors = bodyData.error.issues.map((error: z.core.$ZodIssue) => error.message);
-
-			return res.status(BUSINESS_ERROR).json(errors);
+			return res.status(BUSINESS_ERROR).json({ success: false, metadata: bodyData.errors });
 		}
 
 		try {
-			const result = create(bodyData);
+			const createUser = create(bodyData);
 
-			if (result.changes === 0) {
+			if (createUser.changes === 0) {
 				throw new Error('No changes were made');
 			}
 
-			console.log(`${result.changes} message was successfully added!`);
-
-			return res.status(CREATED).json({ success: true, result });
+			console.info(`${createUser.changes} message was successfully added!`);
+			return res.status(CREATED).json({ success: true, result: createUser });
 		} catch (error) {
 			console.error('Error executing SQLite INSERT query:', error);
-
 			return res.status(SERVER_ERROR).send('Something went wrong');
 		}
 	};
 
 	const deleteUserMessage: RequestHandler = (req, res) => {
-		const userId = Number(req.params.id);
+		const userIdParam = validateUserInput(userMessageIdValidationSchema, { id: req.params.id });
 
-		if (!Number.isSafeInteger(userId) || userId <= 0) {
-			return res.status(BAD_REQUEST_ERROR).send('Missing or invalid ID');
+		if (!userIdParam.success) {
+			return res
+				.status(BAD_REQUEST_ERROR)
+				.send({ success: false, metadata: userIdParam.errors });
 		}
 
-		try {
-			const result = deleteById(userId);
+		const { id } = userIdParam.data;
 
-			if (!result) {
+		try {
+			const deletedUser = deleteById(id);
+
+			if (!deletedUser) {
 				return res.status(NOT_FOUND_ERROR).send('User not found');
 			}
 
-			console.log(`The message with ID ${userId} was successfully deleted!`);
+			console.info(`The message with ID ${id} was successfully deleted!`);
 
 			return res.json({
 				success: true,
-				deletedUser: result
+				deletedUser
 			});
 		} catch (error) {
 			console.error('Error executing SQLite DELETE query:', error);
-
 			return res.status(SERVER_ERROR).send('Something went wrong');
 		}
 	};
