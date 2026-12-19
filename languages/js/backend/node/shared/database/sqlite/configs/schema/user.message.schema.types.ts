@@ -1,4 +1,4 @@
-import type { BaseDBUserSchema } from '../../types';
+import type { BaseDBUserSchema } from '../../../types';
 
 export type UserMessagePaginationSchema = {
 	selectOffsetPaginatedUserMessages: string;

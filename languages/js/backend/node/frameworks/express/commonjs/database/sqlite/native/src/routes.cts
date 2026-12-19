@@ -6,7 +6,7 @@ import type {
 	PaginatedUserMessageControllerFactory
 } from '../../../../../../../shared/database/sqlite/user.message.types';
 
-import type { UserMessageSchema } from '../../../../../../../shared/database/sqlite/configs/user.message.schema.types';
+import type { UserMessageSchema } from '../../../../../../../shared/database/sqlite/configs/schema/user.message.schema.types';
 
 const express = require('express');
 

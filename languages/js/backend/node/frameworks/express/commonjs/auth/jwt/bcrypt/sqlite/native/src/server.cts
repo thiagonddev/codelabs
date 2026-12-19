@@ -1,4 +1,6 @@
-const { initDatabase } = require('../../../../../../../../../shared/database/boot.ts');
+const {
+	initDatabase
+} = require('../../../../../../../../../shared/database/sqlite/configs/boot.ts');
 
 const {
 	authSchema
@@ -11,7 +13,6 @@ const { startServer } = require('../../../../../../../../../shared/server/expres
 const bootDB = initDatabase(authSchema);
 
 if (!bootDB.success) {
-	bootDB.db?.close();
 	throw new Error("Database couldn't be initialized", { cause: bootDB.error });
 }
 
