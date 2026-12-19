@@ -1,10 +1,10 @@
-const { initDatabase } = require('../../../../../../shared/database/boot.ts');
+const { initDatabase } = require('../../../../../../../shared/database/boot.ts');
 
-const { startServer } = require('../../../../../../shared/server/express/boot.ts');
+const { startServer } = require('../../../../../../../shared/server/express/boot.ts');
 
 const {
 	DBUserMessageSchema
-} = require('../../../../../../shared/database/sqlite/configs/user.message.schema.ts');
+} = require('../../../../../../../shared/database/sqlite/configs/user.message.schema.ts');
 
 const createApp = require('./app.cts');
 

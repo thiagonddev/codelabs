@@ -1,12 +1,12 @@
-const { initDatabase } = require('../../../../../../../../shared/database/boot.ts');
+const { initDatabase } = require('../../../../../../../../../shared/database/boot.ts');
 
 const {
 	authSchema
-} = require('../../../../../../../../shared/auth/database/sqlite/native/schema.ts');
+} = require('../../../../../../../../../shared/auth/database/sqlite/native/schema.ts');
 
 const createApp = require('./app.cts');
 
-const { startServer } = require('../../../../../../../../shared/server/express/boot.ts');
+const { startServer } = require('../../../../../../../../../shared/server/express/boot.ts');
 
 const bootDB = initDatabase(authSchema);
 

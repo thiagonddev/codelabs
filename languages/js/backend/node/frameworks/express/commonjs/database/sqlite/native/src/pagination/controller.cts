@@ -1,26 +1,26 @@
 import type { DatabaseSync } from 'node:sqlite';
 import type { RequestHandler } from 'express';
 
-import type { UserMessageSchema } from '../../../../../../../shared/database/sqlite/configs/user.message.schema.types';
+import type { UserMessageSchema } from '../../../../../../../../shared/database/sqlite/configs/user.message.schema.types';
 
-import type { PaginatedUserMessageRepositoryFactory } from '../../../../../../../shared/database/sqlite/user.message.types';
+import type { PaginatedUserMessageRepositoryFactory } from '../../../../../../../../shared/database/sqlite/user.message.types';
 
 import type {
 	UserMessageOffsetPaginationParams,
 	UserMessageCursorPaginationParams,
 	PaginatedUserMessageController
-} from '../../../../../../../shared/database/user.message.types';
+} from '../../../../../../../../shared/database/user.message.types';
 
-import type Statuses from '../../../../../../../shared/types';
+import type Statuses from '../../../../../../../../shared/types';
 
 const {
 	userMessageOffsetParamsValidationSchema,
 	userMessageCursorParamsValidationSchema
-} = require('../../../../../../../shared/database/user.message.validation.ts');
+} = require('../../../../../../../../shared/database/user.message.validation.ts');
 
-const { validateUserInput } = require('../../../../../../../shared/validation.ts');
+const { validateUserInput } = require('../../../../../../../../shared/validation.ts');
 
-const { StatusCodes } = require('../../../../../../../shared/types.ts') as typeof Statuses;
+const { StatusCodes } = require('../../../../../../../../shared/types.ts') as typeof Statuses;
 
 const createPaginatedUserMessageRepository =
 	require('./repository.cjs') as PaginatedUserMessageRepositoryFactory;

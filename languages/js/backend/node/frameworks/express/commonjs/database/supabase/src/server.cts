@@ -1,4 +1,4 @@
-const { startServer } = require('../../../../../shared/server/express/boot.ts');
+const { startServer } = require('../../../../../../shared/server/express/boot.ts');
 
 const createApp = require('./app.cts');
 

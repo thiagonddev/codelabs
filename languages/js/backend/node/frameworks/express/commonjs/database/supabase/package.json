@@ -5,8 +5,8 @@
 	"description": "",
 	"author": "Thiago Nogueira",
 	"type": "commonjs",
-	"main": "server.cts",
+	"main": "./src/server.cts",
 	"scripts": {
-		"dev": "node --import=tsx --watch --env-file=../../../../../shared/database/supabase/configs/.env server.cts"
+		"dev": "node --import=tsx --watch --env-file=../../../../../shared/database/supabase/configs/.env ./src/server.cts"
 	}
 }

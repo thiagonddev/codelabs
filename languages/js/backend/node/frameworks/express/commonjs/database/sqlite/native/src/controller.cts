@@ -1,22 +1,22 @@
 import type { DatabaseSync } from 'node:sqlite';
 import type { RequestHandler } from 'express';
 
-import type Statuses from '../../../../../../shared/types';
+import type Statuses from '../../../../../../../shared/types';
 
-import type { UserMessageSchema } from '../../../../../../shared/database/sqlite/configs/user.message.schema.types';
-import type { UserMessageRepositoryFactory } from '../../../../../../shared/database/sqlite/user.message.types';
-import type { UserMessageController } from '../../../../../../shared/database/user.message.types';
+import type { UserMessageSchema } from '../../../../../../../shared/database/sqlite/configs/user.message.schema.types';
+import type { UserMessageRepositoryFactory } from '../../../../../../../shared/database/sqlite/user.message.types';
+import type { UserMessageController } from '../../../../../../../shared/database/user.message.types';
 
 const createUserMessageRepository = require('./repository.cjs') as UserMessageRepositoryFactory;
 
 const {
 	userMessageInputValidationSchema,
 	userMessageIdValidationSchema
-} = require('../../../../../../shared/database/user.message.validation.ts');
+} = require('../../../../../../../shared/database/user.message.validation.ts');
 
-const { validateUserInput } = require('../../../../../../shared/validation.ts');
+const { validateUserInput } = require('../../../../../../../shared/validation.ts');
 
-const { StatusCodes } = require('../../../../../../shared/types.ts') as typeof Statuses;
+const { StatusCodes } = require('../../../../../../../shared/types.ts') as typeof Statuses;
 
 function createUserMessageController(
 	db: DatabaseSync,

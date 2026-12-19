@@ -5,18 +5,18 @@ import type {
 	AuthUserSchema,
 	AuthUserController,
 	AuthRegisterUserValidation
-} from '../../../../../../../../shared/auth/types';
+} from '../../../../../../../../../shared/auth/types';
 
-const { validateUserInput } = require('../../../../../../../../shared/validation.ts');
+const { validateUserInput } = require('../../../../../../../../../shared/validation.ts');
 
 const {
 	authRegisterUserValidationSchema,
 	authLoginUserValidationSchema
-} = require('../../../../../../../../shared/auth/validation.schema.ts');
+} = require('../../../../../../../../../shared/auth/validation.schema.ts');
 
 const createAuthUserServices = require('./services.cjs');
 
-const { StatusCodes } = require('../../../../../../../../shared/types.ts');
+const { StatusCodes } = require('../../../../../../../../../shared/types.ts');
 
 function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): AuthUserController {
 	const {
