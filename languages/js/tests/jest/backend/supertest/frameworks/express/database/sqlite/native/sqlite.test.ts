@@ -36,6 +36,7 @@ describe('Express SQLite app', () => {
 
 	beforeEach(() => {
 		jest.spyOn(console, 'log').mockImplementation(() => {});
+		jest.spyOn(console, 'info').mockImplementation(() => {});
 		jest.spyOn(console, 'error').mockImplementation(() => {});
 
 		db = new DatabaseSync(':memory:');
@@ -143,7 +144,7 @@ describe('Express SQLite app', () => {
 			expect(response.status).toBe(201);
 			expect(response.body).toMatchObject({
 				success: true,
-				result: {
+				metadata: {
 					changes: 1
 				}
 			});
@@ -196,8 +197,8 @@ describe('Express SQLite app', () => {
 			const response = await request(app).post('/').send({});
 
 			expect(response.status).toBe(422);
-			expect(response.body).toEqual(expect.any(Array));
-			expect(response.body.length).toBeGreaterThan(0);
+			expect(response.body.metadata).toEqual(expect.any(Array));
+			expect(response.body.metadata.length).toBeGreaterThan(0);
 
 			expect(getMessages()).toHaveLength(0);
 		});
@@ -241,20 +242,26 @@ describe('Express SQLite app', () => {
 			const response = await request(app).post('/').send(body);
 
 			expect(response.status).toBe(422);
-			expect(response.body).toEqual(expect.any(Array));
-			expect(response.body.length).toBeGreaterThan(0);
+			expect(response.body.metadata).toEqual(expect.any(Array));
+			expect(response.body.metadata.length).toBeGreaterThan(0);
 
 			expect(getMessages()).toHaveLength(0);
 		});
 
-		it('should return validation issues as an array of messages', async () => {
+		it('should return validation issues with their field paths and messages', async () => {
 			const response = await request(app).post('/').send({});
 
 			expect(response.status).toBe(422);
 
-			for (const error of response.body) {
-				expect(typeof error).toBe('string');
-			}
+			expect(response.body.success).toBe(false);
+			expect(response.body.metadata).toEqual(
+				expect.arrayContaining([
+					expect.objectContaining({
+						field: expect.any(Array),
+						message: expect.any(String)
+					})
+				])
+			);
 		});
 
 		it('should return 500 when the INSERT query cannot be prepared', async () => {
@@ -326,7 +333,7 @@ describe('Express SQLite app', () => {
 
 			expect(response.body).toEqual({
 				success: true,
-				deletedUser: {
+				data: {
 					id: 1,
 					...userMocks[0]
 				}
@@ -338,7 +345,7 @@ describe('Express SQLite app', () => {
 		it('should log the successful deletion', async () => {
 			await request(app).delete('/1');
 
-			expect(console.log).toHaveBeenCalledWith(
+			expect(console.info).toHaveBeenCalledWith(
 				'The message with ID 1 was successfully deleted!'
 			);
 		});
@@ -353,7 +360,16 @@ describe('Express SQLite app', () => {
 			const response = await request(app).delete(`/${id}`);
 
 			expect(response.status).toBe(400);
-			expect(response.text).toBe('Missing or invalid ID');
+
+			expect(response.body).toMatchObject({
+				success: false,
+				metadata: expect.arrayContaining([
+					expect.objectContaining({
+						field: ['id'],
+						message: 'Invalid ID'
+					})
+				])
+			});
 
 			expect(getMessages()).toHaveLength(1);
 		});
@@ -397,7 +413,7 @@ describe('Express SQLite app', () => {
 		it('should return the deleted message in the response', async () => {
 			const response = await request(app).delete('/1');
 
-			expect(response.body.deletedUser).toEqual({
+			expect(response.body.data).toEqual({
 				id: 1,
 				...userMocks[0]
 			});
