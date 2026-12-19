@@ -5,7 +5,7 @@ import type {
 	UserMessageInput
 } from '../../../../../shared/database/user.message.types';
 
-const { supabase } = require('../../../../../shared/database/supabase/db.ts');
+const { supabase } = require('../../../../../shared/database/supabase/configs/db.ts');
 
 function createUserMessageRepository() {
 	const dbClient = supabase as Supabase;

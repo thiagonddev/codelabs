@@ -1,4 +1,4 @@
-import type { UserMessageSchema, UserMessagePaginationSchema } from './user.message.types';
+import type { UserMessageSchema, UserMessagePaginationSchema } from './user.message.schema.types';
 
 import { baseDBUserSchema } from './schema';
 

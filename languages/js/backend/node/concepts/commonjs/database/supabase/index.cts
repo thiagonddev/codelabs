@@ -1,15 +1,19 @@
-import type { IncomingMessage, ServerResponse } from 'node:http';
+import type HTTP from 'node:http';
 
+import type Statuses from '../../../../shared/types';
+
+import type { Supabase } from '../../../../shared/database/supabase/types';
 import type { UserMessageInput } from '../../../../shared/database/user.message.types';
 
-const http = require('node:http');
+const http = require('node:http') as typeof HTTP;
 
-const { supabase } = require('../../../../shared/database/supabase/db.ts');
+const { supabase } = require('../../../../shared/database/supabase/configs/db.ts');
 
-const { StatusCodes } = require('../../../../shared/types.ts');
+const { StatusCodes } = require('../../../../shared/types.ts') as typeof Statuses;
+
 const { VALID_PORT } = require('../../../../shared/server/port.ts');
 
-const server = http.createServer(async (req: IncomingMessage, res: ServerResponse) => {
+const server = http.createServer(async (req, res) => {
 	const { OK, CREATED, NOT_FOUND_ERROR, SERVER_ERROR } = StatusCodes;
 
 	try {

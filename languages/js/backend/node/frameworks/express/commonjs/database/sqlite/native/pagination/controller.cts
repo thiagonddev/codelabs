@@ -1,13 +1,14 @@
 import type { DatabaseSync } from 'node:sqlite';
 import type { RequestHandler } from 'express';
 
-import type { UserMessageSchema } from '../../../../../../../shared/database/sqlite/user.message.types';
+import type { UserMessageSchema } from '../../../../../../../shared/database/sqlite/configs/user.message.schema.types';
+
+import type { PaginatedUserMessageRepositoryFactory } from '../../../../../../../shared/database/sqlite/user.message.types';
 
 import type {
-	PaginatedUserMessageController,
-	PaginatedUserMessageRepositoryFactory,
 	UserMessageOffsetPaginationParams,
-	UserMessageCursorPaginationParams
+	UserMessageCursorPaginationParams,
+	PaginatedUserMessageController
 } from '../../../../../../../shared/database/user.message.types';
 
 import type Statuses from '../../../../../../../shared/types';
