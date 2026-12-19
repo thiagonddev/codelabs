@@ -4,9 +4,9 @@ import type { Router } from 'express';
 import type {
 	UserMessageControllerFactory,
 	PaginatedUserMessageControllerFactory
-} from '../../../../../../shared/database/user.message.types';
+} from '../../../../../../shared/database/sqlite/user.message.types';
 
-import type { UserMessageSchema } from '../../../../../../shared/database/sqlite/user.message.types';
+import type { UserMessageSchema } from '../../../../../../shared/database/sqlite/configs/user.message.schema.types';
 
 const express = require('express');
 

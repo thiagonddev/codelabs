@@ -1,18 +1,21 @@
-import type { IncomingMessage, ServerResponse } from 'node:http';
-import type { DatabaseSync as DBConfigType } from 'node:sqlite';
+import type HTTP from 'node:http';
+import type SQLite from 'node:sqlite';
 
-const http = require('node:http');
+import type Statuses from '../../../../../shared/types';
 
-const { DatabaseSync } = require('node:sqlite');
+const { DatabaseSync } = require('node:sqlite') as typeof SQLite;
+
+const http = require('node:http') as typeof HTTP;
 
 const {
 	DBUserMessageSchema
-} = require('../../../../../shared/database/sqlite/user.message.schema.ts');
+} = require('../../../../../shared/database/sqlite/configs/user.message.schema.ts');
 
-const { StatusCodes } = require('../../../../../shared/types.ts');
+const { StatusCodes } = require('../../../../../shared/types.ts') as typeof Statuses;
+
 const { VALID_PORT } = require('../../../../../shared/server/port.ts');
 
-const db: DBConfigType = new DatabaseSync('sqlite.db');
+const db = new DatabaseSync('sqlite.db');
 
 try {
 	db.exec(DBUserMessageSchema.createTable);
@@ -21,7 +24,7 @@ try {
 	process.exit(1);
 }
 
-const server = http.createServer((req: IncomingMessage, res: ServerResponse) => {
+const server = http.createServer((req, res) => {
 	let parsedURL: URL;
 
 	try {

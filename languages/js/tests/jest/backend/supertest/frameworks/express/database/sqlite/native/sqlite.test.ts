@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 
 import request from 'supertest';
 
-import { DBUserMessageSchema } from '../../../../../../../../../backend/node/shared/database/sqlite/user.message.schema';
+import { DBUserMessageSchema } from '../../../../../../../../../backend/node/shared/database/sqlite/configs/user.message.schema';
 
 import createApp from '../../../../../../../../../backend/node/frameworks/express/commonjs/database/sqlite/native/app.cjs';
 

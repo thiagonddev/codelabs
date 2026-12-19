@@ -1,11 +1,8 @@
 import type { DatabaseSync } from 'node:sqlite';
 
-import type { UserMessageSchema } from '../../../../../../shared/database/sqlite/user.message.types';
-
-import type {
-	UserMessageRepository,
-	UserMessageInput
-} from '../../../../../../shared/database/user.message.types';
+import type { UserMessageInput } from '../../../../../../shared/database/user.message.types';
+import type { UserMessageSchema } from '../../../../../../shared/database/sqlite/configs/user.message.schema.types';
+import type { UserMessageRepository } from '../../../../../../shared/database/sqlite/user.message.types';
 
 function createUserMessageRepository(
 	db: DatabaseSync,
