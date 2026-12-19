@@ -1,6 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite';
 
-import type { UserMessageSchema } from './configs/user.message.schema.types';
+import type { UserMessageSchema } from './configs/schema/user.message.schema.types';
 
 import type {
 	UserMessageInput,

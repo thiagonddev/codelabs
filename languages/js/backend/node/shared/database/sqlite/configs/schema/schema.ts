@@ -1,4 +1,4 @@
-import type { BaseDBUserSchema } from '../../types';
+import type { BaseDBUserSchema } from '../../../types';
 
 const createTableQuery = `
     CREATE TABLE IF NOT EXISTS messages (

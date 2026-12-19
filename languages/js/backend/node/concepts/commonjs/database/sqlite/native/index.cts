@@ -9,7 +9,7 @@ const http = require('node:http') as typeof HTTP;
 
 const {
 	DBUserMessageSchema
-} = require('../../../../../shared/database/sqlite/configs/user.message.schema.ts');
+} = require('../../../../../shared/database/sqlite/configs/schema/user.message.schema.ts');
 
 const { StatusCodes } = require('../../../../../shared/types.ts') as typeof Statuses;
 
