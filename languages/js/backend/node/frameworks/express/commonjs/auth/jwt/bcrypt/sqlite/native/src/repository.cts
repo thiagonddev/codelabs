@@ -3,7 +3,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import type {
 	AuthUserSchema,
 	AuthRegisterUserValidation
-} from '../../../../../../../../shared/auth/types';
+} from '../../../../../../../../../shared/auth/types';
 
 type UserLookup = 'registration' | 'authentication' | 'profile';
 

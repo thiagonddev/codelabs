@@ -4,7 +4,7 @@ import type Express from 'express';
 import type CORS from 'cors';
 import type Helmet from 'helmet';
 
-import type { AuthUserSchema } from '../../../../../../../../shared/auth/types';
+import type { AuthUserSchema } from '../../../../../../../../../shared/auth/types';
 
 const express = require('express') as typeof Express;
 const cors = require('cors') as typeof CORS;
@@ -14,7 +14,7 @@ const createAuthUserRoutes = require('./routes.cjs');
 
 const {
 	createAuthTrafficLimits
-} = require('../../../../../../../../shared/auth/rate.limit.middleware.ts');
+} = require('../../../../../../../../../shared/auth/rate.limit.middleware.ts');
 
 function createApp(db: DatabaseSync, schema: AuthUserSchema) {
 	const app = express();

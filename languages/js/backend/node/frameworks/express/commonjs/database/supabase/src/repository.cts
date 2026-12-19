@@ -1,11 +1,11 @@
-import type { Supabase } from '../../../../../shared/database/supabase/types';
+import type { Supabase } from '../../../../../../shared/database/supabase/types';
 
 import type {
 	UserMessage,
 	UserMessageInput
-} from '../../../../../shared/database/user.message.types';
+} from '../../../../../../shared/database/user.message.types';
 
-const { supabase } = require('../../../../../shared/database/supabase/configs/db.ts');
+const { supabase } = require('../../../../../../shared/database/supabase/configs/db.ts');
 
 function createUserMessageRepository() {
 	const dbClient = supabase as Supabase;

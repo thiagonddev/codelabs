@@ -8,7 +8,7 @@ import request from 'supertest';
 
 import { DBUserMessageSchema } from '../../../../../../../../../backend/node/shared/database/sqlite/configs/user.message.schema';
 
-import createApp from '../../../../../../../../../backend/node/frameworks/express/commonjs/database/sqlite/native/app.cjs';
+import createApp from '../../../../../../../../../backend/node/frameworks/express/commonjs/database/sqlite/native/src/app.cjs';
 
 const userMocks: UserMessageInput[] = [
 	{

@@ -7,7 +7,7 @@ import type {
 	AuthUserSchema,
 	AuthRegisterUserValidation,
 	AuthLoginUserValidation
-} from '../../../../../../../../shared/auth/types';
+} from '../../../../../../../../../shared/auth/types';
 
 const bcrypt = require('bcrypt') as typeof Bcrypt;
 const jwt = require('jsonwebtoken') as typeof JWT;
@@ -17,7 +17,7 @@ const createAuthUserRepository = require('./repository.cjs');
 function createAuthUserServices(db: DatabaseSync, schema: AuthUserSchema) {
 	const { createUser, findUser } = createAuthUserRepository(db, schema);
 
-	const { getJWTSecret } = require('../../../../../../../../shared/auth/jwt/secret.ts');
+	const { getJWTSecret } = require('../../../../../../../../../shared/auth/jwt/secret.ts');
 
 	const JWT_SECRET = getJWTSecret();
 
