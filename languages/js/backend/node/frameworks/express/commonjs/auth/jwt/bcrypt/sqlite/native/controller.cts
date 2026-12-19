@@ -7,7 +7,7 @@ import type {
 	AuthRegisterUserValidation
 } from '../../../../../../../../shared/auth/types';
 
-const { validateUserData } = require('../../../../../../../../shared/validation.ts');
+const { validateUserInput } = require('../../../../../../../../shared/validation.ts');
 
 const {
 	authRegisterUserValidationSchema,
@@ -32,9 +32,9 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 
 	const registerAuthUser: RequestHandler = async (req, res) => {
 		try {
-			const bodyInput = validateUserData(authRegisterUserValidationSchema, req.body);
+			const bodyInput = validateUserInput(authRegisterUserValidationSchema, req.body);
 
-			if (!bodyInput.data) {
+			if (!bodyInput.success) {
 				return res.status(BUSINESS_ERROR).json(bodyInput);
 			}
 
@@ -42,7 +42,7 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 
 			const userRegister = await register({ username, email, password });
 
-			if (userRegister.error && userRegister.metadata.type === 'DUPLICATE_USER') {
+			if (!userRegister.success) {
 				return res.status(DUPLICATE_ERROR).json(userRegister);
 			}
 
@@ -51,7 +51,7 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 			console.error(error);
 
 			return res.status(SERVER_ERROR).json({
-				error: true,
+				success: false,
 				metadata: {
 					operation: 'registration',
 					type: 'SERVER_ERROR',
@@ -63,9 +63,9 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 
 	const loginAuthUser: RequestHandler = async (req, res) => {
 		try {
-			const bodyInput = validateUserData(authLoginUserValidationSchema, req.body);
+			const bodyInput = validateUserInput(authLoginUserValidationSchema, req.body);
 
-			if (!bodyInput.data) {
+			if (!bodyInput.success) {
 				return res.status(BUSINESS_ERROR).json(bodyInput);
 			}
 
@@ -73,7 +73,7 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 
 			const loginUser = await login({ username, password });
 
-			if (loginUser.error && loginUser.metadata.type === 'INVALID_CREDENTIALS') {
+			if (!loginUser.success) {
 				return res.status(UNAUTHORIZED_ERROR).json(loginUser);
 			}
 
@@ -82,7 +82,7 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 			console.error(error);
 
 			return res.status(SERVER_ERROR).json({
-				error: true,
+				success: false,
 				metadata: {
 					operation: 'login',
 					type: 'SERVER_ERROR',
@@ -96,12 +96,25 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 		try {
 			const userDashboard = dashboard(req.userId);
 
-			if (userDashboard.error && userDashboard.metadata.type === 'UNAUTHORIZED') {
-				return res.status(UNAUTHORIZED_ERROR).json(userDashboard);
-			}
+			if (!userDashboard.success) {
+				switch (userDashboard.metadata.type) {
+					case 'UNAUTHORIZED':
+						return res.status(UNAUTHORIZED_ERROR).json(userDashboard);
 
-			if (userDashboard.error && userDashboard.metadata.type === 'NOT_FOUND') {
-				return res.status(NOT_FOUND_ERROR).json(userDashboard);
+					case 'NOT_FOUND':
+						return res.status(NOT_FOUND_ERROR).json(userDashboard);
+					default:
+						console.error('Unexpected dashboard failure:', userDashboard);
+
+						return res.status(SERVER_ERROR).json({
+							success: false,
+							metadata: {
+								operation: 'dashboard',
+								type: 'SERVER_ERROR',
+								message: 'Server error'
+							}
+						});
+				}
 			}
 
 			return res.json(userDashboard);
@@ -109,7 +122,7 @@ function createAuthUserController(db: DatabaseSync, schema: AuthUserSchema): Aut
 			console.error(error);
 
 			return res.status(SERVER_ERROR).json({
-				error: true,
+				success: false,
 				metadata: {
 					operation: 'dashboard',
 					type: 'SERVER_ERROR',

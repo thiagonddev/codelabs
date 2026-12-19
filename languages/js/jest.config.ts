@@ -14,9 +14,7 @@ const config: Config = {
 
 	transform: {
 		'^.+\\.(?:ts|cts)$': ['@swc/jest', swcConfig]
-	},
-
-	notify: !process.env.CI
+	}
 };
 
 export default config;

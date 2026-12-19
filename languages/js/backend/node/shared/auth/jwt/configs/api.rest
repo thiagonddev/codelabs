@@ -26,4 +26,4 @@ Content-Type: {{JSONContent}}
 
 ### GET - Access protected route
 GET {{baseUrl}}/me
-Authorization: Bearer {{login.response.body.$.token}}
+Authorization: Bearer {{login.response.body.$.data.token}}

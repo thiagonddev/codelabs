@@ -10,6 +10,14 @@ GET {{baseUrl}}/offset?page=1&limit=20
 
 ###
 
+GET {{baseUrl}}/cursor?limit=20
+
+###
+
+GET {{baseUrl}}/cursor?limit=20&cursor=10
+
+###
+
 POST {{baseUrl}}/
 Content-Type: application/json
 

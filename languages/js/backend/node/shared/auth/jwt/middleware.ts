@@ -11,7 +11,12 @@ export function authenticateToken(req: Request, res: Response, next: NextFunctio
 
 	if (!authHeader) {
 		return res.status(401).json({
-			error: 'Missing Authorization header'
+			success: false,
+			metadata: {
+				operation: 'middleware',
+				type: 'MISSING_HEADER',
+				message: 'Missing Authorization header'
+			}
 		});
 	}
 
@@ -19,7 +24,12 @@ export function authenticateToken(req: Request, res: Response, next: NextFunctio
 
 	if (!match) {
 		return res.status(401).json({
-			error: 'Invalid Authorization header'
+			success: false,
+			metadata: {
+				operation: 'middleware',
+				type: 'INVALID_HEADER',
+				message: 'Invalid Authorization header'
+			}
 		});
 	}
 
@@ -30,7 +40,12 @@ export function authenticateToken(req: Request, res: Response, next: NextFunctio
 
 		if (typeof payload === 'string' || typeof payload.userId !== 'number') {
 			return res.status(401).json({
-				error: 'Invalid token payload'
+				success: false,
+				metadata: {
+					operation: 'middleware',
+					type: 'INVALID_PAYLOAD',
+					message: 'Invalid token payload'
+				}
 			});
 		}
 
@@ -39,7 +54,12 @@ export function authenticateToken(req: Request, res: Response, next: NextFunctio
 		next();
 	} catch {
 		return res.status(401).json({
-			error: 'Invalid or expired token'
+			success: false,
+			metadata: {
+				operation: 'middleware',
+				type: 'INVALID_TOKEN',
+				message: 'Invalid or expired token'
+			}
 		});
 	}
 }
