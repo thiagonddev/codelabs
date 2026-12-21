@@ -3,6 +3,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import type { UserMessageSchema } from './configs/schema/user.message.schema.types';
 
 import type {
+	BaseUserValidation,
 	UserMessageInput,
 	UserMessageController,
 	UserMessageFactory,
@@ -15,17 +16,18 @@ type StatementMethod<T extends 'all' | 'get' | 'run'> = ReturnType<PreparedState
 type Params = [db: DatabaseSync, schema: UserMessageSchema];
 
 export type UserMessageRepository = {
-	findAll(): StatementMethod<'all'>;
-	create(valid: { data: UserMessageInput }): StatementMethod<'run'>;
-	deleteById(userId: number): StatementMethod<'get'>;
+	findAll(type: 'authors' | 'messages'): StatementMethod<'all'>;
+	createAuthor({ username, email }: BaseUserValidation): StatementMethod<'get'>;
+	createMessage({ email, message }: UserMessageInput): StatementMethod<'get'>;
+	deleteById(type: 'author' | 'message', id: number): StatementMethod<'get'>;
 };
 
 export type PaginatedUserMessageRepository = {
-	offsetFindUserMessages(
+	offsetFindMessages(
 		limit: number,
 		offset: number
 	): { data: StatementMethod<'all'>; totalItems: number };
-	cursorFindUserMessages(
+	cursorFindMessages(
 		limit: number,
 		cursor: number | undefined
 	): {

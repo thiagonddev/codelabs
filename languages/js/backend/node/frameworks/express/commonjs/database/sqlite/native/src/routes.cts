@@ -11,25 +11,31 @@ import type { UserMessageSchema } from '../../../../../../../shared/database/sql
 const express = require('express');
 
 const createUserMessageController = require('./controller.cjs') as UserMessageControllerFactory;
+
 const createPaginatedUserMessageController =
 	require('./pagination/controller.cjs') as PaginatedUserMessageControllerFactory;
 
 function createUserMessageRoutes(db: DatabaseSync, schema: UserMessageSchema) {
 	const router: Router = express.Router();
 
-	const { indexUserMessages, storeUserMessage, deleteUserMessage } = createUserMessageController(
+	const { indexAuthors, storeAuthor, deleteAuthor, indexMessages, storeMessage, deleteMessage } =
+		createUserMessageController(db, schema);
+
+	const { offsetIndexMessages, cursorIndexMessages } = createPaginatedUserMessageController(
 		db,
 		schema
 	);
-	const { offsetIndexUserMessages, cursorIndexUserMessages } =
-		createPaginatedUserMessageController(db, schema);
 
-	router.get('/', indexUserMessages);
-	router.post('/', storeUserMessage);
-	router.delete('/:id', deleteUserMessage);
+	router.get('/authors', indexAuthors);
+	router.post('/authors', storeAuthor);
+	router.delete('/authors/:id', deleteAuthor);
 
-	router.get('/offset', offsetIndexUserMessages);
-	router.get('/cursor', cursorIndexUserMessages);
+	router.get('/posts', indexMessages);
+	router.post('/posts', storeMessage);
+	router.delete('/posts/:id', deleteMessage);
+
+	router.get('/offset', offsetIndexMessages);
+	router.get('/cursor', cursorIndexMessages);
 
 	return router;
 }

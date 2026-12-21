@@ -4,24 +4,29 @@ export function validateUserInput<TSchema extends ZodType>(
 	validationSchema: TSchema,
 	userInput: unknown
 ) {
-	const validInput = validationSchema.safeParse(userInput);
+	try {
+		const validInput = validationSchema.safeParse(userInput);
 
-	if (!validInput.success) {
-		const errors = validInput.error.issues.map((issue) => ({
-			field: issue.path,
-			message: issue.message
-		}));
+		if (!validInput.success) {
+			const errors = validInput.error.issues.map((issue) => ({
+				field: issue.path,
+				message: issue.message
+			}));
+
+			return {
+				success: false,
+				data: [],
+				errors
+			};
+		}
 
 		return {
-			success: false,
-			data: null,
-			errors
+			success: true,
+			errors: [],
+			data: validInput.data
 		};
+	} catch (error) {
+		console.error('Something wrong happened on input validation:', error);
+		throw error;
 	}
-
-	return {
-		success: true,
-		errors: null,
-		data: validInput.data
-	};
 }

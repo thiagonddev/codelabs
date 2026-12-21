@@ -21,13 +21,17 @@ export const userMessageCursorParamsValidationSchema = z.strictObject({
 	limit: userMessageOffsetParamsValidationSchema.shape.limit
 });
 
-export const userMessageInputValidationSchema = baseUserValidationSchema.extend({
-	message: z
-		.string()
-		.trim()
-		.min(10, 'Message must be at least 10 characters long')
-		.max(2000, 'Message must not exceed 2,000 characters long')
-});
+export const userMessageInputValidationSchema = baseUserValidationSchema
+	.pick({
+		email: true
+	})
+	.extend({
+		message: z
+			.string()
+			.trim()
+			.min(10, 'Message must be at least 10 characters long')
+			.max(2000, 'Message must not exceed 2,000 characters long')
+	});
 
 export const userMessageValidationSchema = userMessageInputValidationSchema.extend({
 	id: z.int().positive()

@@ -1,7 +1,5 @@
 import type { DatabaseSync as DBConfigType } from 'node:sqlite';
 
-import type { UserMessageInput } from '../../../../../../../../../backend/node/shared/database/user.message.types';
-
 import { DatabaseSync } from 'node:sqlite';
 
 import request from 'supertest';
@@ -10,7 +8,7 @@ import { DBUserMessageSchema } from '../../../../../../../../../backend/node/sha
 
 import createApp from '../../../../../../../../../backend/node/frameworks/express/commonjs/database/sqlite/native/src/app.cjs';
 
-const userMocks: UserMessageInput[] = [
+const userMocks = [
 	{
 		username: 'Thiago Nogueira',
 		email: 'thiagond360@gmail.com',
@@ -27,12 +25,12 @@ describe('Express SQLite app', () => {
 	let db: DBConfigType;
 	let app: ReturnType<typeof createApp>;
 
-	const insertUser = (user: UserMessageInput) =>
-		db.prepare(DBUserMessageSchema.queries.insertUserMessage).run(user);
+	const insertUser = (user: any) =>
+		db.prepare(DBUserMessageSchema.queries.insertMessage).run(user);
 
-	const insertUsers = (users: UserMessageInput[] = userMocks) => users.map(insertUser);
+	const insertUsers = (users = userMocks) => users.map(insertUser);
 
-	const getMessages = () => db.prepare(DBUserMessageSchema.queries.selectAllUserMessages).all();
+	const getMessages = () => db.prepare(DBUserMessageSchema.queries.selectAllMessages).all();
 
 	beforeEach(() => {
 		jest.spyOn(console, 'log').mockImplementation(() => {});

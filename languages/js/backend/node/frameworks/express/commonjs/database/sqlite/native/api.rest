@@ -2,7 +2,11 @@
 
 ###
 
-GET {{baseUrl}}/
+GET {{baseUrl}}/authors
+
+###
+
+GET {{baseUrl}}/posts
 
 ###
 
@@ -18,15 +22,28 @@ GET {{baseUrl}}/cursor?limit=20&cursor=10
 
 ###
 
-POST {{baseUrl}}/
+POST {{baseUrl}}/authors
 Content-Type: application/json
 
 {
     "username": "Thiago Nogueira",
+    "email": "thiagond360@gmail.com"
+}
+
+###
+
+POST {{baseUrl}}/posts
+Content-Type: application/json
+
+{
     "email": "thiagond360@gmail.com",
     "message": "This is a INSERT SQL statement!"
 }
 
 ###
 
-DELETE {{baseUrl}}/1
+DELETE {{baseUrl}}/authors/1
+
+###
+
+DELETE {{baseUrl}}/posts/1
