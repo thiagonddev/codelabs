@@ -2,54 +2,92 @@ import type { UserMessageSchema, UserMessagePaginationSchema } from './user.mess
 
 import { baseDBUserSchema } from './schema';
 
-const selectAllUserMessagesQuery = `
-    SELECT * FROM messages;
+const selectAllAuthorsQuery = `
+    SELECT *
+    FROM authors
 `;
 
-const selectOffsetPaginatedUserMessagesQuery = `
+const selectAllMessagesQuery = `
     SELECT *
     FROM messages
-    ORDER BY id ASC
+`;
+
+const selectOffsetPaginatedMessagesQuery = `
+    SELECT
+        messages.id,
+        authors.username,
+        authors.email,
+        messages.message
+    FROM messages
+    INNER JOIN authors
+        ON authors.id = messages.author_id
+    ORDER BY messages.id ASC
     LIMIT :limit
     OFFSET :offset;
 `;
 
-const selectCursorPaginatedUserMessagesQuery = `
-    SELECT *
+const selectCursorPaginatedMessagesQuery = `
+     SELECT
+        messages.id,
+        authors.username,
+        authors.email,
+        messages.message
     FROM messages
-    WHERE id > :cursor
-    ORDER BY id ASC
-    LIMIT :limit
+    INNER JOIN authors
+        ON authors.id = messages.author_id
+    WHERE messages.id > :cursor
+    ORDER BY messages.id ASC
+    LIMIT :limit;
 `;
 
 const countUserMessagesQuery = `
     SELECT COUNT(*) AS totalItems
-    FROM messages
+    FROM messages;
 `;
 
-const insertUserMessageQuery = `
-    INSERT INTO messages (username, email, message)
-    VALUES (:username, :email, :message);
+const upsertAuthorQuery = `
+    INSERT INTO authors (username, email)
+    VALUES (:username, :email)
+    ON CONFLICT(email)
+    DO UPDATE SET username = excluded.username
+    RETURNING id;
 `;
 
-const deleteUserMessageQuery = `
+const insertMessageQuery = `
+    INSERT INTO messages (author_id, message)
+    SELECT id, :message
+    FROM authors
+    WHERE email = :email
+    RETURNING id;
+`;
+
+const deleteAuthorQuery = `
+    DELETE FROM authors
+    WHERE (id = :id)
+    RETURNING *;
+`;
+
+const deleteMessageQuery = `
     DELETE FROM messages
     WHERE (id = :id)
-    RETURNING id, username, email, message
+    RETURNING *;
 `;
 
-const paginatedUserMessageSchema: UserMessagePaginationSchema = {
-	selectOffsetPaginatedUserMessages: selectOffsetPaginatedUserMessagesQuery,
-	selectCursorPaginatedUserMessages: selectCursorPaginatedUserMessagesQuery
+const paginatedMessageSchema: UserMessagePaginationSchema = {
+	selectOffsetPaginatedMessages: selectOffsetPaginatedMessagesQuery,
+	selectCursorPaginatedMessages: selectCursorPaginatedMessagesQuery
 };
 
 export const DBUserMessageSchema: UserMessageSchema = {
 	...baseDBUserSchema,
 	queries: {
-		selectAllUserMessages: selectAllUserMessagesQuery,
-		insertUserMessage: insertUserMessageQuery,
-		deleteUserMessage: deleteUserMessageQuery,
-		countUserMessages: countUserMessagesQuery,
-		...paginatedUserMessageSchema
+		selectAllAuthors: selectAllAuthorsQuery,
+		upsertAuthor: upsertAuthorQuery,
+		deleteAuthor: deleteAuthorQuery,
+		countMessages: countUserMessagesQuery,
+		...paginatedMessageSchema,
+		insertMessage: insertMessageQuery,
+		selectAllMessages: selectAllMessagesQuery,
+		deleteMessage: deleteMessageQuery
 	}
 };

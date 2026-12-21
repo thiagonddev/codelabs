@@ -8,12 +8,12 @@ function createPaginatedUserMessageRepository(
 	db: DatabaseSync,
 	schema: UserMessageSchema
 ): PaginatedUserMessageRepository {
-	const offsetFindUserMessages = (limit: number, offset: number = 0) => {
+	const offsetFindMessages = (limit: number, offset: number = 0) => {
 		const data = db
-			.prepare(schema.queries.selectOffsetPaginatedUserMessages)
+			.prepare(schema.queries.selectOffsetPaginatedMessages)
 			.all({ limit, offset });
 
-		const count = db.prepare(schema.queries.countUserMessages).get();
+		const count = db.prepare(schema.queries.countMessages).get();
 
 		if (!count) {
 			throw new Error('SQLite COUNT query returned no result');
@@ -26,8 +26,8 @@ function createPaginatedUserMessageRepository(
 		};
 	};
 
-	const cursorFindUserMessages = (limit: number, cursor: number | undefined = 0) => {
-		const rows = db.prepare(schema.queries.selectCursorPaginatedUserMessages).all({
+	const cursorFindMessages = (limit: number, cursor: number | undefined = 0) => {
+		const rows = db.prepare(schema.queries.selectCursorPaginatedMessages).all({
 			cursor: cursor,
 			limit: limit + 1
 		}) as UserMessage[];
@@ -46,7 +46,7 @@ function createPaginatedUserMessageRepository(
 		};
 	};
 
-	return { offsetFindUserMessages, cursorFindUserMessages };
+	return { offsetFindMessages, cursorFindMessages };
 }
 
 module.exports = createPaginatedUserMessageRepository;

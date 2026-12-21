@@ -1,15 +1,18 @@
 import type { BaseDBUserSchema } from '../../../types';
 
 export type UserMessagePaginationSchema = {
-	selectOffsetPaginatedUserMessages: string;
-	selectCursorPaginatedUserMessages: string;
+	selectOffsetPaginatedMessages: string;
+	selectCursorPaginatedMessages: string;
 };
 
 export type UserMessageSchema = BaseDBUserSchema & {
 	queries: UserMessagePaginationSchema & {
-		selectAllUserMessages: string;
-		insertUserMessage: string;
-		deleteUserMessage: string;
-		countUserMessages: string;
+		selectAllAuthors: string;
+		upsertAuthor: string;
+		deleteAuthor: string;
+		selectAllMessages: string;
+		insertMessage: string;
+		deleteMessage: string;
+		countMessages: string;
 	};
 };

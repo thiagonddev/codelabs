@@ -8,7 +8,12 @@ export function initDatabase(schema: BaseDBUserSchema) {
 
 	try {
 		db = new DatabaseSync('sqlite.db');
-		db.exec(schema.createTable);
+
+		const { createTable, foreignKeys } = schema;
+
+		const dbInitQueries = `${createTable} ${foreignKeys}`;
+
+		db.exec(dbInitQueries);
 
 		return { success: true, db, schema, error: null };
 	} catch (error) {

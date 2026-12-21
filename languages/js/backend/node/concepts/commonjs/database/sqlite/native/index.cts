@@ -38,7 +38,7 @@ const server = http.createServer((req, res) => {
 
 	if (req.method === 'GET' && parsedURL.pathname === '/') {
 		try {
-			const query = db.prepare(DBUserMessageSchema.queries.selectAllUserMessages);
+			const query = db.prepare(DBUserMessageSchema.queries.selectAllMessages);
 
 			const messages = query.all();
 
@@ -64,7 +64,7 @@ const server = http.createServer((req, res) => {
 		}
 	} else if (req.method === 'POST' && parsedURL.pathname === '/') {
 		try {
-			const query = db.prepare(DBUserMessageSchema.queries.insertUserMessage);
+			const query = db.prepare(DBUserMessageSchema.queries.insertMessage);
 
 			const result = query.run({
 				username: 'Thiago Nogueira',
@@ -106,7 +106,7 @@ const server = http.createServer((req, res) => {
 		}
 
 		try {
-			const query = db.prepare(DBUserMessageSchema.queries.deleteUserMessage);
+			const query = db.prepare(DBUserMessageSchema.queries.deleteMessage);
 
 			const result = query.get({ id: userId });
 

@@ -31,12 +31,12 @@ function createPaginatedUserMessageController(
 ): PaginatedUserMessageController {
 	const { BAD_REQUEST_ERROR, NOT_FOUND_ERROR, SERVER_ERROR } = StatusCodes;
 
-	const { offsetFindUserMessages, cursorFindUserMessages } = createPaginatedUserMessageRepository(
+	const { offsetFindMessages, cursorFindMessages } = createPaginatedUserMessageRepository(
 		db,
 		schema
 	);
 
-	const offsetIndexUserMessages: RequestHandler = (req, res) => {
+	const offsetIndexMessages: RequestHandler = (req, res) => {
 		const queryParams = validateUserInput(userMessageOffsetParamsValidationSchema, req.query);
 
 		if (!queryParams.success) {
@@ -50,7 +50,7 @@ function createPaginatedUserMessageController(
 		const offset = (page - 1) * limit;
 
 		try {
-			const { data, totalItems } = offsetFindUserMessages(limit, offset);
+			const { data, totalItems } = offsetFindMessages(limit, offset);
 
 			const totalPages = Math.max(Math.ceil(totalItems / limit), 1);
 
@@ -88,7 +88,7 @@ function createPaginatedUserMessageController(
 		}
 	};
 
-	const cursorIndexUserMessages: RequestHandler = (req, res) => {
+	const cursorIndexMessages: RequestHandler = (req, res) => {
 		try {
 			const queryParams = validateUserInput(
 				userMessageCursorParamsValidationSchema,
@@ -104,7 +104,7 @@ function createPaginatedUserMessageController(
 
 			const { cursor, limit } = queryParams.data as UserMessageCursorPaginationParams;
 
-			const { data, hasNextPage, nextCursor } = cursorFindUserMessages(limit, cursor);
+			const { data, hasNextPage, nextCursor } = cursorFindMessages(limit, cursor);
 
 			return res.json({
 				success: true,
@@ -120,7 +120,7 @@ function createPaginatedUserMessageController(
 			return res.status(SERVER_ERROR).send('Something went wrong');
 		}
 	};
-	return { offsetIndexUserMessages, cursorIndexUserMessages };
+	return { offsetIndexMessages, cursorIndexMessages };
 }
 
 module.exports = createPaginatedUserMessageController;
