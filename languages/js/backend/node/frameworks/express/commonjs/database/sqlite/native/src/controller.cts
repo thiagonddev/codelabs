@@ -218,15 +218,15 @@ function createUserMessageController(
 		const { id } = authorIdParam.data;
 
 		try {
-			const deletedAuthor = deleteById('author', id);
+			const author = deleteById('author', id);
 
-			if (!deletedAuthor) {
+			if (!author) {
 				return res.status(NOT_FOUND_ERROR).send({
 					success: false,
 					metadata: {
 						operation: 'delete_author',
 						type: 'NOT_FOUND',
-						message: 'User not found'
+						message: 'Author not found'
 					}
 				});
 			}
@@ -235,7 +235,7 @@ function createUserMessageController(
 
 			return res.json({
 				success: true,
-				data: deletedAuthor
+				data: author
 			});
 		} catch (error) {
 			return res.status(SERVER_ERROR).json({
@@ -268,9 +268,9 @@ function createUserMessageController(
 		const { id } = messageIdParam.data;
 
 		try {
-			const deletedMessage = deleteById('message', id);
+			const message = deleteById('message', id);
 
-			if (!deletedMessage) {
+			if (!message) {
 				return res.status(NOT_FOUND_ERROR).send({
 					success: false,
 					metadata: {
@@ -285,7 +285,7 @@ function createUserMessageController(
 
 			return res.json({
 				success: true,
-				data: deletedMessage
+				data: message
 			});
 		} catch (error) {
 			console.error('Error executing SQLite DELETE query:', error);

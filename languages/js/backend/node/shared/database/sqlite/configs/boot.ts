@@ -1,6 +1,7 @@
 import type { DatabaseSync as DBConfigType } from 'node:sqlite';
 
 import type { BaseDBUserSchema } from '../../types';
+
 import { DatabaseSync } from 'node:sqlite';
 
 export function initDatabase(schema: BaseDBUserSchema) {
@@ -11,11 +12,11 @@ export function initDatabase(schema: BaseDBUserSchema) {
 
 		const { createTable, foreignKeys } = schema;
 
-		const dbInitQueries = `${createTable} ${foreignKeys}`;
+		const dbInitQueries = `${createTable}`;
 
 		db.exec(dbInitQueries);
 
-		return { success: true, db, schema, error: null };
+		return { success: true, db, schema, foreignKeys, error: null };
 	} catch (error) {
 		try {
 			db?.close();
