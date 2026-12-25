@@ -27,6 +27,20 @@ export type PaginatedUserMessageController = {
 	cursorIndexMessages: RequestHandler;
 };
 
+type UserMessageRepositoryReturns = {
+	findAll: unknown;
+	createAuthor: unknown;
+	createMessage: unknown;
+	deleteById: unknown;
+};
+
+export type UserMessageRepository<T extends UserMessageRepositoryReturns> = {
+	findAll(type: 'authors' | 'messages'): T['findAll'];
+	createAuthor(data: BaseUserValidation): T['createAuthor'];
+	createMessage(data: UserMessageInput): T['createMessage'];
+	deleteById(type: 'author' | 'message', id: number): T['deleteById'];
+};
+
 export type UserMessage = z.infer<typeof userMessageValidationSchema>;
 
 export type BaseUserValidation = z.infer<typeof baseUserValidationSchema>;

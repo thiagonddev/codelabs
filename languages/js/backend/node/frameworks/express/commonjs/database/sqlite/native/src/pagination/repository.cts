@@ -4,7 +4,7 @@ import type { UserMessage } from '../../../../../../../../shared/database/user.m
 import type { UserMessageSchema } from '../../../../../../../../shared/database/sqlite/configs/schema/user.message.schema.types';
 import type { PaginatedUserMessageRepository } from '../../../../../../../../shared/database/sqlite/user.message.types';
 
-function createPaginatedUserMessageRepository(
+function createSQLitePaginatedUserMessageRepository(
 	db: DatabaseSync,
 	schema: UserMessageSchema
 ): PaginatedUserMessageRepository {
@@ -49,4 +49,4 @@ function createPaginatedUserMessageRepository(
 	return { offsetFindMessages, cursorFindMessages };
 }
 
-module.exports = createPaginatedUserMessageRepository;
+module.exports = createSQLitePaginatedUserMessageRepository;

@@ -3,8 +3,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import type { UserMessageSchema } from './configs/schema/user.message.schema.types';
 
 import type {
-	BaseUserValidation,
-	UserMessageInput,
+	UserMessageRepository,
 	UserMessageController,
 	UserMessageFactory,
 	PaginatedUserMessageController
@@ -15,12 +14,12 @@ type StatementMethod<T extends 'all' | 'get' | 'run'> = ReturnType<PreparedState
 
 type Params = [db: DatabaseSync, schema: UserMessageSchema];
 
-export type UserMessageRepository = {
-	findAll(type: 'authors' | 'messages'): StatementMethod<'all'>;
-	createAuthor({ username, email }: BaseUserValidation): StatementMethod<'get'>;
-	createMessage({ email, message }: UserMessageInput): StatementMethod<'get'>;
-	deleteById(type: 'author' | 'message', id: number): StatementMethod<'get'>;
-};
+export type SQLiteUserMessageRepository = UserMessageRepository<{
+	findAll: StatementMethod<'all'>;
+	createAuthor: StatementMethod<'get'>;
+	createMessage: StatementMethod<'get'>;
+	deleteById: StatementMethod<'get'>;
+}>;
 
 export type PaginatedUserMessageRepository = {
 	offsetFindMessages(
@@ -44,7 +43,7 @@ export type PaginatedUserMessageControllerFactory = UserMessageFactory<
 	Params
 >;
 
-export type UserMessageRepositoryFactory = UserMessageFactory<UserMessageRepository, Params>;
+export type UserMessageRepositoryFactory = UserMessageFactory<SQLiteUserMessageRepository, Params>;
 
 export type PaginatedUserMessageRepositoryFactory = UserMessageFactory<
 	PaginatedUserMessageRepository,

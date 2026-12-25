@@ -5,37 +5,74 @@ import type {
 	UserMessageInput
 } from '../../../../../../../shared/database/user.message.types';
 import type { UserMessageSchema } from '../../../../../../../shared/database/sqlite/configs/schema/user.message.schema.types';
-import type { UserMessageRepository } from '../../../../../../../shared/database/sqlite/user.message.types';
 
-function createUserMessageRepository(
+import type { SQLiteUserMessageRepository } from '../../../../../../../shared/database/sqlite/user.message.types';
+
+function createSQLiteUserMessageRepository(
 	db: DatabaseSync,
 	schema: UserMessageSchema
-): UserMessageRepository {
+): SQLiteUserMessageRepository {
 	const findAll = (type: 'authors' | 'messages') => {
-		if (type === 'authors') return db.prepare(schema.queries.selectAllAuthors).all();
-		return db.prepare(schema.queries.selectAllMessages).all();
+		if (type === 'authors') {
+			try {
+				return db.prepare(schema.queries.selectAllAuthors).all();
+			} catch (error) {
+				console.error('Error executing findAll authors query:', error);
+				throw error;
+			}
+		}
+
+		try {
+			return db.prepare(schema.queries.selectAllMessages).all();
+		} catch (error) {
+			console.error('Error executing findAll messages query:', error);
+			throw error;
+		}
 	};
 
 	const createAuthor = ({ username, email }: BaseUserValidation) => {
-		return db.prepare(schema.queries.upsertAuthor).get({
-			username,
-			email
-		});
+		try {
+			return db.prepare(schema.queries.upsertAuthor).get({
+				username,
+				email
+			});
+		} catch (error) {
+			console.error('Error executing createAuthor query:', error);
+			throw error;
+		}
 	};
 
 	const createMessage = ({ email, message }: UserMessageInput) => {
-		return db.prepare(schema.queries.insertMessage).get({
-			email,
-			message
-		});
+		try {
+			return db.prepare(schema.queries.insertMessage).get({
+				email,
+				message
+			});
+		} catch (error) {
+			console.error('Error executing createMessage query:', error);
+			throw error;
+		}
 	};
 
 	const deleteById = (type: 'author' | 'message', id: number) => {
-		if (type === 'author') return db.prepare(schema.queries.deleteAuthor).get({ id });
-		return db.prepare(schema.queries.deleteMessage).get({ id });
+		if (type === 'author') {
+			try {
+				return db.prepare(schema.queries.deleteAuthor).get({ id });
+			} catch (error) {
+				console.error('Error executing deleteById query:', error);
+				throw error;
+			}
+		}
+
+		try {
+			return db.prepare(schema.queries.deleteMessage).get({ id });
+		} catch (error) {
+			console.error('Error executing deleteById query:', error);
+			throw error;
+		}
 	};
 
 	return { findAll, createAuthor, createMessage, deleteById };
 }
 
-module.exports = createUserMessageRepository;
+module.exports = createSQLiteUserMessageRepository;

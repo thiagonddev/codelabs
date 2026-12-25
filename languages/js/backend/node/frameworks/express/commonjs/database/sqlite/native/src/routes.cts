@@ -12,7 +12,7 @@ const express = require('express');
 
 const createUserMessageController = require('./controller.cjs') as UserMessageControllerFactory;
 
-const createPaginatedUserMessageController =
+const createSQLitePaginatedUserMessageController =
 	require('./pagination/controller.cjs') as PaginatedUserMessageControllerFactory;
 
 function createUserMessageRoutes(db: DatabaseSync, schema: UserMessageSchema) {
@@ -21,7 +21,7 @@ function createUserMessageRoutes(db: DatabaseSync, schema: UserMessageSchema) {
 	const { indexAuthors, storeAuthor, deleteAuthor, indexMessages, storeMessage, deleteMessage } =
 		createUserMessageController(db, schema);
 
-	const { offsetIndexMessages, cursorIndexMessages } = createPaginatedUserMessageController(
+	const { offsetIndexMessages, cursorIndexMessages } = createSQLitePaginatedUserMessageController(
 		db,
 		schema
 	);
