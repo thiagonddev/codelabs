@@ -14,7 +14,9 @@ if (!bootDB.success) {
 	throw new Error("Database couldn't be initialized", { cause: bootDB.error });
 }
 
-const { db, schema } = bootDB;
+const { db, schema, foreignKeys } = bootDB;
+
+db.exec(foreignKeys);
 
 const app = createApp(db, schema);
 
