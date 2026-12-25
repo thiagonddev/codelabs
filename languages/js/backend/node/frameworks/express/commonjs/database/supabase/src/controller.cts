@@ -1,134 +1,306 @@
 import type { RequestHandler } from 'express';
 
-import type z from 'zod';
+import type Statuses from '../../../../../../shared/types';
 
-import type { UserMessageController } from '../../../../../../shared/database/user.message.types';
+import type {
+	BaseUserValidation,
+	UserMessageInput,
+	UserMessageController
+} from '../../../../../../shared/database/user.message.types';
+
+const { baseUserValidationSchema } = require('../../../../../../shared/database/validation.ts');
 
 const {
 	userMessageInputValidationSchema
 } = require('../../../../../../shared/database/user.message.validation.ts');
 
-const createUserMessageRepository = require('./repository.cjs');
+const {
+	userMessageIdValidationSchema
+} = require('../../../../../../shared/database/user.message.validation.ts');
 
-const { StatusCodes } = require('../../../../../../shared/types.ts');
+const createSupabaseUserMessageRepository = require('./repository.cjs');
+
+const { validateUserInput } = require('../../../../../../shared/validation.ts');
+
+const { StatusCodes } = require('../../../../../../shared/types.ts') as typeof Statuses;
 
 function createSupabaseUserMessageController(): UserMessageController {
-	const { CREATED, BUSINESS_ERROR, NOT_FOUND_ERROR, SERVER_ERROR } = StatusCodes;
+	const { CREATED, BAD_REQUEST_ERROR, BUSINESS_ERROR, NOT_FOUND_ERROR, SERVER_ERROR } =
+		StatusCodes;
 
-	const { findAllUsers, createUser, findLastUser, deleteLastUser } =
-		createUserMessageRepository();
+	const { findAll, createAuthor, createMessage, deleteById } =
+		createSupabaseUserMessageRepository();
 
-	const indexUserMessages: RequestHandler = async (_req, res) => {
+	const indexAuthors: RequestHandler = async (_req, res) => {
 		try {
-			const { data, error } = await findAllUsers();
+			const data = await findAll('authors');
 
-			if (error) {
-				console.error('Error feching data: ', error);
-				throw new Error(error.message);
-			}
-
-			console.log(data);
-
-			return res.json({
-				success: true,
-				data
-			});
-		} catch (error) {
-			console.error('Error executing Supabase-PostgreSQL SELECT query:', error);
-			return res.status(SERVER_ERROR).send('Something went wrong');
-		}
-	};
-
-	const storeUserMessage: RequestHandler = async (req, res) => {
-		const valid = userMessageInputValidationSchema.safeParse(req.body);
-
-		if (!valid.success) {
-			console.log(valid.error.issues);
-
-			const errors = valid.error.issues.map((error: z.core.$ZodIssue) => error.message);
-
-			return res.status(BUSINESS_ERROR).json(errors);
-		}
-
-		try {
-			const { data, error } = await createUser(valid.data);
-
-			if (error) {
-				console.error('Error inserting data:', error);
-
-				return res.status(SERVER_ERROR).json({
-					success: false,
-					error: 'Error adding user'
+			if (!data) {
+				return res.json({
+					success: true,
+					data: {}
 				});
 			}
 
-			console.log('User added:', data);
+			return res.json({
+				success: true,
+				data: {
+					authors: data
+				}
+			});
+		} catch (error) {
+			console.error('Error executing Supabase-PostgreSQL SELECT authors query:\n', error);
+
+			return res.status(SERVER_ERROR).json({
+				success: false,
+				metadata: {
+					operation: 'index_authors',
+					type: 'SERVER_ERROR',
+					message: 'Something went wrong'
+				}
+			});
+		}
+	};
+
+	const indexMessages: RequestHandler = async (_req, res) => {
+		try {
+			const data = await findAll('messages');
+
+			if (!data) {
+				return res.json({
+					success: true,
+					data: {}
+				});
+			}
+
+			return res.json({
+				success: true,
+				data: {
+					messages: data
+				}
+			});
+		} catch (error) {
+			console.error('Error executing Supabase-PostgreSQL SELECT messages query:\n', error);
+
+			return res.status(SERVER_ERROR).json({
+				success: false,
+				metadata: {
+					operation: 'index_messages',
+					type: 'SERVER_ERROR',
+					message: 'Something went wrong'
+				}
+			});
+		}
+	};
+
+	const storeAuthor: RequestHandler = async (req, res) => {
+		const { success, data, errors } = validateUserInput(baseUserValidationSchema, req.body);
+
+		if (!success) {
+			return res.status(BUSINESS_ERROR).json({
+				success: false,
+				metadata: {
+					operation: 'store_author',
+					type: 'VALIDATION_ERROR',
+					errors
+				}
+			});
+		}
+
+		const { username, email }: BaseUserValidation = data;
+
+		try {
+			const { success, data } = await createAuthor({ username, email });
+
+			if (!data) {
+				return res.json({
+					success,
+					data: {}
+				});
+			}
+
+			console.info(
+				`The author ${data.username} with ID ${data.id} was successfully created!`
+			);
 
 			return res.status(CREATED).json({
-				success: true,
-				message: 'User added successfully',
+				success,
+				data: {
+					author_id: data.id
+				}
+			});
+		} catch (error) {
+			console.error('Error executing Supabase-PostgreSQL INSERT author query:\n', error);
+
+			return res.status(SERVER_ERROR).json({
+				success: false,
+				metadata: {
+					operation: 'store_author',
+					type: 'SERVER_ERROR',
+					message: 'Something went wrong'
+				}
+			});
+		}
+	};
+
+	const storeMessage: RequestHandler = async (req, res) => {
+		const { success, data, errors } = validateUserInput(
+			userMessageInputValidationSchema,
+			req.body
+		);
+
+		if (!success) {
+			return res.status(BUSINESS_ERROR).json({
+				success: false,
+				metadata: {
+					operation: 'store_message',
+					type: 'VALIDATION_ERROR',
+					errors
+				}
+			});
+		}
+
+		const { email, message }: UserMessageInput = data;
+
+		try {
+			const { success, data, metadata } = await createMessage({ email, message });
+
+			if (!success) {
+				console.error("It wasn't possible to retrieve the author");
+				return res.status(NOT_FOUND_ERROR).json({ success, metadata });
+			}
+
+			const { id } = data;
+
+			console.info(`The message with ID ${id} was successfully created!`);
+
+			return res.status(CREATED).json({
+				success,
+				data: {
+					message_id: id
+				}
+			});
+		} catch (error) {
+			console.error('Error executing Supabase-PostgreSQL INSERT message query:\n', error);
+
+			return res.status(SERVER_ERROR).json({
+				success: false,
+				metadata: {
+					operation: 'store_message',
+					type: 'SERVER_ERROR',
+					message: 'Something went wrong'
+				}
+			});
+		}
+	};
+
+	const deleteAuthor: RequestHandler = async (req, res) => {
+		const { success, data, errors } = validateUserInput(userMessageIdValidationSchema, {
+			id: req.params.id
+		});
+
+		if (!success) {
+			return res.status(BAD_REQUEST_ERROR).json({
+				success: false,
+				metadata: {
+					operation: 'delete_author',
+					type: 'VALIDATION_ERROR',
+					errors
+				}
+			});
+		}
+
+		const { id } = data;
+
+		try {
+			const { success, data } = await deleteById('authors', id);
+
+			if (!data) {
+				return res.status(NOT_FOUND_ERROR).json({
+					success: false,
+					metadata: {
+						operation: 'delete_author',
+						type: 'NOT_FOUND',
+						message: 'Author not found'
+					}
+				});
+			}
+
+			console.info(
+				`The author ${data.username} with ID ${data.id} was successfully deleted!`
+			);
+
+			return res.json({
+				success,
 				data
 			});
 		} catch (error) {
-			console.error('Error executing Supabase-PostgreSQL INSERT query:', error);
+			console.error('Error executing Supabase-PostgreSQL DELETE author query:', error);
 
-			return res.status(SERVER_ERROR).send('Something went wrong');
+			return res.status(SERVER_ERROR).json({
+				success: false,
+				metadata: {
+					operation: 'delete_author',
+					type: 'SERVER_ERROR',
+					message: 'Something went wrong'
+				}
+			});
 		}
 	};
 
-	const deleteUserMessage: RequestHandler = async (_req, res) => {
+	const deleteMessage: RequestHandler = async (req, res) => {
+		const { success, data, errors } = validateUserInput(userMessageIdValidationSchema, {
+			id: req.params.id
+		});
+
+		if (!success) {
+			return res.status(BAD_REQUEST_ERROR).json({
+				success: false,
+				metadata: {
+					operation: 'delete_message',
+					type: 'VALIDATION_ERROR',
+					errors
+				}
+			});
+		}
+
+		const { id } = data;
+
 		try {
-			const { data: lastUser, error: findLastUserError } = await findLastUser();
+			const { success, data } = await deleteById('messages', id);
 
-			if (findLastUserError) {
-				console.log('Error finding last user:', findLastUserError);
-
-				return res.status(SERVER_ERROR).json({
-					success: false,
-					error: 'Error finding last user'
-				});
-			}
-
-			if (!lastUser) {
+			if (!data) {
 				return res.status(NOT_FOUND_ERROR).json({
 					success: false,
-					error: 'No user found'
+					metadata: {
+						operation: 'delete_message',
+						type: 'NOT_FOUND',
+						message: 'Message not found'
+					}
 				});
 			}
 
-			const { data: deletedUser, error: deleteError } = await deleteLastUser(lastUser);
-
-			if (deleteError) {
-				console.log('Error deleting user:', deleteError);
-
-				return res.status(SERVER_ERROR).json({
-					success: false,
-					error: 'Error deleting user'
-				});
-			}
-
-			if (!deletedUser) {
-				return res.status(NOT_FOUND_ERROR).json({
-					success: false,
-					error: 'User was already deleted'
-				});
-			}
-
-			console.log('User deleted:', lastUser);
+			console.info(`The message with ID ${data.id} was successfully deleted!`);
 
 			return res.json({
-				success: true,
-				message: 'Last user removed successfully',
-				data: lastUser
+				success,
+				data
 			});
 		} catch (error) {
-			console.error('Error executing Supabase-PostgreSQL DELETE query:', error);
+			console.error('Error executing Supabase-PostgreSQL DELETE author query:', error);
 
-			return res.status(SERVER_ERROR).send('Something went wrong');
+			return res.status(SERVER_ERROR).json({
+				success: false,
+				metadata: {
+					operation: 'delete_message',
+					type: 'SERVER_ERROR',
+					message: 'Something went wrong'
+				}
+			});
 		}
 	};
 
-	return { indexUserMessages, storeUserMessage, deleteUserMessage };
+	return { indexAuthors, indexMessages, storeAuthor, storeMessage, deleteAuthor, deleteMessage };
 }
 
 module.exports = createSupabaseUserMessageController;

@@ -7,11 +7,16 @@ const express = require('express') as typeof Express;
 function createSupabaseUserMessageRoutes() {
 	const router = express.Router();
 
-	const controller = createSupabaseUserMessageController();
+	const { indexAuthors, storeAuthor, deleteAuthor, indexMessages, storeMessage, deleteMessage } =
+		createSupabaseUserMessageController();
 
-	router.get('/', controller.indexUserMessages);
-	router.post('/', controller.storeUserMessage);
-	router.delete('/', controller.deleteUserMessage);
+	router.get('/authors', indexAuthors);
+	router.post('/authors', storeAuthor);
+	router.delete('/authors/:id', deleteAuthor);
+
+	router.get('/messages', indexMessages);
+	router.post('/messages', storeMessage);
+	router.delete('/messages/:id', deleteMessage);
 
 	return router;
 }
