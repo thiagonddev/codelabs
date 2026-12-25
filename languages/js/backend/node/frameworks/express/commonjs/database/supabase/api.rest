@@ -1,17 +1,33 @@
 @baseUrl = http://localhost:3000
 
-### GET - Get all users
-GET {{baseUrl}}/
+### GET - Get all authors
+GET {{baseUrl}}/authors
 
-### POST - Create a user
-POST {{baseUrl}}/
+### GET - Get all messages
+GET {{baseUrl}}/messages
+
+### POST - Create an author
+# @name authors
+POST {{baseUrl}}/authors
 Content-Type: application/json
 
 {
     "username": "Thiago Nogueira",
-    "email": "thiagond360@gmail.com",
-    "message": "This is a INSERT SQL statement!"
+    "email": "thiagond360@gmail.com"
 }
 
-### DELETE - Delete the last user
-DELETE {{baseUrl}}/
+### POST - Create a message
+# @name messages
+POST {{baseUrl}}/messages
+Content-Type: application/json
+
+{
+    "email": "thiagond360@gmail.com",
+    "message": "This is an INSERT message SQL query!"
+}
+
+### DELETE - Delete user
+DELETE {{baseUrl}}/authors/{{authors.response.body.$.data.author_id}}
+
+### DELETE - Delete message
+DELETE {{baseUrl}}/messages/{{messages.response.body.$.data.message_id}}
