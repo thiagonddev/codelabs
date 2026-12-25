@@ -12,7 +12,8 @@ import type {
 	UserMessageInput
 } from '../../../../../../../shared/database/user.message.types';
 
-const createUserMessageRepository = require('./repository.cjs') as UserMessageRepositoryFactory;
+const createSQLiteUserMessageRepository =
+	require('./repository.cjs') as UserMessageRepositoryFactory;
 
 const { baseUserValidationSchema } = require('../../../../../../../shared/database/validation.ts');
 
@@ -25,11 +26,11 @@ const { validateUserInput } = require('../../../../../../../shared/validation.ts
 
 const { StatusCodes } = require('../../../../../../../shared/types.ts') as typeof Statuses;
 
-function createUserMessageController(
+function createSQLiteUserMessageController(
 	db: DatabaseSync,
 	schema: UserMessageSchema
 ): UserMessageController {
-	const { findAll, createAuthor, createMessage, deleteById } = createUserMessageRepository(
+	const { findAll, createAuthor, createMessage, deleteById } = createSQLiteUserMessageRepository(
 		db,
 		schema
 	);
@@ -310,4 +311,4 @@ function createUserMessageController(
 	};
 }
 
-module.exports = createUserMessageController;
+module.exports = createSQLiteUserMessageController;

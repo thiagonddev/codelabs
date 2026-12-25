@@ -22,16 +22,16 @@ const { validateUserInput } = require('../../../../../../../../shared/validation
 
 const { StatusCodes } = require('../../../../../../../../shared/types.ts') as typeof Statuses;
 
-const createPaginatedUserMessageRepository =
+const createSQLitePaginatedUserMessageRepository =
 	require('./repository.cjs') as PaginatedUserMessageRepositoryFactory;
 
-function createPaginatedUserMessageController(
+function createSQLitePaginatedUserMessageController(
 	db: DatabaseSync,
 	schema: UserMessageSchema
 ): PaginatedUserMessageController {
 	const { BAD_REQUEST_ERROR, NOT_FOUND_ERROR, SERVER_ERROR } = StatusCodes;
 
-	const { offsetFindMessages, cursorFindMessages } = createPaginatedUserMessageRepository(
+	const { offsetFindMessages, cursorFindMessages } = createSQLitePaginatedUserMessageRepository(
 		db,
 		schema
 	);
@@ -123,4 +123,4 @@ function createPaginatedUserMessageController(
 	return { offsetIndexMessages, cursorIndexMessages };
 }
 
-module.exports = createPaginatedUserMessageController;
+module.exports = createSQLitePaginatedUserMessageController;
