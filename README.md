@@ -1,4 +1,3 @@
-
 <div>
 
 [🇺🇸 English](README.md) · [🇧🇷 Português](README.pt-BR.md)
@@ -62,7 +61,7 @@ Rather than prioritizing finished applications, this repository focuses on under
 | **Bash** | Introductory exercises on variables, input & conditional execution. | [Bash guide](languages/bash/README.md) |
 | **JavaScript & TypeScript** | Workspace configuration, runtime tooling and testing workflows. | [JavaScript workspace](languages/js/README.md) |
 | **Node.js concepts** | Built-in APIs, CommonJS, HTTP servers, SQLite & Supabase experiments. | [Node.js guide](languages/js/backend/node/README.md) |
-| **Express** | Server setup, CORS, routing, SQLite integration and authentication experiments. | [Express guide](languages/js/backend/node/frameworks/express/README.md) |
+| **Express** | Server setup, routing, SQLite pagination, Supabase/PostgreSQL integration and authentication experiments. | [Express guide](languages/js/backend/node/frameworks/express/README.md) |
 | **Shared backend resources** | Reusable authentication, database & server modules. | [Shared resources guide](languages/js/backend/node/shared/README.md) |
 | **Testing** | Jest configuration and Supertest-based HTTP tests. | [Testing guide](languages/js/tests/README.md) |
 | **Scripts** | Dependency setup, directory-tree generation & Git branch-rebase utilities. | [Scripts guide](scripts/README.md) |

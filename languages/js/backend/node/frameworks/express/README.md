@@ -22,13 +22,14 @@ The projects are intentionally separated so that individual concepts can be expl
 
 <br />
 
-| Implementation                                                              | Description                                                |
-| --------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [`server/basic/`](commonjs/server/basic/)                                   | Basic Express application & HTTP server initialization.    |
-| [`server/cors/`](commonjs/server/cors/)                                     | Cross-Origin Resource Sharing configuration.               |
-| [`server/routes/`](commonjs/server/routes/)                                 | Route organization & HTTP request handling.                |
-| [`database/sqlite/native/`](commonjs/database/sqlite/native/)               | Express application integrated with Node.js native SQLite. |
-| [`auth/jwt/bcrypt/sqlite/native/`](commonjs/auth/jwt/bcrypt/sqlite/native/) | Authentication using JWT, bcrypt & native SQLite.          |
+| Implementation                                                              | Description                                                                          |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [`server/basic/`](commonjs/server/basic/)                                   | Basic Express application & HTTP server initialization.                              |
+| [`server/cors/`](commonjs/server/cors/)                                     | Cross-Origin Resource Sharing configuration.                                         |
+| [`server/routes/`](commonjs/server/routes/)                                 | Route organization & HTTP request handling.                                          |
+| [`database/sqlite/native/`](commonjs/database/sqlite/native/)               | Express with Node.js native SQLite, including offset- and cursor-based pagination.   |
+| [`database/supabase/`](commonjs/database/supabase/)                         | Express integration with Supabase/PostgreSQL through the Supabase JavaScript client. |
+| [`auth/jwt/bcrypt/sqlite/native/`](commonjs/auth/jwt/bcrypt/sqlite/native/) | Authentication using JWT, bcrypt & native SQLite.                                    |
 
 <br />
 
@@ -45,7 +46,7 @@ Each implementation is an independent experiment and may have its own package ma
 
 <br />
 
-Individual experiments may introduce additional requirements.
+Individual experiments may introduce additional requirements, including environment variables or an external database project.
 
 <br />
 
@@ -170,6 +171,91 @@ This architecture is specific to the authentication experiment; simpler examples
 
 <br />
 
+## Database Integrations
+
+<br />
+
+The SQLite & Supabase implementations are separate experiments built around the same author-and-message use case.
+
+<br />
+
+They share relevant validation schemas and input types, but each keeps its own database access code and schema setup.
+
+<br />
+
+The relational model separates authors from their messages:
+
+<br />
+
+- `authors` stores the author's username & unique email address.
+
+<br />
+
+- `messages` stores each message and an `author_id` reference to `authors.id`.
+
+- Both schemas define the author-to-message relationship with `ON DELETE CASCADE`.
+
+<br />
+
+The SQLite table definitions & queries are maintained in [`shared/database/sqlite/configs/schema/`](../../shared/database/sqlite/configs/schema/).
+
+<br />
+
+The Supabase project schema is recorded in the [tracked migration](../../shared/database/supabase/configs/supabase/migrations/20261226202331_remote_schema.sql).
+
+<br />
+
+### SQLite Pagination
+
+<br />
+
+The native SQLite experiment includes two ways to paginate the messages collection.
+
+<br />
+
+| Strategy | Example request               | Main response metadata                                                        |
+| -------- | ----------------------------- | ----------------------------------------------------------------------------- |
+| Offset   | `GET /offset?page=1&limit=20` | `page`, `limit`, `totalItems`, `totalPages`, `hasNextPage`, `hasPreviousPage` |
+| Cursor   | `GET /cursor?limit=20`        | `limit`, `hasNextPage`, `nextCursor`                                          |
+
+<br />
+
+The offset endpoint accepts `page` and `limit`.
+
+<br />
+
+The defaults are page `1` and limit `10`; the maximum limit is `100`.
+
+<br />
+
+It calculates the offset from the requested page and also retrieves the total number of messages.
+
+<br />
+
+A request for a page beyond the available pages returns a not-found response.
+
+<br />
+
+The cursor endpoint accepts an optional `cursor` ID and a `limit`.
+
+<br />
+
+It orders messages by ascending ID, requests one additional row to determine whether another page exists and returns at most the requested number of messages.
+
+<br />
+
+When another page is available, `nextCursor` is the ID of the last message returned; otherwise, it is `null`.
+
+<br />
+
+The SQL statements are defined in [`user.message.schema.ts`](../../shared/database/sqlite/configs/schema/user.message.schema.ts), while the request parameter schemas are in [`user.message.validation.ts`](../../shared/database/user.message.validation.ts).
+
+<br />
+
+The corresponding handlers & repository are kept under `commonjs/database/sqlite/native/src/pagination/`.
+
+<br />
+
 ## Dependencies
 
 <br />
@@ -199,6 +285,10 @@ Individual experiments may declare additional dependencies closer to the impleme
 <br />
 
 - Node.js `node:sqlite` provides native SQLite database access.
+
+<br />
+
+- `@supabase/supabase-js` provides the Supabase client used by the PostgreSQL integration.
 
 <br />
 
@@ -279,7 +369,11 @@ Some implementations rely on environment variables for server configuration, dat
 
 <br />
 
-Review each experiment's package scripts & environment templates before running it.
+The Supabase example reads `SUPABASE_URL` & `SUPABASE_KEY`; its template is maintained in [`shared/database/supabase/configs/.env.example`](../../shared/database/supabase/configs/.env.example).
+
+<br />
+
+Review each experiment's package scripts and environment templates before running it.
 
 <br />
 

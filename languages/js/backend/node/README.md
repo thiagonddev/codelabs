@@ -18,11 +18,11 @@ The objective is to understand how things work by implementing them, experimenti
 
 <br />
 
-| Directory                                             | Description                                                                          |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [`concepts/`](concepts/)                              | Node.js fundamentals, native APIs, CommonJS & backend concepts.                      |
-| [`frameworks/express/`](frameworks/express/README.md) | Express applications, middleware, routing, database integrations and authentication. |
-| [`shared/`](shared/README.md)                         | Reusable backend types, schemas, middleware & utilities.                             |
+| Directory                                             | Description                                                                                                       |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| [`concepts/`](concepts/)                              | Node.js fundamentals, native APIs, CommonJS & backend concepts.                                                   |
+| [`frameworks/express/`](frameworks/express/README.md) | Express applications, middleware, routing, SQLite pagination, Supabase/PostgreSQL integration and authentication. |
+| [`shared/`](shared/README.md)                         | Reusable backend types, schemas, middleware & utilities.                                                          |
 
 <br />
 
@@ -141,8 +141,9 @@ Its implementations cover:
 - Application & server initialization.
 - Middleware configuration, including CORS and security headers.
 - HTTP routing.
-- Native SQLite integration.
-- Authentication using password hashing and JSON Web Tokens.
+- Native SQLite integration, including offset-based & cursor-based pagination.
+- Supabase/PostgreSQL integration through the Supabase JavaScript client.
+- Authentication using password hashing and JWT.
 
 <br />
 
@@ -158,11 +159,13 @@ The [`shared/`](shared/README.md) directory contains reusable building blocks fo
 
 <br />
 
-These include authentication middleware and types, Zod validation schemas, database initialization and schemas, SQLite and Supabase integrations, server configuration, and traffic-control utilities such as rate limiting and request slowdown.
+These include authentication middleware and types, Zod validation schemas, database initialization and schemas, SQLite and Supabase integrations, server configuration & traffic-control utilities such as rate limiting and request slowdown.
 
 <br />
 
 Shared resources are intended to reduce duplication where reuse makes sense, not to force every experiment into the same architecture.
+
+<br />
 
 An experiment can retain its own implementation when doing so makes the underlying concept easier to understand.
 
