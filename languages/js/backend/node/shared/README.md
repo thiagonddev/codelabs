@@ -24,35 +24,43 @@ They are available for experiments that benefit from a common implementation, bu
 
 <br />
 
-The authentication resources provide validation, JWT handling, database schemas & traffic-control middleware.
+The authentication resources provide validation schemas, JWT handling, a SQLite schema & traffic-control middleware.
 
 <br />
 
-- `types.ts` defines authentication database-schema, controller and validation types.
+- [`auth/types.ts`](auth/types.ts) defines the authentication database-schema, controller and validation types.
 
 <br />
 
-- `validation.schema.ts` contains Zod schemas for validating registration & login data.
+- [`auth/validation.schema.ts`](auth/validation.schema.ts) contains Zod schemas for registration & login data.
+
+    <br />
+
+    It builds on the shared base user schema in [`database/validation.ts`](database/validation.ts).
 
 <br />
 
-- `validation.ts` provides a helper for validating user data against the corresponding schema.
+- [`auth/database/sqlite/native/schema.ts`](auth/database/sqlite/native/schema.ts) defines the SQLite users table and its authentication queries.
 
 <br />
 
-- `database/sqlite/native/schema.ts` defines the SQLite users table & prepared-statement queries used by the authentication experiment.
+- [`auth/jwt/middleware.ts`](auth/jwt/middleware.ts) contains Express middleware for validating Bearer tokens & attaching the authenticated user ID to the request.
 
 <br />
 
-- `jwt/middleware.ts` contains Express middleware for validating Bearer tokens and attaching the authenticated user ID to the request.
+- [`auth/jwt/secret.ts`](auth/jwt/secret.ts) validates and retrieves the `JWT_SECRET` environment variable.
 
 <br />
 
-- `jwt/secret.ts` validates & retrieves the `JWT_SECRET` environment variable.
+- [`auth/rate.limit.middleware.ts`](auth/rate.limit.middleware.ts) configures rate-limiting & request-slowdown middleware for authentication endpoints.
 
 <br />
 
-- `rate.limit.middleware.ts` configures rate-limiting and request-slowdown middleware for authentication endpoints.
+The generic Zod validation helper is maintained separately in [`validation.ts`](validation.ts).
+
+<br />
+
+It accepts a Zod schema, returns a discriminated success/failure result and preserves each issue's path in the corresponding error entry.
 
 <br />
 
@@ -60,7 +68,7 @@ The JWT integration uses `jsonwebtoken`, declared in its corresponding package d
 
 <br />
 
-The authentication resources are shared building blocks rather than a complete authentication framework.
+These modules are shared building blocks rather than a complete authentication framework.
 
 <br />
 
@@ -70,55 +78,83 @@ The authentication resources are shared building blocks rather than a complete a
 
 <br />
 
-The database resources cover SQLite, Supabase and reusable validation & type definitions.
+The database resources cover shared message-domain types and validation, native SQLite & Supabase/PostgreSQL integrations.
 
 <br />
 
-- `types.ts` defines the base database schema type.
+- [`database/types.ts`](database/types.ts) defines the base database-schema shape.
 
 <br />
 
-- `validation.ts` provides a Zod schema for validating usernames & email addresses.
+- [`database/validation.ts`](database/validation.ts) defines the base Zod schema for usernames & email addresses.
 
 <br />
 
-- `user.message.validation.ts` defines validation schemas for message input and complete message records.
+- [`database/user.message.validation.ts`](database/user.message.validation.ts) defines validation schemas for message input, message IDs & offset/cursor pagination parameters.
 
 <br />
 
-- `user.message.types.ts` contains the message input, repository & controller types.
+- [`database/user.message.types.ts`](database/user.message.types.ts) contains inferred input types, controller contracts, pagination parameter types & the generic `UserMessageRepository<T>` contract.
 
 <br />
 
-- `sqlite/schema.ts` contains the SQLite table definition for message records.
+#### Native SQLite
 
 <br />
 
-- `sqlite/user.message.schema.ts` defines prepared-statement queries for listing, inserting & deleting messages.
+- [`database/sqlite/configs/boot.ts`](database/sqlite/configs/boot.ts) initializes a database using Node.js's built-in `node:sqlite` API and executes the supplied table definition.
 
 <br />
 
-- `sqlite/user.message.types.ts` defines the message database schema and its query types.
+- [`database/sqlite/configs/schema/schema.ts`](database/sqlite/configs/schema/schema.ts) defines the normalized `authors` & `messages` tables and their foreign-key relationship.
 
 <br />
 
-- `boot.ts` initializes a database using Node.js's built-in `node:sqlite` API & executes the supplied table definition.
+- [`database/sqlite/configs/schema/user.message.schema.ts`](database/sqlite/configs/schema/user.message.schema.ts) defines the message-related SQL queries, including offset- and cursor-pagination queries.
 
 <br />
 
-The Supabase integration is maintained separately:
+- [`database/sqlite/configs/schema/user.message.schema.types.ts`](database/sqlite/configs/schema/user.message.schema.types.ts) describes the schema & query contract.
 
 <br />
 
-- `supabase/db.ts` creates a Supabase client after validating `SUPABASE_URL` & `SUPABASE_KEY`.
+- [`database/sqlite/user.message.types.ts`](database/sqlite/user.message.types.ts) supplies SQLite-specific return types for the generic repository contract and defines the pagination repository and factory types.
 
 <br />
 
-- `supabase/types.ts` provides the Supabase client type.
+The SQLite repository maps its operations to the return values of Node.js prepared-statement methods such as `.all()` and `.get()`.
 
 <br />
 
-- `supabase/configs/.env.example` documents the required environment-variable names.
+This keeps the operation contract reusable while allowing the implementation to retain database-specific result types.
+
+<br />
+
+#### Supabase
+
+<br />
+
+The Supabase integration is maintained separately from the native SQLite implementation:
+
+<br />
+
+- [`database/supabase/configs/db.ts`](database/supabase/configs/db.ts) creates the Supabase client after validating `SUPABASE_URL` & `SUPABASE_KEY`.
+
+<br />
+
+- [`database/supabase/types.ts`](database/supabase/types.ts) provides the Supabase client type.
+
+<br />
+
+- [`database/supabase/configs/.env.example`](database/supabase/configs/.env.example) documents the required environment-variable names.
+
+<br />
+
+- [`database/supabase/configs/supabase/config.jsonc`](database/supabase/configs/supabase/config.jsonc) contains the local Supabase CLI project configuration.
+
+<br />
+
+- [`database/supabase/configs/supabase/migrations/20261226202331_remote_schema.sql`](database/supabase/configs/supabase/migrations/20261226202331_remote_schema.sql) records the PostgreSQL table definitions, constraints, foreign key & migration-level permissions.
 
 <br />
 
@@ -126,7 +162,52 @@ The SQLite & Supabase integrations are separate examples.
 
 <br />
 
-A project should use the schema and data-access approach appropriate to its experiment.
+A project should use the schema & data-access approach appropriate to its experiment.
+
+<br />
+
+#### Data Model
+
+<br />
+
+Both database examples use a normalized author/message relationship:
+
+<br />
+
+```mermaid
+erDiagram
+    AUTHORS ||--o{ MESSAGES : writes
+    AUTHORS {
+        integer id PK
+        string username
+        string email UK
+    }
+    MESSAGES {
+        integer id PK
+        integer author_id FK
+        string message
+    }
+```
+
+<br />
+
+`authors.email` is unique.
+
+<br />
+
+Each message stores an `author_id` foreign key instead of duplicating the author's username or email.
+
+<br />
+
+Both schemas define `ON DELETE CASCADE` for the relationship.
+
+<br />
+
+The Supabase migration also adds a `created_at` timestamp to each table and uses `bigint` identity columns; the native SQLite schema uses integer primary keys.
+
+<br />
+
+Consult the respective schema files for the exact database-specific definitions.
 
 <br />
 
@@ -136,23 +217,23 @@ A project should use the schema and data-access approach appropriate to its expe
 
 <br />
 
-The server resources provide basic configuration and Express initialization.
+The server resources provide basic configuration & Express initialization.
 
 <br />
 
-- `port.ts` reads & validates `PORT`, falling back to port `3000` when the value is invalid.
+- [`server/port.ts`](server/port.ts) reads and validates `PORT`, falling back to port `3000` when the value is invalid.
 
 <br />
 
-- `express/boot.ts` starts an Express application on the validated port.
+- [`server/express/boot.ts`](server/express/boot.ts) starts an Express application on the validated port.
 
 <br />
 
-- `configs/.env.example` provides the default port variable.
+- [`server/configs/.env.example`](server/configs/.env.example) provides the default port variable.
 
 <br />
 
-- `configs/api.rest` contains example HTTP requests for the basic server.
+- [`server/configs/api.rest`](server/configs/api.rest) contains example HTTP requests for the basic server.
 
 <br />
 
@@ -164,15 +245,15 @@ The traffic-control resources provide reusable rate-limiting & request-slowdown 
 
 <br />
 
-- `rate.limit.ts` creates rate-limit and request-slowdown middleware using `express-rate-limit` + `express-slow-down`.
+- [`rate.limit.ts`](rate.limit.ts) creates rate-limit and request-slowdown middleware using `express-rate-limit` + `express-slow-down`.
 
 <br />
 
-- `rate.limit.types.ts` defines the configuration & middleware types.
+- [`rate.limit.types.ts`](rate.limit.types.ts) defines the configuration & middleware types.
 
 <br />
 
-- `auth/rate.limit.middleware.ts` configures separate traffic limits for registration, login and authenticated dashboard requests.
+- [`auth/rate.limit.middleware.ts`](auth/rate.limit.middleware.ts) configures separate traffic limits for registration, login and authenticated dashboard requests.
 
 <br />
 
@@ -201,8 +282,7 @@ These files document configuration shape; they are not places to store real cred
 
 <br />
 
-The committed JWT example currently contains a weak sample value.
-It is suitable only for disposable local testing & must never be used as a production secret.
+The committed JWT example currently contains a weak sample value; it is suitable only for disposable local testing and must never be used as a production secret.
 
 <br />
 
@@ -210,7 +290,7 @@ The JWT development package currently loads the tracked `.env.example` files dir
 
 <br />
 
-Before using a real secret, change the local execution configuration to load a separate ignored `.env` file & keep that file out of source control.
+Before using a real secret, change the local execution configuration to load a separate ignored `.env` file and keep that file out of source control.
 
 <br />
 

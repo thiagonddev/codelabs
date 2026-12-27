@@ -1,4 +1,3 @@
-
 <div>
 
 [🇺🇸 English](README.md) · [🇧🇷 Português](README.pt-BR.md)
@@ -62,7 +61,7 @@ Em vez de priorizar aplicações finalizadas, o objetivo é compreender como o _
 | **Bash** | Exercícios introdutórios sobre variáveis, entrada de dados e execução condicional. | [Guia de _Bash_](languages/bash/README.md) |
 | **JavaScript e TypeScript** | Configuração do ambiente, ferramentas de desenvolvimento e fluxo de testes. | [Espaço de _JavaScript_](languages/js/README.md) |
 | **Conceitos de Node.js** | APIs nativas, _CommonJS_, servidores HTTP e experimentos com _SQLite_ e _Supabase_. | [Guia de _Node.js_](languages/js/backend/node/README.md) |
-| **Express** | Configuração de servidores, CORS, roteamento, integração com _SQLite_ e experimentos de autenticação. | [Guia de _Express_](languages/js/backend/node/frameworks/express/README.md) |
+| **Express** | Configuração de servidores, roteamento, paginação com SQLite, integração com Supabase/PostgreSQL e experimentos de autenticação. | [Guia de _Express_](languages/js/backend/node/frameworks/express/README.md) |
 | **Recursos compartilhados** | Módulos reutilizáveis de autenticação, banco de dados e servidor. | [Guia de recursos compartilhados](languages/js/backend/node/shared/README.md) |
 | **Testes** | Configuração do _Jest_ e testes HTTP com _Supertest_. | [Guia de testes](languages/js/tests/README.md) |
 | **Scripts** | Instalação de dependências, geração de árvores de diretórios e automação de rebase de branches Git. | [Guia de _scripts_](scripts/README.md) |
