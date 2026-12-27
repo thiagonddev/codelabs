@@ -12,5 +12,5 @@
 		"patterns": ["backend/node", "backend/node/**", "tests/**"]
 	},
 	"supportEntry": ["jest.resolver.ts"],
-	"ignoreDependencies": ["cz-git"]
+	"ignoreDependencies": ["cz-git", "supabase"]
 }
