@@ -1,6 +1,9 @@
 # Ignore node_modules
 node_modules/
 
+# Ignore coverage test reports
+coverage/
+
 # Ignore .env
 *.env
 .env.*
@@ -12,11 +15,8 @@ node_modules/
 *.db
 *.sqlite
 
-# Ignore coverage test reports
-coverage/
-
-# Ignore text files
+# Ignore other files
 *.txt
-
-# Ignore bundle files
+*.temp
+*.branches
 *.bundle

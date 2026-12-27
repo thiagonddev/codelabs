@@ -2,5 +2,8 @@
 	"private": true,
 	"dependencies": {
 		"@supabase/supabase-js": "^2.120.1"
+	},
+	"devDependencies": {
+		"supabase": "^3.8.0"
 	}
 }
