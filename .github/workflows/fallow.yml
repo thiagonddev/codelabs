@@ -78,7 +78,7 @@ jobs:
           done < "$lockfile_list"
 
       - name: Run Fallow
-        uses: fallow-rs/fallow@1b963786a9816c2ff87ad6caf9b43ee6d97fb9f2
+        uses: fallow-rs/fallow@e36b983adf074a1382fb1041fa1a40068986a69d
         with:
           root: languages/js
           command: dead-code
