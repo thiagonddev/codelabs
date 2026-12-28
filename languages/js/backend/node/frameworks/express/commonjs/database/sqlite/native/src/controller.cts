@@ -61,7 +61,7 @@ function createSQLiteUserMessageController(
 			return res.status(SERVER_ERROR).json({
 				success: false,
 				metadata: {
-					operation: 'index_messages',
+					operation: 'index_authors',
 					type: 'SERVER_ERROR',
 					message: 'Something went wrong'
 				}
