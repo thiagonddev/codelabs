@@ -16,8 +16,8 @@
 
 <div align="center">
 
-![Commits](https://shieldcn.dev/github/commits/thiagonddev/codelabs.svg?size=default&logo=ri%3AFiGitCommit&mode=dark)
-![Last commit](https://shieldcn.dev/github/last-commit/thiagonddev/codelabs.svg?size=default&logo=ri%3AFiGitCommit&mode=dark)
+![Commits](https://shieldcn.dev/github/commits/thiagonddev/codelabs.svg?size=md&logo=ri%3AFiGitCommit&mode=dark)
+![Last commit](https://shieldcn.dev/github/last-commit/thiagonddev/codelabs.svg?size=md&logo=ri%3AFiGitCommit&mode=dark)
 
 </div>
 
