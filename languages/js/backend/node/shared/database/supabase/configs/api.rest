@@ -1,10 +1,19 @@
 @baseUrl = http://localhost:3000
 
-### GET - Get all users
-GET {{baseUrl}}/
+### GET - Get all authors
+GET {{baseUrl}}/authors
 
-### POST - Create a user
-POST {{baseUrl}}/
+### GET - Get all messages
+GET {{baseUrl}}/messages
 
-### DELETE - Delete the last user
-DELETE {{baseUrl}}/
+### POST - Create author
+POST {{baseUrl}}/authors
+
+### POST - Create message
+POST {{baseUrl}}/messages
+
+### DELETE - Delete author
+DELETE {{baseUrl}}/authors/1
+
+### DELETE - Delete message
+DELETE {{baseUrl}}/messages/1
