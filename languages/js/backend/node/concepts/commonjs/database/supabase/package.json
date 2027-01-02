@@ -6,10 +6,9 @@
 	"author": "Thiago Nogueira",
 	"keywords": [],
 	"license": "ISC",
-	"main": "index.cts",
+	"main": "./src/server.cts",
 	"scripts": {
-		"dev": "node --import=tsx --watch --env-file=../../../../shared/server/configs/.env.example --env-file=../../../../shared/database/supabase/configs/.env index.cts",
-		"test": "echo \"Error: no test specified\" && exit 1"
+		"dev": "node --import=tsx --watch --env-file=../../../../shared/server/configs/.env.example --env-file=../../../../shared/database/supabase/configs/.env ./src/server.cts"
 	},
 	"type": "commonjs"
 }
